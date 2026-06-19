@@ -83,7 +83,7 @@ Multi-head Latent Attention (MLA)~\cite{deepseekv2} compresses the KV cache thro
 
 We show that this cost is the \textbf{dominant bottleneck} in MLA attention layers.  On DeepSeek-V3-scale architectures (128 heads, 61 layers), reconstruction GEMMs consume 61\% of per-layer time at batch size~1, exceeding the attention kernel itself.  This overhead is fixed per query, independent of KV length, and invisible to standard attention benchmarks.  MLA's compression, in other words, shifts the bottleneck from KV cache reads to weight-matrix reads for reconstruction.
 
-Since reconstruction is memory-bound (arithmetic intensity 1--93 vs.\ H100 roofline crossover at~295), INT4 weight-only quantization is a natural mitigation.  Selective INT4 preserves quality ($\Delta$PPL~=~+0.051), but a custom Triton W4A16 kernel achieves only 0.49$\times$ of cuBLAS FP16, far from the 3.9$\times$ predicted by roofline.  We trace this to what we term the \textbf{L2 cache barrier} \emph{combined with a dequantization-bound kernel}: warm-state counters show ${\sim}75\%$ of the 16~MB reconstruction weight matrix is served from L2 (effective 3.5--4.6~TB/s) rather than HBM at 3.35~TB/s, so reducing precision saves HBM bandwidth that was largely not the bottleneck (Figure~\ref{fig:l2barrier}); and even when residency is experimentally removed, the W4A16 kernel's dequantization compute keeps it at or below FP16 parity.  Scaling weight size across the L2 boundary, the INT4/FP16 time ratio drops from 1.9$\times$ at 8~MB toward parity at 128~MB, with the transition at 32--40~MB --- the \emph{effective} residency capacity, below the nominal 50~MB (Figure~\ref{fig:l2sweep}).  MLA's compression paradoxically makes reconstruction weights \emph{too small} to benefit from weight-only quantization.
+Since reconstruction is memory-bound (arithmetic intensity 1--93 vs.\ H100 roofline crossover at~295), INT4 weight-only quantization is a natural mitigation.  Selective INT4 preserves quality ($\Delta$PPL~=~+0.051), but a custom Triton W4A16 kernel achieves only 0.49$\times$ of cuBLAS FP16, far from the 3.9$\times$ predicted by roofline.  We trace this to what we term the \textbf{L2 cache barrier} \emph{combined with a dequantization-bound kernel}: warm-state counters show ${\sim}75\%$ of the 16~MB reconstruction weight matrix is served from L2 (effective 3.5--4.6~TB/s) rather than HBM at 3.35~TB/s, so reducing precision saves HBM bandwidth that was largely not the bottleneck (Figure~\ref{fig:l2barrier}); and even when residency is experimentally removed, the W4A16 kernel's dequantization compute keeps it at or below FP16 parity.  Scaling weight size across the L2 boundary, the INT4/FP16 time ratio drops from 1.9$\times$ at 8~MB toward parity at 128~MB, with the transition at 32--40~MB --- the \emph{effective} residency capacity, below the nominal 50~MB (Figure~\ref{fig:val_ratio}).  MLA's compression paradoxically makes reconstruction weights \emph{too small} to benefit from weight-only quantization.
 
 We validate our profiling methodology through an independent FlashInfer~\cite{flashinfer} vs.\ Triton~\cite{triton} kernel comparison on Llama-3-8B (Section~\ref{sec:validation}), reproducing known performance gaps and contributing new NCU-level root cause analysis.
 
@@ -144,6 +144,7 @@ Qwen2.5-7B        & 28  & 4   & 128 & GQA 7:1 & ---  \\
 \small
 \caption{NCU metrics collected and their interpretation.}
 \label{tab:ncu_metrics}
+\footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
 Metric & Interpretation \\
@@ -768,9 +769,9 @@ The 8$\times$ gap between roofline-predicted (3.9$\times$) and measured (0.49$\t
 
 \textbf{(1) Partial L2 residency weakens the HBM-bound assumption.}  The standard roofline model~\cite{roofline} assumes data is served from HBM at 3.35~TB/s.  But the total reconstruction weight per BMM is $128 \times 128 \times 512 \times 2 = 16$~MB, within H100's 50~MB L2 cache.  Warm-loop counters (\texttt{ncu --cache-control none}, steady-state launch after 30 warm-ups) show \texttt{torch.bmm} re-reads only 4.0~MB of the 16.8~MB working set from DRAM per launch --- ${\sim}75\%$ L2-served --- at an effective serving bandwidth of 3.5--4.6~TB/s.  (The often-quoted ${\sim}12$~TB/s aggregate L2 bandwidth is not achieved by these kernels; CUDA-graph timing puts the incremental L2-era slope at 6.3~TB/s and total-bytes throughput at 3.5--4.6~TB/s.)  Reducing weight precision from FP16 to INT4 saves HBM bandwidth that \emph{was largely not the bottleneck}.
 
-We validate the size dependence by scaling the weight matrix across the L2 boundary.  Holding $H{=}128$ and $d_\text{nope}{=}128$ fixed, we sweep $d_\text{lora}$ from 256 to 4096, producing FP16 weight sizes from 8~MB to 128~MB.  Figure~\ref{fig:l2sweep} shows the event-timed result: the INT4/FP16 time ratio drops from 1.91$\times$ at 8~MB to 1.08$\times$ at 128~MB.  Warm-state DRAM-read counters locate the actual residency cliff at \textbf{32--40~MB} (re-reads collapse to 2.2~MB at 32~MB weights, then snap to ${\sim}100\%$ of weight size at 40~MB and above): the \emph{effective} LRU residency capacity is ${\sim}36$~MB, below the nominal 50~MB, and the knee in Figure~\ref{fig:l2sweep} should be read against that corrected boundary.  Two confounds inflate the event-timed curve's flatness below 32~MB: a ${\sim}15.5~\mu$s per-launch timing floor (Section~2.4), and cuBLAS switching \texttt{nvjet} tile variants across the sweep.  CUDA-graph timing removes the floor and shows FP16 latency scaling smoothly at 6.3~TB/s below the cliff and 2.7~TB/s above it, with kernel-level INT4/FP16 ratios of 1.9$\times$ (16~MB) $\to$ 1.0--1.1$\times$ ($\geq$40~MB): \textbf{INT4 reaches parity above the cliff but never wins}.
+We validate the size dependence by scaling the weight matrix across the L2 boundary.  Holding $H{=}128$ and $d_\text{nope}{=}128$ fixed, we sweep $d_\text{lora}$ from 256 to 4096, producing FP16 weight sizes from 8~MB to 128~MB.  The event-timed INT4/FP16 time ratio drops from 1.91$\times$ at 8~MB to 1.08$\times$ at 128~MB on the main stack; Figure~\ref{fig:val_ratio} (left) shows the same knee on the audit stack.  Warm-state DRAM-read counters locate the actual residency cliff at \textbf{32--40~MB} (re-reads collapse to 2.2~MB at 32~MB weights, then snap to ${\sim}100\%$ of weight size at 40~MB and above; Figure~\ref{fig:val_bw}, right): the \emph{effective} LRU residency capacity is ${\sim}36$~MB, below the nominal 50~MB, and the knee should be read against that corrected boundary.  Two confounds inflate the event-timed curve's flatness below 32~MB: a ${\sim}15.5~\mu$s per-launch timing floor (Section~2.4; Figure~\ref{fig:val_latency}, left), and cuBLAS switching \texttt{nvjet} tile variants across the sweep.  CUDA-graph timing removes the floor and shows FP16 latency scaling smoothly at 6.3~TB/s below the cliff and 2.7~TB/s above it, with kernel-level INT4/FP16 ratios of 1.9$\times$ (16~MB) $\to$ 1.0--1.1$\times$ ($\geq$40~MB): \textbf{INT4 reaches parity above the cliff but never wins}.  Two independent counters corroborate the tier change: below the cliff FP16's logical-byte throughput exceeds the 3.35~TB/s HBM peak --- only possible if L2-served --- at an effective 3.5--4.4~TB/s, settling to ${\sim}2.5$--$2.7$~TB/s above it (Figure~\ref{fig:val_bw}, left); and useful FLOP throughput peaks at ${\sim}4.6$~TFLOPS, 0.5\% of the 989~TF peak, so neither kernel is compute-throughput-bound and INT4's high SM utilization is dequantization overhead, not useful work (Figure~\ref{fig:val_latency}, right).
 
-\textbf{Weight-rotation intervention (residency removed at fixed shape).}  To test whether L2 residency is \emph{sufficient} to explain INT4's failure, we hold the MLA shape fixed (16~MB weights) and cycle each launch through $k$ independent weight copies inside a CUDA graph.  With $k{=}1$--$2$ (working set $\leq$32~MB, L2-resident) FP16 takes 4.8~$\mu$s per BMM; with $k{=}6$ (96~MB working set, residency destroyed) FP16 rises to 8.3~$\mu$s --- the +3.5~$\mu$s delta matching an HBM-rate weight reload.  INT4 is cache-state-insensitive (9.1 vs.\ 9.3~$\mu$s).  Critically, \textbf{INT4 remains 1.12$\times$ slower than FP16 even with FP16 forced to HBM}.  L2 residency accounts for the gap growing from 1.12$\times$ to 1.91$\times$, but eliminating it would not make this INT4 kernel win: the kernel runs 2.7$\times$ above its memory entitlement (${\sim}3.4~\mu$s for 4.2~MB at HBM rate) due to factor~(2).
+\textbf{Weight-rotation intervention (residency removed at fixed shape).}  To test whether L2 residency is \emph{sufficient} to explain INT4's failure, we hold the MLA shape fixed (16~MB weights) and cycle each launch through $k$ independent weight copies inside a CUDA graph (Figure~\ref{fig:val_ratio}, right).  With $k{=}1$--$2$ (working set $\leq$32~MB, L2-resident) FP16 takes 4.8~$\mu$s per BMM; with $k{=}6$ (96~MB working set, residency destroyed) FP16 rises to 8.3~$\mu$s --- the +3.5~$\mu$s delta matching an HBM-rate weight reload.  INT4 is cache-state-insensitive (9.1 vs.\ 9.3~$\mu$s).  Critically, \textbf{INT4 remains 1.12$\times$ slower than FP16 even with FP16 forced to HBM}.  L2 residency accounts for the gap growing from 1.12$\times$ to 1.91$\times$, but eliminating it would not make this INT4 kernel win: the kernel runs 2.7$\times$ above its memory entitlement (${\sim}3.4~\mu$s for 4.2~MB at HBM rate) due to factor~(2).
 
 \textbf{Controlled cache-residency intervention.}  To establish L2 residency as a causal factor rather than a correlate of matrix size, we hold the reconstruction shape fixed ($H{=}128$, $d_\text{nope}{=}128$, $d_\text{lora}{=}512$) and vary only the cache state immediately before each timed launch.  Under the warm condition, 20 untimed kernel executions load the 16\,MB weight tensor into L2 before measurement.  Under the cold condition, a memory sweep (4$\times$ L2 capacity: 256\,MB on H100, 192\,MB on A100) evicts L2 contents immediately before the timed launch, with explicit synchronization between eviction and measurement.
 
@@ -816,62 +817,26 @@ We validate the size dependence by scaling the weight matrix across the L2 bound
 
 Figure~\ref{fig:cache_intervention} shows this intervention on both H100 and A100.  We report \emph{absolute} latency deltas, since the FP16 and INT4 baselines differ by ${\sim}2.6\times$ and relative percentages are therefore not comparable across kernels.  On H100, forced eviction adds +4.8~$\mu$s to FP16 --- matching a full 16~MB weight reload at HBM rate (16~MB / 3.35~TB/s = 4.8~$\mu$s) --- and +3.9~$\mu$s to INT4.  INT4's expected reload is only ${\sim}1.3~\mu$s (4.2~MB packed), so roughly +2.6~$\mu$s of its delta is common-mode overhead from the eviction procedure itself (DRAM write-back of the dirty eviction buffer); a control with an 8~MB eviction buffer (too small to displace the weights) adds $<$0.3~$\mu$s to FP16, confirming the eviction buffer, not measurement noise, produces the common-mode term.  The FP16-specific component (+4.8~$\mu$s $\approx$ exact HBM reload time) supports L2-residency dependence of the FP16 path; an earlier version of this analysis reported the same data as relative percentages (FP16 +34\% vs.\ INT4 +17\%), which overstated the asymmetry.  NCU counter attribution per tensor allocation is not available in current tooling; the warm-loop \texttt{--cache-control none} DRAM-read counters and the rotation intervention above are the primary causal evidence, with this eviction experiment as corroboration.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\columnwidth,
-  height=0.62\columnwidth,
-  xlabel={FP16 Weight Size (MB)},
-  ylabel={INT4 / FP16 Time Ratio},
-  xmin=0, xmax=135,
-  ymin=1.0, ymax=2.4,
-  ytick={1.0,1.2,1.4,1.6,1.8,2.0,2.2,2.4},
-  grid=major, grid style={gray!30},
-  clip=false,
-  legend style={at={(0.97,0.97)}, anchor=north east},
-  extra y ticks={1.0},
-  extra y tick labels={},
-  extra y tick style={grid style={black!50, thick, dashed}},
-]
-% L2 capacity regions
-\fill[predgreen!8] (axis cs:0,1.0) rectangle (axis cs:40,2.4);
-\fill[predgreen!4] (axis cs:40,1.0) rectangle (axis cs:50,2.4);
-\draw[predgreen!60, thick, dashed] (axis cs:40,1.0) -- (axis cs:40,2.4);
-\draw[predgreen!40, thick, dashed] (axis cs:50,1.0) -- (axis cs:50,2.4);
-\node[font=\scriptsize, black!55, anchor=south, rotate=90] at (axis cs:40.8,1.76) {A100 L2 (40\,MB)};
-\node[font=\scriptsize, black!55, anchor=south, rotate=90] at (axis cs:50.8,1.76) {H100 L2 (50\,MB)};
-% H100 bs=1
-\addplot[reconred, mark=*, mark size=2.4, thick] coordinates {
-  (8,1.912) (12,1.887) (16,1.864) (24,1.908) (32,1.956)
-  (40,1.460) (48,1.322) (56,1.282) (64,1.210) (80,1.152) (96,1.124) (128,1.078)
-};
-% H100 bs=4
-\addplot[fiblue, mark=square*, mark size=2.0, thick] coordinates {
-  (8,1.915) (12,1.847) (16,1.858) (24,1.847) (32,1.943)
-  (40,1.433) (48,1.285) (56,1.251) (64,1.200) (80,1.159) (96,1.137) (128,1.082)
-};
-% A100 bs=1
-\addplot[triorange, mark=triangle*, mark size=2.2, thick] coordinates {
-  (8,2.190) (12,2.045) (16,1.870) (24,1.982) (32,1.834)
-  (40,1.651) (48,1.643) (56,1.597) (64,1.581) (80,1.292) (96,1.387) (128,1.355)
-};
-% A100 bs=4
-\addplot[black!70, mark=diamond*, mark size=1.9, thick] coordinates {
-  (8,2.259) (12,2.247) (16,2.169) (24,1.860) (32,1.606)
-  (40,1.498) (48,1.470) (56,1.392) (64,1.347) (80,1.294) (96,1.264) (128,1.176)
-};
-% 1x parity label
-\node[font=\scriptsize, black!50, anchor=south west] at (axis cs:101,1.02) {1$\times$ parity};
-% MLA operating point
-\draw[->, black!60, thick] (axis cs:16,1.55) -- (axis cs:16,1.88);
-\node[font=\scriptsize, black!60, anchor=south] at (axis cs:16,1.50) {MLA};
-\legend{H100 bs=1, H100 bs=4, A100 bs=1, A100 bs=4}
-\end{axis}
-\end{tikzpicture}
-\caption{Weight-size scaling on H100 and A100: event-timed INT4/FP16 ratio vs.\ FP16 weight size.  Below the knee INT4 is much slower; above it the ratio moves toward (but never below) parity as FP16 falls back to HBM.  Two caveats apply: (i) the H100 knee sits at 32--40\,MB, the \emph{effective} residency capacity measured by warm-state DRAM-read counters, not at the nominal 50\,MB; (ii) these event-timed curves embed a ${\sim}15.5\,\mu$s per-launch floor that flattens the small-size region --- CUDA-graph timing shows the same knee with kernel-level ratios of 1.9$\times$ $\to$ 1.0--1.1$\times$.  At MLA's 16\,MB operating point (arrow), both platforms are in the (partially) L2-resident regime.}
-\label{fig:l2sweep}
-\end{figure}
+\includegraphics[width=\textwidth]{figures/val_latency.pdf}
+\caption{Methodology validation (H100, bs=1, audit stack: torch~2.7/triton~3.3).  \textbf{Left}: per-launch event timing (repo method, dashed) vs.\ CUDA-graph timing (true kernel, solid).  The ${\sim}15.5~\mu$s launch/eventing floor --- not L2 serving --- produces the apparent flat region below 32~MB; true kernel latency scales with weight size.  \textbf{Right}: effective compute throughput peaks at ${\sim}4.6$~TFLOPS, 0.5\% of the 989~TF peak, so neither kernel is compute-throughput-bound and INT4's high SM utilization is dequantization overhead, not useful FLOPs.  Orange band: measured 32--40~MB residency cliff; dashed line: nominal 50~MB L2.}
+\label{fig:val_latency}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/val_bw.pdf}
+\caption{Direct evidence for (partial) L2 serving (H100, bs=1, audit stack).  \textbf{Left}: effective serving bandwidth (logical bytes / true graph-timed kernel time).  Below the residency cliff FP16 exceeds the 3.35~TB/s HBM peak --- only possible if L2-served --- at an effective 3.5--4.4~TB/s (far below the ${\sim}12$~TB/s aggregate L2 figure), and settles to ${\sim}2.5$--$2.7$~TB/s (HBM regime) above it.  \textbf{Right}: NCU \texttt{dram\_\_bytes\_read} per launch.  Warm-loop counters (\texttt{--cache-control none}, green) show DRAM re-reads collapsing far below the full weight size at 16--32~MB and snapping to ${\sim}100\%$ at $\geq$40~MB; cache-flushed replay (\texttt{--cache-control all}, grey) re-reads the full weight at every size and is therefore blind to residency.  The cliff is at 32--40~MB (effective capacity ${\sim}36$~MB), not the nominal 50~MB.}
+\label{fig:val_bw}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/val_ratio.pdf}
+\caption{INT4/FP16 ratio and causal decomposition (H100, bs=1, audit stack).  \textbf{Left}: INT4/FP16 time ratio vs.\ weight size, event-timed (grey, launch-overhead-inflated) and graph-timed (purple, true kernel).  The knee sits at the measured 32--40~MB effective capacity, not the nominal 50~MB; the graph-timed kernel ratio (1.9$\times$ near the cliff $\to$ 1.0--1.1$\times$ at 128~MB) matches the main-stack result, while event-timed magnitudes are stack-dependent (a robustness caveat we flag in the Limitations).  \textbf{Right}: weight-rotation intervention at fixed 16~MB shape.  Forcing FP16 out of L2 (6 weight copies) raises FP16 from 4.8 to 8.3~$\mu$s, but INT4 (9.1--9.3~$\mu$s, cache-insensitive) is \emph{still} 1.12$\times$ slower than evicted FP16 and runs 2.7$\times$ above its ${\sim}3.4~\mu$s memory entitlement: L2 residency is necessary but not sufficient to explain INT4's failure; dequantization compute accounts for the rest.}
+\label{fig:val_ratio}
+\end{figure*}
 
 Replay-based NCU profiling across the same sweep classifies the two kernels --- with the caveat that these counters are \emph{cold-cache} (cache-flushed replay, Section~2.4) and therefore speak to kernel character, not to residency.  On H100, the FP16 cuBLAS kernel (\texttt{nvjet}, TMA-based) is memory-side at every size: SM utilization stays below 15\%, and DRAM utilization rises smoothly from 35\% at 8~MB to 83\% at 128~MB --- a duration-amortization effect (short kernels cannot sustain peak DRAM), \emph{not} an L2-boundary knee; the steepest rise occurs below 32~MB.  The INT4 Triton kernel is the opposite at every size: SM utilization scales from 33\% to 79\% (dequantization dominates) while DRAM utilization stays below 23\%.  On A100 the directions are the same (FP16 DRAM 43\%$\to$66\%, INT4 SM 51\%$\to$75\%).  There is thus no within-kernel memory-to-compute \emph{transition} anywhere in the sweep: FP16 is always memory-side and INT4 always dequant-compute-side; what changes with size is FP16's serving \emph{tier} (L2 below ${\sim}36$~MB effective capacity, HBM above), which is visible only in the warm-state counters and timing interventions above.  INT4 reads exactly 4$\times$ fewer DRAM bytes as expected, but converting that savings into latency requires the kernel to not be compute-bound, which it is.
 
@@ -889,13 +854,14 @@ This creates a paradox specific to MLA: the same low-rank compression that makes
 The failures above are failures of the \emph{single-ceiling} roofline.  We therefore construct a cache-aware roofline in the spirit of Ilic et al.~\cite{carm}, with two extensions required for microsecond-scale LLM kernels, and with every parameter \emph{measured} on the target GPU (\texttt{measure\_carm\_params.py}) rather than taken from datasheets:
 
 \begin{equation}
-t \;=\; t_0 + \max\!\Big(\frac{B}{\mathrm{BW}(\mathrm{WS})},\; \frac{F}{P_\text{peak}}\Big),
-\qquad
+\begin{gathered}
+t \;=\; t_0 + \max\!\Big(\frac{B}{\mathrm{BW}(\mathrm{WS})},\; \frac{F}{P_\text{peak}}\Big),\\[4pt]
 \mathrm{BW}(\mathrm{WS}) =
 \begin{cases}
 \mathrm{BW}_{L2}^{\text{eff}} & \mathrm{WS} < C_\text{eff}\\[2pt]
 \mathrm{BW}_{\text{HBM}}^{\text{eff}} & \text{otherwise}
 \end{cases}
+\end{gathered}
 \label{eq:carm}
 \end{equation}
 
@@ -939,12 +905,12 @@ Weights & FP16 & W8A8 & W4A16 & W8A8 speedup \\
 \label{tab:w8a8}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/w8a8_results.pdf}
 \caption{W8A8 INT8-MMA vs.\ cuBLAS FP16 vs.\ Triton W4A16 for MLA reconstruction (graph-timed, H100).  Left: weight-size sweep at bs=1; right: batch-size sweep at 128~MB.  Orange band: measured effective L2 capacity (${\sim}36$~MB).}
 \label{fig:w8a8}
-\end{figure}
+\end{figure*}
 
 The prediction holds on both sides of the cliff (Table~\ref{tab:w8a8}, Figure~\ref{fig:w8a8}): W8A8 is the first quantized kernel in this study to beat cuBLAS FP16 --- by 1.4--1.5$\times$ at bs=1 for HBM-served weights --- and the flip occurs at the measured $C_\text{eff}$, not at the nominal 50~MB.  At MLA's L2-resident 16~MB operating point it still loses (0.70$\times$), as the model requires; and at large batch sizes the workload becomes compute-bound where cuBLAS's TMA pipelines dominate (W8A8 0.35--0.50$\times$ at bs$\geq$64).  W8A8 beats W4A16 at every measured point.  Stacking multiple 16~MB reconstruction layers in one decode step moves the working set across the same cliff (Figure~\ref{fig:l2stack}): FP16 wins through two layers (32~MB), and W8A8 wins from three layers onward (48~MB, 1.44$\times$), matching CARM's capacity-gated prediction.  The corrected deployment rule is therefore three-way and entirely measurable: \emph{FP16 when the working set is L2-served; W8A8 INT8-MMA when weight-byte-bound from HBM; FP16 (absent tuned INT8 pipelines) when compute-bound.}
 
