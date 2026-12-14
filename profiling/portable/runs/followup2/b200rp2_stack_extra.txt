@@ -1,0 +1,12 @@
+image: vllm/vllm-openai:latest (RunPod)
+NVIDIA B200, 595.112.13, 1965 MHz, 1000.00 W
+bench venv: torch 2.15.0+cu132 cuda 13.2 triton 3.9.0
+flash-attn-4: 4.0.0b43
+image vllm: 0.35.0 torch 2.14.0+cu132
+spec model: RedHatAI/gpt-oss-20b-speculator.eagle3
+USDT:2026-12-14 05:21:25 4456:4456 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 05:21:25 4456:4456 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 05:21:25 4456:4456 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 05:21:25 4456:4456 SyncActivityProfilerHandler.cpp:46] profiler_stop
+torch_sdpa causal=False kernels: ['cudnn_generated_fort_native_sdpa_sm100_flash_fprop_f16_knob_1_128x128x128_4x1x1_cga2x1x1_kernel0_0']
+torch_sdpa causal=True kernels: ['cudnn_generated_fort_native_sdpa_sm100_flash_fprop_f16_knob_1_128x128x128_4x1x1_cga1x1x1_kernel0_0']

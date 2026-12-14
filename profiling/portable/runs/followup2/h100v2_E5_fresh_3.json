@@ -1,0 +1,20 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "sms": 132,
+ "l2_mb": 50.0,
+ "torch": "2.15.0+cu132",
+ "cuda": "13.2",
+ "driver": "595.112.07",
+ "host": "<h100-host-rp2>",
+ "clocks_start": "360 MHz, 2619 MHz, 1980 MHz, 700.00 W",
+ "time": "2026-12-14T05:21:12",
+ "pdl": {
+  "no_pdl": {
+   "per_kernel_us": 1.0014400258660316
+  },
+  "pdl": {
+   "per_kernel_us": 0.63960000872612
+  }
+ },
+ "clocks_end": "1980 MHz, 2619 MHz, 1980 MHz, 700.00 W"
+}

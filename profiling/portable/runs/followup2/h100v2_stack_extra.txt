@@ -1,0 +1,12 @@
+image: vllm/vllm-openai:latest (RunPod)
+NVIDIA H100 80GB HBM3, 595.112.07, 1980 MHz, 700.00 W
+bench venv: torch 2.15.0+cu132 cuda 13.2 triton 3.9.0
+flash-attn-4: 4.0.0b43
+image vllm: 0.35.0 torch 2.14.0+cu132
+spec model: RedHatAI/gpt-oss-20b-speculator.eagle3
+USDT:2026-12-14 05:21:01 3995:3995 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 05:21:01 3995:3995 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 05:21:01 3995:3995 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 05:21:01 3995:3995 SyncActivityProfilerHandler.cpp:46] profiler_stop
+torch_sdpa causal=False kernels: ['Memset (Device)', 'cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_1_64x128x128_4x1x1_cga1x1x1_kernel0']
+torch_sdpa causal=True kernels: ['Memset (Device)', 'cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_1_64x128x128_4x1x1_cga1x1x1_kernel0']

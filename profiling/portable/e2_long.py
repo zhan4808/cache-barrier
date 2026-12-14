@@ -14,7 +14,7 @@ and the differential slope between sizes (removes the fixed per-launch cost).
 
     python e2_long.py --out runs/<tag>_e2long_<i>.json
 """
-import argparse, json, math, statistics, time
+import os, argparse, json, math, statistics, time
 import torch
 import torch.nn.functional as F
 import triton
@@ -55,12 +55,16 @@ def fit(pts):
 def e2_long():
     l2 = torch.cuda.get_device_properties(0).L2_cache_size
     l2_mb = l2 / 2**20
+    # ROCm: torch reports the 4 MiB per-XCD L2, but reads also allocate in the 256 MiB Infinity Cache,
+    # so the rotation must exceed L2 + that or "cold" GEMVs are served from it. LLC_MB overrides.
+    llc = int(float(os.environ.get("LLC_MB", 256 if torch.version.hip else 0)) * 2**20)
+    cache = l2 + llc
     k = 4096
     rows = []
     for mb in [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512]:
         n = max(16, int(mb * 2**20 / 2 / k))
         nbytes = n * k * 2
-        R = max(2, math.ceil(3 * l2 / nbytes))
+        R = max(2, math.ceil(3 * cache / nbytes))
         ws = [torch.randn(n, k, dtype=torch.bfloat16, device=DEV) for _ in range(R)]
         x = torch.randn(1, k, dtype=torch.bfloat16, device=DEV)
         K = R * max(1, math.ceil(64 / R))            # >= 64 kernels, whole rounds of the rotation
@@ -75,7 +79,7 @@ def e2_long():
         del ws; torch.cuda.empty_cache()
     above = [(r["mb"], r["cold_us"]) for r in rows if r["mb"] > 1.5 * l2_mb]
     below = [(r["mb"], r["cold_us"]) for r in rows if r["mb"] < 0.5 * l2_mb]
-    return {"l2_mb": l2_mb, "rows": rows, "fit_above_l2_cold": fit(above), "fit_below_l2_cold": fit(below),
+    return {"l2_mb": l2_mb, "rotation_cache_mb": cache / 2**20, "rows": rows, "fit_above_l2_cold": fit(above), "fit_below_l2_cold": fit(below),
             "fit_all_cold": fit([(r["mb"], r["cold_us"]) for r in rows])}
 
 

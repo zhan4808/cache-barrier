@@ -1,0 +1,20 @@
+{
+ "gpu": "NVIDIA B200",
+ "sms": 148,
+ "l2_mb": 126.5,
+ "torch": "2.15.0+cu132",
+ "cuda": "13.2",
+ "driver": "595.112.13",
+ "host": "<b200-host-rp2>",
+ "clocks_start": "1965 MHz, 3996 MHz, 1965 MHz, 1000.00 W",
+ "time": "2026-12-14T05:21:34",
+ "pdl": {
+  "no_pdl": {
+   "per_kernel_us": 0.9191200137138367
+  },
+  "pdl": {
+   "per_kernel_us": 0.7072800025343895
+  }
+ },
+ "clocks_end": "1965 MHz, 3996 MHz, 1965 MHz, 1000.00 W"
+}

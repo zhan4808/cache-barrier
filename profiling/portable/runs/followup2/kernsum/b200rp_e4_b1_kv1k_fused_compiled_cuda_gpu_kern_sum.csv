@@ -1,0 +1,21 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+19.3,83232668,1691,49221.0,15776.0,9696,370017,83496.9,triton_red_fused_add_mm_mul_silu_split_with_sizes_t_14
+18.4,79490826,1557,51053.8,15648.0,11328,371361,86064.3,triton_red_fused_mm_mul_silu_split_with_sizes_t_9
+18.4,79308094,1317,60218.8,17984.0,14176,380064,90029.7,triton_red_fused_add_mm_mul_silu_split_with_sizes_t_15
+10.5,45250764,1586,28531.4,22720.5,14112,84001,18801.2,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_13
+10.0,43101553,1904,22637.4,17536.0,13376,63744,11372.7,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_8
+6.1,26132207,1268,20609.0,8256.0,5760,88128,24802.7,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_11
+4.9,21108970,1692,12475.8,6240.0,3904,53888,13961.0,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_1
+3.8,16449624,1688,9745.0,4640.0,3008,38080,11146.0,triton_red_fused_mm_t_view_6
+2.1,9063187,1374,6596.2,2496.0,1408,54368,13542.2,triton_red_fused__to_copy_add_mean_mm_pow_12
+1.6,6769581,1056,6410.6,2208.0,1344,42880,11850.3,triton_red_fused__to_copy_add_mean_mm_pow_10
+1.3,5543209,1374,4034.4,2432.0,1504,24896,5870.5,triton_red_fused__to_copy_add_mean_mm_pow_7
+1.0,4154726,1480,2807.2,1920.0,1056,14976,3231.9,triton_red_fused__to_copy_mean_pow_0
+0.6,2781577,416,6686.5,6624.0,6400,7872,249.2,cudnn_generated_fort_native_sdpa_sm100_flash_fprop_f16_knob_1_8x128x64_4x1x1_cga1x1x1_kernel0_0
+0.5,2345379,99,23690.7,12672.0,1632,70624,22979.9,"void at::native::<unnamed>::distribution_elementwise_grid_stride_kernel<float, (int)4, void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 1)], void at::native::<unnamed>::distribution_nullary_kernel<c10::BFloat16, float, float4, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 1)], void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T4, const T5 &, T6)::[lambda(int, float) (instance 1)]>(long, at::PhiloxCudaState, T3, T4)"
+0.4,1614176,1052,1534.4,1712.0,1024,2240,342.0,triton_poi_fused_add_mm_mul_slice_split_with_sizes_sub_view_2
+0.4,1612803,1052,1533.1,1728.0,704,2272,394.0,triton_poi_fused_add_mm_mul_slice_split_with_sizes_sub_view_3
+0.4,1587650,1052,1509.2,1664.0,1056,2080,307.4,triton_poi_fused_copy_mm_slice_split_with_sizes_view_5
+0.4,1526050,1052,1450.6,1696.0,896,2144,404.1,triton_poi_fused_copy_slice_4
+0.1,632864,64,9888.5,7792.0,3712,21920,6686.6,"void at::native::vectorized_elementwise_kernel<(int)8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)"
+0.0,39520,32,1235.0,1248.0,1056,1888,156.7,"void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"

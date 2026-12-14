@@ -32,11 +32,22 @@ def hazy(tag, mode):
     return v
 
 
+# Before 2026-12-14, every decode_floor_bench E4 config after the first (b1 KV-1k unfused) and every E5 that ran
+# after E4 in a full session was timed with CUPTI left attached by the torch profiler, which slows CUDA-graph
+# replays (runs/followup2/SUMMARY.md). The round-2 reruns with it detached are on a RunPod node of the same SKU
+# and torch (2.15.0+cu132); prefer them, and flag the older numbers that were affected.
+ROUND2 = {"b200": "b200rp2", "h100sxm": "h100v2"}
+F2 = os.path.join(os.path.dirname(D), "followup2")
+
+
 def e4(tag):
-    """Same-node E4 reruns if present, else the first-round full sessions of the same tag (runs/<tag>_full_*.json)."""
+    """E4 batch 1, KV 1k: round-2 reruns (CUPTI detached) if present, else same-node reruns, else the first-round
+    full sessions of the same tag (runs/<tag>_full_*.json)."""
     out = {}
-    files = sorted(glob.glob(os.path.join(D, f"{tag}_e4_samenode_*.json")))
-    src = "same node"
+    files = sorted(glob.glob(os.path.join(F2, f"{ROUND2.get(tag, '-')}_E4_fixed_*.json")))
+    src = "round 2"
+    if not files:
+        files = sorted(glob.glob(os.path.join(D, f"{tag}_e4_samenode_*.json"))); src = "same node"
     if not files:
         files = sorted(glob.glob(os.path.join(os.path.dirname(D), f"{tag}_full_*.json"))); src = "first-round node"
     out["_src"] = src
@@ -52,14 +63,21 @@ def e4(tag):
 
 
 def e5(tag):
+    """same-node --only pdl processes (no profiler, clean), else round-2 fresh processes, else first-round full
+    sessions (E5 after E4 there: inflated)"""
     a, b = [], []
-    files = sorted(glob.glob(os.path.join(D, f"{tag}_e5_samenode_*.json"))) or \
-        sorted(glob.glob(os.path.join(os.path.dirname(D), f"{tag}_full_*.json")))
+    for src, pat in (("this node", os.path.join(D, f"{tag}_e5_samenode_*.json")),
+                     ("round-2 RunPod node of the same SKU and torch, fresh processes", os.path.join(F2, f"{ROUND2.get(tag, '-')}_E5_fresh_*.json")),
+                     ("first-round node, full sessions where it ran after E4 with CUPTI still attached: inflated",
+                      os.path.join(os.path.dirname(D), f"{tag}_full_*.json"))):
+        files = sorted(glob.glob(pat))
+        if files:
+            break
     for p in files:
         d = json.load(open(p)).get("pdl", {})
         if "no_pdl" in d:
             a.append(d["no_pdl"]["per_kernel_us"]); b.append(d["pdl"]["per_kernel_us"])
-    return a, b
+    return a, b, src
 
 
 def mpk(tag):
@@ -84,7 +102,7 @@ def main():
     md, js = [], {}
     for tag in tags:
         ver = open(os.path.join(D, f"{tag}_versions.txt")).read().strip() if os.path.exists(os.path.join(D, f"{tag}_versions.txt")) else ""
-        hm, ht, e, (pa, pb), mp = hazy(tag, "mk"), hazy(tag, "torch"), e4(tag), e5(tag), mpk(tag)
+        hm, ht, e, (pa, pb, e5src), mp = hazy(tag, "mk"), hazy(tag, "torch"), e4(tag), e5(tag), mpk(tag)
         js[tag] = {"hazy_mk_us": hm, "hazy_torch_us": ht, "e4": e, "e5_no_pdl_us": pa, "e5_pdl_us": pb, "mpk": mp, "versions": ver}
         md += [f"### {tag}", "", f"Versions: {ver}", "",
                "Llama-3.2-1B, batch 1, BF16. Hazy steps average over a context that grows from the ~40-token prompt "
@@ -97,13 +115,14 @@ def main():
                 m = st.mean(v)
                 md.append(f"| {name} | {f(m)} | {f(1e6 / m)} | {mib} | {mib * 2**20 / (m * 1e-6) / 1e12:.2f} | {len(v)} |")
         row("Hazy megakernel (mode=mk), with LM head", hm, MIB["hazy"])
-        w = "" if e.get("_src") == "same node" else " [first-round node]"
-        row(f"decode_floor_bench E4, torch.compile + CUDA graph, fused QKV, no LM head{w}", e.get("compiled_fused"), MIB["e4"])
-        row(f"decode_floor_bench E4, CUDA graph, fused QKV, no LM head{w}", e.get("graph_fused"), MIB["e4"])
+        w = {"round 2": " [round-2 RunPod node, CUPTI detached]", "same node": "", "first-round node": " [first-round node]"}[e["_src"]]
+        bad = "" if e["_src"] == "round 2" else " (timed with CUPTI attached: inflated)"
+        row(f"decode_floor_bench E4, torch.compile + CUDA graph, fused QKV, no LM head{w}{bad}", e.get("compiled_fused"), MIB["e4"])
+        row(f"decode_floor_bench E4, CUDA graph, fused QKV, no LM head{w}{bad}", e.get("graph_fused"), MIB["e4"])
         row(f"decode_floor_bench E4, CUDA graph, unfused, no LM head{w}", e.get("graph_unfused"), MIB["e4"])
         row("Hazy repo's PyTorch path (mode=torch, eager), with LM head", ht, MIB["hazy"])
         if pa:
-            md += ["", f"E5 PDL ({'this node' if not w else 'first-round node'}): {st.mean(pa):.3f} µs per kernel without PDL, {st.mean(pb):.3f} µs with "
+            md += ["", f"E5 PDL ({e5src}): {st.mean(pa):.3f} µs per kernel without PDL, {st.mean(pb):.3f} µs with "
                        f"({100 * (1 - st.mean(pb) / st.mean(pa)):.0f}% hidden), {len(pa)} processes."]
         if mp:
             md += ["", "MPK (Mirage persistent kernel), Qwen3-0.6B:", ""]

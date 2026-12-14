@@ -1,0 +1,9 @@
+2.14.0+rocm10.2.0 7.17.26434 AMD Instinct MI350X gfx950:sramecc+:xnack-
+        MARKET_NAME: AMD Instinct MI350X
+            MAX_POWER_LIMIT: 1000 W
+            MIN_POWER_LIMIT: 0 W
+            SOCKET_POWER_LIMIT: 1000 W
+            MAX_POWER_LIMIT: N/A
+            MIN_POWER_LIMIT: N/A
+            SOCKET_POWER_LIMIT: N/A
+        PRODUCT_NAME: AMD Instinct MI350 OAM

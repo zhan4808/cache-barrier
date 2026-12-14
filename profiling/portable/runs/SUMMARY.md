@@ -43,6 +43,8 @@ Per-kernel µs = graph time / N. The slope between N=800 and N=1600 removes the 
 
 ## E5: PDL (Triton, 200-kernel chain in one graph)
 
+**Inflated (+15–30%).** In these full sessions E5 ran after E4, whose torch-profiler passes left CUPTI attached, and that slows every later CUDA-graph replay in the process. Clean E5 (separate `--only pdl` processes, same torch 2.15.0+cu132): H100 0.99–1.00 → 0.63–0.64 µs, B200 0.91–0.92 → 0.70–0.72 µs per kernel; see followup2/SUMMARY.md.
+
 | node | no PDL µs/kernel | PDL µs/kernel | hidden |
 |---|---|---|---|
 | H100 SXM node A | 1.195 ± 0.003 | 0.817 ± 0.005 | 32% |
@@ -81,6 +83,8 @@ Per-size cold medians (µs), mean over sessions:
 ## E4: Llama-3.2-1B-shaped decode step (16 layers, random bf16 weights)
 
 Step µs, graph-timed ("graph") and per call without a graph ("eager"). kernels = torch profiler count on one eager step. Ideal = (weight + KV bytes) / bandwidth; gap = 1 − ideal / step. Two bandwidths: GEMV BW = what a batch-1 cuBLAS GEMV reaches above L2 on this node (E2 refit), read BW = pure-read HBM bandwidth from this folder's params_*.json (measure_params.py, earlier nodes). compiled = torch.compile(mode="max-autotune-no-cudagraphs") captured in a CUDA graph, fused projections only. The bench's own busy_us (eager profiler) is kept in summary.json but not used: it exceeds the graph step time in several rows (up to 22% on B200), so it cannot measure in-graph idle time; see the nsys section.
+
+**Only the first row of each table (batch 1, KV 1k, unfused) is clean.** Every config's `count_kernels()` runs torch.profiler, which by default leaves CUPTI attached, and every CUDA-graph replay after that in the same process is slower by an amount that varies per process. In these sessions it was small: against the second follow-up's reruns with CUPTI detached (RunPod nodes, same SKU and torch), the later rows sit 2–6% higher on H100 node B and 3–12% on the B200, where the clean first row differs by −2% and +4%; compiled rows are within ±4%. In fresh `--only llama` processes on the RunPod nodes the same effect reached +20% to +73%. followup2/SUMMARY.md has the clean reruns of all 12 configs, and `decode_floor_bench.py` now sets `TEARDOWN_CUPTI=1` by default.
 
 ### H100 SXM node A (GEMV BW 2.98 TB/s, read BW 3.26 TB/s)
 
@@ -135,19 +139,19 @@ Step µs, graph-timed ("graph") and per call without a graph ("eager"). kernels 
 
 ## E4 in-graph kernel timing (nsys, --cuda-graph-trace=node)
 
-Medians over the timed graph replays of each trace. span = first kernel start to last kernel end. idle = sum of positive gaps between consecutive kernels. tiny = kernels under 3 µs. Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step (which also includes the graph launch), so treat idle as approximate. Untraced step = this node's E4 mean (compiled column for the compiled trace); for the trace-only B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132).
+Medians over the timed graph replays of each trace. span = first kernel start to last kernel end. idle = sum of positive gaps between consecutive kernels. tiny = kernels under 3 µs. Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step (which also includes the graph launch), so treat idle as approximate. Untraced step = this node's E4 mean (compiled column for the compiled trace); for the trace-only B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132). Those untraced steps were timed with CUPTI left attached (all but b1 KV-1k unfused: see the E4 note), so the next column gives the round-2 rerun with it detached, same SKU and torch, on a RunPod node. The b200rp traces' kernels ran longer than a round-2 trace of the same fused b1 step on another RunPod B200 (kernel sum 1448 vs 1311 µs per replay, same 672 kernels and about 110 µs of idle in both; the small elementwise kernels took 0.2–0.4 µs longer each). That node's clock log has one row, so the cause is unknown.
 
-| node | batch | KV | proj | compiled | kernels | untraced step µs | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| B200 (RunPod node, trace only) | 1 | 1k | fused | no | 672 | 1591 | 1541 | 1448 | 109 (7.1%) | 592 | 860 (56%) | 1.34 |
-| B200 (RunPod node, trace only) | 1 | 1k | fused | yes | 176 | 780 | 821 | 793 | 28 (3.4%) | 96 | 113 (14%) | 1.50 |
-| B200 (RunPod node, trace only) | 1 | 1k | unfused | no | 752 | 1648 | 1705 | 1703 | 99 (5.8%) | 624 | 928 (54%) | 1.41 |
-| B200 (RunPod node, trace only) | 32 | 4k | fused | no | 688 | 2639 | 2594 | 2499 | 112 (4.3%) | 539 | 955 (37%) | 2.08 |
-| H100 SXM node A | 1 | 1k | unfused | no | 736 | 1965 | 2075 | 2012 | 64 (3.1%) | 607 | 935 (45%) | 1.60 |
-| H100 SXM node B | 1 | 1k | fused | no | 688 | 1858 | 1839 | 1781 | 61 (3.3%) | 608 | 902 (49%) | 1.41 |
-| H100 SXM node B | 1 | 1k | fused | yes | 192 | 1007 | 992 | 975 | 17 (1.7%) | 112 | 146 (15%) | 1.82 |
-| H100 SXM node B | 1 | 1k | unfused | no | 736 | 1917 | 2029 | 1965 | 65 (3.2%) | 608 | 896 (44%) | 1.41 |
-| H100 SXM node B | 32 | 4k | fused | no | 672 | 3535 | 3496 | 3441 | 60 (1.7%) | 555 | 971 (28%) | 1.98 |
+| node | batch | KV | proj | compiled | kernels | untraced step µs | untraced, CUPTI detached (round 2) | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B200 (RunPod node, trace only) | 1 | 1k | fused | no | 672 | 1591 | 1426 | 1541 | 1448 | 109 (7.1%) | 592 | 860 (56%) | 1.34 |
+| B200 (RunPod node, trace only) | 1 | 1k | fused | yes | 176 | 780 | 765 | 821 | 793 | 28 (3.4%) | 96 | 113 (14%) | 1.50 |
+| B200 (RunPod node, trace only) | 1 | 1k | unfused | no | 752 | 1648 | 1585 | 1705 | 1703 | 99 (5.8%) | 624 | 928 (54%) | 1.41 |
+| B200 (RunPod node, trace only) | 32 | 4k | fused | no | 688 | 2639 | 2549 | 2594 | 2499 | 112 (4.3%) | 539 | 955 (37%) | 2.08 |
+| H100 SXM node A | 1 | 1k | unfused | no | 736 | 1965 | 1947 | 2075 | 2012 | 64 (3.1%) | 607 | 935 (45%) | 1.60 |
+| H100 SXM node B | 1 | 1k | fused | no | 688 | 1858 | 1763 | 1839 | 1781 | 61 (3.3%) | 608 | 902 (49%) | 1.41 |
+| H100 SXM node B | 1 | 1k | fused | yes | 192 | 1007 | 1046 | 992 | 975 | 17 (1.7%) | 112 | 146 (15%) | 1.82 |
+| H100 SXM node B | 1 | 1k | unfused | no | 736 | 1917 | 1947 | 2029 | 1965 | 65 (3.2%) | 608 | 896 (44%) | 1.41 |
+| H100 SXM node B | 32 | 4k | fused | no | 672 | 3535 | 3478 | 3496 | 3441 | 60 (1.7%) | 555 | 971 (28%) | 1.98 |
 
 Σ kernel µs can exceed the span: consecutive graph kernels overlap slightly (next kernel starts before the previous one's end timestamp), so the sum double-counts those overlaps.
 

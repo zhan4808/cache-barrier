@@ -55,6 +55,12 @@ unlike the earlier B200 node (power-limited to 1237–1320 MHz), nothing was clo
 7. **B200 sessions ran in parallel.** The five full sessions ran at the same time on five GPUs of
    one host, so the B200 spread across sessions also includes GPU-to-GPU variance. Eager timings may
    carry some host-CPU contention. Graph timings carry none.
+8. **E4 after its first config, and E5, are inflated (found in the second follow-up, below).** E4's
+   `count_kernels()` runs `torch.profiler`, which by default leaves CUPTI attached, and from then on every
+   CUDA-graph replay in the process is slower by an amount that differs per process. In these sessions E4's
+   first config (batch 1, KV 1k, unfused) is clean, and every later E4 row (compiled ones included) and
+   every E5 (it runs after E4) is affected. E1, E2 and E3 run before E4 and are not. Clean reruns, and
+   `decode_floor_bench.py` now detaches CUPTI by default: see [followup2/SUMMARY.md](followup2/SUMMARY.md).
 
 Cost: about $16 of Lambda time across the three nodes plus a terminated H100 PCIe start. This is
 estimated from launch and terminate times; Lambda's billing page has the exact figure.
@@ -122,15 +128,21 @@ the MI355X at lower clocks and power; its spec in `attn_peak_bench.py` is 2306.9
    paged-attention task fails to transpile (`megakernel/h100sxm_mpk_*.log`), and on the B200 container
    the build failed in the Rust `pyo3-build-config` step (it ran a Python that could not find its
    standard library). The PyTorch baseline of that demo ran on H100 only.
-   **No same-node E4/E5 on the B200.** Those reruns overlapped on the GPU with a second copy of the run
-   script (a restart that did not kill the first copy), and the fused-QKV step spread from 2043 to
-   2574 µs against 1541 µs in the clean trace on the same node, so they were discarded. The B200
-   megakernel table and the B200 trace rows' "untraced step" use the first-round B200 node's E4/E5
-   (Lambda, same torch 2.15.0+cu132). Hazy's B200 numbers are clean: three separate sets of three
+   **No same-node E4/E5 on the B200.** Those reruns were discarded because the fused-QKV step spread from
+   2043 to 2574 µs against 1541 µs in the trace on the same node, which was put down to a second copy of the
+   run script overlapping on the GPU. That explanation was wrong: the second follow-up reproduced the same
+   spread on a clean node and traced it to the torch profiler leaving CUPTI attached (first section, item 8).
+   The megakernel table now takes E4 from the second follow-up's reruns with CUPTI detached (a RunPod B200
+   and H100, same torch 2.15.0+cu132) and E5 from separate `--only pdl` processes. Hazy's B200 numbers are clean: three separate sets of three
    runs, including one with nothing else on the GPU, all give 172.0–172.1 ms per 256-token generation.
    Hazy's own `mode=torch` path is eager and CPU-bound and varies by about ±6% between runs.
 7. **gpt-oss-20b.** `vllm bench serve`, random data with `--ignore-eos`, input:output 3072:1024 and
-   8192:1024, 3x concurrency prompts per point. Per-user speed is 1000 / median TPOT, which leaves out
+   8192:1024, 3x concurrency prompts per point. **These ran with vLLM's prefix caching on (its default) and
+   `--seed 0` at every point.** With a fixed seed and fixed lengths, vLLM's random dataset gives prompt i the
+   same tokens whatever the prompt count, so each point began with prompts the server had already cached.
+   The second follow-up's A/B (`gptoss_v2/ab/`, item 3 there) found these per-user speeds within 7% of a cache-off
+   rerun with the same client settings up to C=48 and 11% higher at C=64, while their TTFT is far lower than
+   without caching; use `gptoss_v2/` for TTFT. Per-user speed is 1000 / median TPOT, which leaves out
    time to first token. The GPU throughput at 50 and 100 tok/s per user is linearly interpolated
    between the two concurrency points that bracket it.
 8. **Hosts.** Same redaction as above: `host` is `<redacted>`, `<h100-host-c>` or `<b200-host-rp>`; the
@@ -140,3 +152,128 @@ Cost: about $10 on RunPod at list price (B200 43 min at $8.99/h, H100 27 min at 
 at $5.49/h) and about one H100-hour on Lambda (the attention H100 for 43 min, plus 16 min for an H100 that
 never left "booting" and was terminated). Durations are from launch and terminate times; the providers'
 billing pages have the exact figures.
+
+## Second follow-up, 2026-12-14 (UTC)
+
+Results: [followup2/SUMMARY.md](followup2/SUMMARY.md) and `followup2/summary.json` (rebuild with
+`python ../summarize_followup2.py`). SUMMARY.md, EXTRA_SUMMARY.md and megakernel/SUMMARY.md were rebuilt too:
+their E4/E5 notes and the megakernel table now use this round's clean reruns.
+
+| what | script | node | files |
+|---|---|---|---|
+| E5 and E4, one fresh process each, 3 each | `../decode_floor_bench.py --only pdl --pdl` / `--only llama` via `../nvidia_followup_node.sh` | B200, H100 | `followup2/<tag>_E5_fresh_<i>.json`, `<tag>_E4_fresh_<i>.json` |
+| why the fused E4 step varied | `../e4_variance_probe.py` | B200, H100, MI350X | `followup2/<tag>_e4probe_<mode>_<i>.json`, `clocks_<tag>_probe.csv` |
+| E4 again with CUPTI detached, plus full sessions | `../decode_floor_bench.py` (now `TEARDOWN_CUPTI=1` by default) | B200, H100 | `followup2/<tag>_E4_fixed_<i>.json`, `<tag>_full_fixed_1.json`, `<tag>_full_noteardown_1.json` (H100) |
+| sustained GEMM then attention, cuDNN and FA4 | `../sustain_clock.py --backend` | B200 | `followup2/b200rp2_sustain_<backend>_<i>.json` (+ `_clocks.jsonl`), `clocks_b200rp2.csv` |
+| Llama-1B projection GEMVs | `../gemv_shapes.py` | B200, H100, MI350X | `followup2/<tag>_gemvshapes_<i>.json` |
+| gpt-oss-20b, caching off | `../gptoss_vllm_bench_v2.sh` (`<tag> lowc` adds C=1 and 4) | B200, H100 | `gptoss_v2/<tag>_<server>_<data>_c<C>_s<K>.json`, `<tag>_*server.log`, `<tag>_stack.txt`, `<tag>_spec_method.txt` |
+| round-1 gpt-oss settings, caching on vs off | `../gptoss_ab.sh` | H100 | `gptoss_v2/ab/` |
+| gpt-oss reruns on fresh servers (see item 10) | same client settings as `gptoss_vllm_bench_v2.sh` | H100 | `gptoss_v2/warm/`, `gptoss_v2/recheck/` |
+| MI350X: attention, sustained clocks with power, E2, GEMVs, E1/E3/E4 | `../amd_followup_node.sh`, `../amd_power_log.py` | MI350X | `followup2/attn_mi350x2_*`, `mi350x2_*`, `clocks_mi350x2.csv` |
+| top kernels per E4 trace | `nsys stats --report cuda_gpu_kern_sum`; `../kernsum_replay.py` | no GPU (nsys on the H100 pod) | `followup2/kernsum/` |
+
+### Nodes
+
+| tag | instance | driver | stack |
+|---|---|---|---|
+| `b200rp2` | RunPod secure cloud, 1x B200, `vllm/vllm-openai:latest` container | 595.112.13 | bench venv: torch 2.15.0+cu132, Triton 3.9.0, flash-attn-4 4.0.0b43; image: vLLM 0.35.0, torch 2.14.0+cu132 |
+| `h100v2` | RunPod secure cloud, 1x H100 SXM, same image | 595.112.07 | same as `b200rp2` |
+| `mi350x2` | RunPod secure cloud, 1x MI350X (`AMD Instinct MI350 OAM`, 1000 W) | ROCm 10.2 | `rocm/vllm:latest`: torch 2.14.0+rocm10.2.0, amd-aiter |
+
+RunPod still listed no MI355X. The bench venv uses the same torch as the first round's `h100sxmB` and `b200`
+nodes and the first follow-up's `b200rp`.
+
+### Things to know before using the numbers
+
+1. **The torch profiler was inflating E4 and E5.** In fresh `--only llama` processes the fused b1 KV-1k
+   step took 1932, 2471 and 2294 µs on the B200 while the unfused one took 1585 µs in all three; the
+   same model alone took 1425 µs. The node's clock log shows the SM clock at 1965 MHz and power at 233–457 W
+   for the whole E4 period, so clocks and power are ruled out. `e4_variance_probe.py` then rebuilt
+   different histories before the fused model: allocation order and the L2-flush buffer made no difference,
+   and one `torch.profiler` session on a single tiny op was enough to slow every later CUDA-graph replay
+   (B200: 2298, 2300, 1808 µs; H100: 2120–2131 µs against 1758–1763 alone). With `TEARDOWN_CUPTI=1` Kineto
+   detaches CUPTI when the profiler stops, and the same probe ran at 1428–1431 µs (H100: 1759–1764). Under
+   nsys (no torch profiler) the B200 fused step ran at 1412–1426 µs with the same 672 kernels, kernel time
+   1311–1323 µs and about 110 µs of idle per replay; the H100 trace (688 kernels) has a 1853–1859 µs span,
+   1794–1801 µs of kernels and about 60 µs idle. So the GPU work is
+   unchanged; while CUPTI stays attached each graph kernel costs more. `decode_floor_bench.py`
+   now sets `TEARDOWN_CUPTI=1` unless it is given `TEARDOWN_CUPTI=0`. On the MI350X (ROCm) the profiler has
+   no such effect (2354–2360 µs either way).
+   On the H100, one full session each way on the same node and stack: with CUPTI left attached the fused b1
+   step is 2125 µs (1765 detached) and E5 is 1.432 → 1.064 µs per kernel (0.990 → 0.631 detached), while E1
+   and E3, which run before E4, match.
+   **What this changes:** in every earlier `decode_floor_bench.py` session, only the first E4 config is clean.
+   The rest of E4 (compiled included) and any E5 after E4 are inflated by a per-process amount, which is
+   why the first round's B200 same-node reruns varied (see the first follow-up, item 6). In the first round's
+   full sessions the E4 inflation was small (2–12% against these reruns, compiled within ±4%), and E5 was
+   15–30% high. E1–E3,
+   attention, sustained clocks, E2 long window, GEMVs, megakernels, gpt-oss and all AMD results never ran
+   after a profiler pass in the same process and are not affected.
+2. **Clocks cannot be locked on RunPod.** `nvidia-smi -lgc` fails in the container ("The current user does
+   not have permission to change clocks"), so the locked-clock attention pass was skipped
+   (`<tag>_clock_lock.txt`). A Lambda run for it was judged not worth it.
+3. **gpt-oss: prefix caching.** The first attempt of this sweep repeated three sessions per point with the
+   same seed, and vLLM's automatic prefix caching served sessions 2 and 3 from cache. On the H100 at C=8,
+   session 1 ran at 104 tok/s per user and the cached sessions at 183. Those results were discarded (kept
+   outside the repo). Every server now runs `--no-enable-prefix-caching`, session K at concurrency C uses
+   `--seed 10C+K`, and the warm-up uses its own seed (99999). Sessions now agree within about 2% on the B200.
+   `gptoss_v2/ab/` reruns round 1's exact client settings on the H100 with caching on (round 1's
+   configuration) and then off. Caching changes TTFT a lot (C=8–64: 69–178 ms on, 302–1081 ms off) but per-user
+   speed little: within 6% either way up to C=32, and 9–16% faster with caching at C=48–64. Round 1's per-user
+   speeds reproduce within about 8%. So round 1's per-user numbers stand for its workload, and its TTFT does not.
+   **The workload matters more than caching.** Round 1 used fixed 3072-in, 1024-out requests: each wave of C
+   requests prefills together and then decodes with no prefill in between. This round draws lengths ±50%
+   (`--random-range-ratio 0.5`), so requests finish at different times and new prefills land in the middle of
+   other requests' decode. On the H100 with caching off, per-user speed drops from 190.5 / 153.4 / 123.0 / 88.6
+   tok/s (fixed lengths, C = 8 / 16 / 32 / 64) to 174 / 137 / 110 / 79 (varied lengths, fresh server; see
+   item 10), 8–11% lower. Round 1 had no B200 gpt-oss sweep to compare with.
+4. **gpt-oss backends differ by chip** (from the server logs). B200: FlashInfer attention (trtllm-gen
+   decode), `TrtLlmMxfp4ExpertsMonolithic` MoE (native FP4), chunked prefill of 16384 tokens. H100:
+   FLASH_ATTN, `OAITritonMxfp4ExpertsMonolithic` MoE (Triton, MXFP4 converted in software), chunked prefill
+   of 8192 tokens. So the H100's prefill takes longer and interferes more with decode, which shows up as
+   higher TTFT.
+5. **Speculative decoding:** EAGLE-3 with `RedHatAI/gpt-oss-20b-speculator.eagle3`, 3 speculative tokens. It
+   loaded on both chips, so the n-gram fallback never ran. `vllm bench serve` no longer sends temperature 0,
+   so the server's default sampling applies. On random-token prompts almost no draft is accepted
+   (acceptance length about 1.2, counting the target token) and spec is slower than the base server. On
+   ShareGPT it accepts more (B200: 1.44). Read the random-data spec rows as overhead, not speed-up.
+6. **AMD.** The E2 rotation, GEMV rotation and L2 flush on ROCm are sized past L2 plus the 256 MB
+   Infinity Cache (`LLC_MB` overrides it). `amd-smi metric --csv` reported power as N/A, so
+   `amd_power_log.py` reads socket power, the energy counter, and GFX/MEM clocks from the amdsmi Python
+   library every 0.5 s. Every GEMM and attention phase of the three sustained runs has 59–61 power rows.
+   Both phases sit at the 1000 W cap (median socket power 1000 W, energy counter 1001–1003 W). The
+   attention sweep ran after a separate TunableOp warm-up session filled the tuning table
+   (`attn_mi350x2_warm.json`, `mi350x2_tunableop0.csv`).
+7. **Sustained attention on the B200** used `--backend torch_sdpa` (cuDNN
+   `sm100_flash_fprop`, from the stack probe) and `--backend fa4_cute` in separate processes. Both hold the
+   1000 W cap (power from `clocks_b200rp2.csv` over each phase).
+8. **Kernel sums.** `kernsum/<trace>_cuda_gpu_kern_sum.csv` is nsys's own report over the whole trace. For a
+   torch.compile trace that includes Inductor's autotuning, so the B200 compiled report lists about 1,700
+   instances per kernel. `kernsum/<trace>_replay_kern_sum.csv` (`kernsum_replay.py`) keeps only the timed graph
+   replays. The `b200rp2_probe_*` replay sums come from this round's B200 traces of the fused step. The first
+   follow-up's `b200rp` traces show the same kernels but longer kernel times: fused 1448 vs 1311 µs per replay,
+   unfused 1703 µs per replay vs a 1585 µs untraced step. That node's clock log has one row, so the cause is
+   unknown; use this round's traces for B200 in-graph times. On the H100 the traces agree across nodes: the
+   first round's node-B fused trace has 1780 µs of kernels per replay (688 kernels) and this round's
+   `h100v2_probe_*` traces 1794–1801 µs; the `h100sxmB_e4_*` replay sums are unfused 1965, compiled 975 and
+   b32 KV-4k fused 3440 µs. The nsys reports and SQLite exports are kept outside the repo.
+9. **Hosts.** `host` in each JSON is `<redacted>`, `<b200-host-rp2>`, `<h100-host-rp2>` or `<amd-host-rp2>`.
+   IP addresses and the AMD board serial are removed from the text files.
+10. **Use the H100 gpt-oss reruns, not the main sweep, for 3:1 random data.** The main sweep's random 3:1
+   points on `h100v2` ran slower than the same client settings and seeds on fresh servers at the end of the
+   session: C=8 103–142 tok/s per user with 437–840 ms TTFT (rerun twice: 173–176, 81–95 ms), C=16 100–116
+   (rerun 135–140), C=32 99–103 (109–110), and C=64 to 192 9–15% lower. Its EAGLE-3 3:1 points were slow the same
+   way (C=4: 149 vs 177 tok/s, TTFT 810 vs 90 ms). Its 8:1 and ShareGPT points, run on the same servers
+   between those, match their reruns within about 6%. During the slow C=8 sessions the GPU held 1980 MHz but
+   drew 130–145 W for long stretches, and the server log shows it running 6–8 requests at 560–1090 generated
+   tok/s, against 1270–1380 in the rerun. Ruled out: prefix caching (off everywhere), server warm-up (the C=8
+   rerun ran the same prompts twice and got the same speed both times), the nsys exports (finished 23 minutes
+   before), and the node script's 500 ms nvidia-smi logger (alternated on and off at C=32 on one server: 109.0
+   and 107.5 tok/s with it, 109.7 without). vLLM's server log shows Triton MoE routing kernels compiled
+   lazily during serving on the H100, and the session they landed in ran 17% slower (90.9 vs 109.7 tok/s),
+   but the main sweep's last compile came 9 s into its first C=8 session, and the slowdown lasted through
+   C=16 and beyond. The cause is not known. The reruns are in
+   `gptoss_v2/warm/` (C=8) and `gptoss_v2/recheck/` (the rest; servers warmed with 128 prompts at C=32), and
+   SUMMARY.md shows both side by side. The B200's sessions agree within about 2% and were not rerun.
+11. **Cost.** RunPod, this round: about $28.73 (B200, H100 SXM and MI350X pods). All three pods are
+   terminated.

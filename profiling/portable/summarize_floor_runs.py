@@ -30,6 +30,19 @@ NODES = {"h100sxm": "H100 SXM node A", "h100sxmB": "H100 SXM node B", "b200": "B
          "b200rp": "B200 (RunPod node, trace only)"}
 # trace-only nodes (no full sessions): first-round node whose E4 gives the untraced step (same SKU and stack)
 UNTRACED_FROM = {"b200rp": "b200"}
+# round-2 E4 reruns with CUPTI detached (runs/followup2/<tag>_E4_fixed_*.json): same SKU and torch, RunPod nodes
+CLEAN_E4 = {"b200rp": "b200rp2", "b200": "b200rp2", "h100sxmB": "h100v2", "h100sxm": "h100v2"}
+
+
+def clean_untraced(tag, batch, kv, fused, compiled):
+    v = []
+    for p in glob.glob(os.path.join(RUNS, "followup2", f"{CLEAN_E4.get(tag, '-')}_E4_fixed_*.json")):
+        for r in json.load(open(p))["llama"]:
+            if (r["batch"], r["kv_len"], r["fused"]) == (batch, kv, fused):
+                x = r.get("compiled_graph_us") if compiled else r["graph_us"]
+                if isinstance(x, dict):
+                    v.append(x["median"])
+    return st.mean(v) if v else None
 
 
 def ms(xs):
@@ -222,6 +235,9 @@ def main():
 
     # ---------- E5 ----------
     md += ["", "## E5: PDL (Triton, 200-kernel chain in one graph)", "",
+           "**Inflated (+15–30%).** In these full sessions E5 ran after E4, whose torch-profiler passes left CUPTI attached, "
+           "and that slows every later CUDA-graph replay in the process. Clean E5 (separate `--only pdl` processes, same torch "
+           "2.15.0+cu132): H100 0.99–1.00 → 0.63–0.64 µs, B200 0.91–0.92 → 0.70–0.72 µs per kernel; see followup2/SUMMARY.md.", "",
            "| node | no PDL µs/kernel | PDL µs/kernel | hidden |", "|---|---|---|---|"]
     for tag in tags:
         runs = load(f"{tag}_full_*.json")
@@ -270,7 +286,15 @@ def main():
            "HBM bandwidth from this folder's params_*.json (measure_params.py, earlier nodes). "
            "compiled = torch.compile(mode=\"max-autotune-no-cudagraphs\") captured in a CUDA graph, fused projections only. "
            "The bench's own busy_us (eager profiler) is kept in summary.json but not used: it exceeds the graph step "
-           "time in several rows (up to 22% on B200), so it cannot measure in-graph idle time; see the nsys section.", ""]
+           "time in several rows (up to 22% on B200), so it cannot measure in-graph idle time; see the nsys section.", "",
+           "**Only the first row of each table (batch 1, KV 1k, unfused) is clean.** Every config's `count_kernels()` runs "
+           "torch.profiler, which by default leaves CUPTI attached, and every CUDA-graph replay after that in the same "
+           "process is slower by an amount that varies per process. In these sessions it was small: against the second "
+           "follow-up's reruns with CUPTI detached (RunPod nodes, same SKU and torch), the later rows sit 2–6% higher on "
+           "H100 node B and 3–12% on the B200, where the clean first row differs by −2% and +4%; compiled rows are within "
+           "±4%. In fresh `--only llama` processes on the RunPod nodes the same effect reached +20% to +73%. "
+           "followup2/SUMMARY.md has the clean reruns of all 12 configs, and `decode_floor_bench.py` now sets "
+           "`TEARDOWN_CUPTI=1` by default.", ""]
     for tag in tags:
         runs = load(f"{tag}_full_*.json")
         bw = ms([x["bw_tbs"] for x in js[tag]["E2"]["above_cold_refit"] if x])[0]
@@ -318,9 +342,14 @@ def main():
                "Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step "
                "(which also includes the graph launch), so treat idle as approximate. "
                "Untraced step = this node's E4 mean (compiled column for the compiled trace); for the trace-only "
-               "B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132).", "",
-               "| node | batch | KV | proj | compiled | kernels | untraced step µs | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |",
-               "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+               "B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132). Those "
+               "untraced steps were timed with CUPTI left attached (all but b1 KV-1k unfused: see the E4 note), so the "
+               "next column gives the round-2 rerun with it detached, same SKU and torch, on a RunPod node. "
+               "The b200rp traces' kernels ran longer than a round-2 trace of the same fused b1 step on another RunPod B200 "
+               "(kernel sum 1448 vs 1311 µs per replay, same 672 kernels and about 110 µs of idle in both; the small "
+               "elementwise kernels took 0.2–0.4 µs longer each). That node's clock log has one row, so the cause is unknown.", "",
+               "| node | batch | KV | proj | compiled | kernels | untraced step µs | untraced, CUPTI detached (round 2) | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |",
+               "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for name, r in sorted(ns.items(), key=lambda kv: (kv[1]["tag"], kv[1]["batch"], kv[1]["kv"], kv[1]["proj"], kv[1]["compiled"])):
             unt = None
             for e in js.get(r["tag"], {}).get("E4", []):
@@ -331,7 +360,7 @@ def main():
                     if e["batch"] == r["batch"] and e["kv"] == r["kv"] and e["fused"] == (r["proj"] == "fused"):
                         unt = (e["compiled_us"] or (None,))[0] if r["compiled"] else e["graph_us"][0]
             md.append(f"| {NODES.get(r['tag'], r['tag'])} | {r['batch']} | {r['kv'] // 1024}k | {r['proj']} | {'yes' if r['compiled'] else 'no'} | "
-                      f"{r['kernels']:.0f} | {f(unt, 0)} | {r['span_us']:.0f} | {r['sum_kernel_us']:.0f} | "
+                      f"{r['kernels']:.0f} | {f(unt, 0)} | {f(clean_untraced(r['tag'], r['batch'], r['kv'], r['proj'] == 'fused', r['compiled']), 0)} | {r['span_us']:.0f} | {r['sum_kernel_us']:.0f} | "
                       f"{r['idle_us']:.0f} ({100 * r['idle_us'] / r['span_us']:.1f}%) | {r['tiny_kernels']:.0f} | "
                       f"{r['tiny_us']:.0f} ({100 * r['tiny_us'] / r['span_us']:.0f}%) | {r['median_kernel_us']:.2f} |")
         md += ["", "Σ kernel µs can exceed the span: consecutive graph kernels overlap slightly "

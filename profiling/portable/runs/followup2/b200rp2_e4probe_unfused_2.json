@@ -1,0 +1,191 @@
+{
+ "mode": "unfused",
+ "fused": false,
+ "pre": null,
+ "eager_us": {
+  "median": 6131.839990615845,
+  "p10": 5961.376190185547,
+  "p90": 6255.583763122559
+ },
+ "graph_us": {
+  "median": 1586.9600176811218,
+  "p10": 1584.5119953155518,
+  "p90": 1589.9200439453125
+ },
+ "graph_window_unix": [
+  1797229151.4277065,
+  1797229151.5484161
+ ],
+ "eager_kernel_us_per_step": 1922.7357999999822,
+ "kernels": [
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native",
+   "per_step_us": 325.1927999999924,
+   "calls_per_step": 160.0,
+   "median_us": 1.9840000000003783
+  },
+  {
+   "name": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_TNT",
+   "per_step_us": 258.6361999999957,
+   "calls_per_step": 32.0,
+   "median_us": 8.080000000000837
+  },
+  {
+   "name": "nvjet_sm100_tst_64x16_64x16_4x1_2cta_h_bz_TNT",
+   "per_step_us": 161.5108000000054,
+   "calls_per_step": 32.0,
+   "median_us": 5.087499999999636
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<c1",
+   "per_step_us": 139.45879999999616,
+   "calls_per_step": 96.0,
+   "median_us": 1.5359999999996035
+  },
+  {
+   "name": "nvjet_sm100_tst_64x8_64x16_4x1_v_bz_splitK_TNT",
+   "per_step_us": 130.9495999999972,
+   "calls_per_step": 16.0,
+   "median_us": 8.128000000000611
+  },
+  {
+   "name": "nvjet_sm100_tst_32x64_64x16_4x1_v_bz_splitK_TNN",
+   "per_step_us": 126.23419999999878,
+   "calls_per_step": 32.0,
+   "median_us": 3.9360000000015134
+  },
+  {
+   "name": "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, false, float, __nv_bfloat16, __nv_bfloat16, true, false, false, fals",
+   "per_step_us": 125.66940000000731,
+   "calls_per_step": 48.0,
+   "median_us": 2.2399999999979627
+  },
+  {
+   "name": "cudnn_generated_fort_native_sdpa_sm100_flash_fprop_f16_knob_1_8x128x64_4x1x1_cga1x1x1_kernel0_0",
+   "per_step_us": 115.22579999999326,
+   "calls_per_step": 16.0,
+   "median_us": 7.263999999995576
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor",
+   "per_step_us": 75.89740000000384,
+   "calls_per_step": 48.0,
+   "median_us": 1.5679999999993015
+  },
+  {
+   "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::Red",
+   "per_step_us": 75.89119999999794,
+   "calls_per_step": 32.0,
+   "median_us": 2.367999999998574
+  },
+  {
+   "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::opera",
+   "per_step_us": 67.7495999999982,
+   "calls_per_step": 32.0,
+   "median_us": 2.175999999999476
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}::operat",
+   "per_step_us": 53.3745999999921,
+   "calls_per_step": 32.0,
+   "median_us": 1.6640000000006694
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>, false>(int, at::native::CUDAFunctorOnSelf_ad",
+   "per_step_us": 52.70999999999422,
+   "calls_per_step": 32.0,
+   "median_us": 1.6639999999970314
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::converting_copy_kernel_cuda<float, c10::BFloat16>(at::TensorIteratorBase&)::{lambda(float)#1}, std",
+   "per_step_us": 48.12800000000588,
+   "calls_per_step": 32.0,
+   "median_us": 1.503500000000713
+  },
+  {
+   "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectorized<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1, 16, 8>(char*,",
+   "per_step_us": 47.60260000000744,
+   "calls_per_step": 32.0,
+   "median_us": 1.5675000000010186
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::BFloat16, float>(at::TensorIteratorBase&)::{lambda(c10::BFloat16)",
+   "per_step_us": 43.38679999999895,
+   "calls_per_step": 32.0,
+   "median_us": 1.4715000000001055
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<4, at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)",
+   "per_step_us": 43.13000000000129,
+   "calls_per_step": 32.0,
+   "median_us": 1.359999999998763
+  },
+  {
+   "name": "void at::native::vectorized_elementwise_kernel<8, at::native::(anonymous namespace)::silu_kernel(at::TensorIteratorBase&)::{lambda()#1}::operator()() const::{la",
+   "per_step_us": 31.9879999999961,
+   "calls_per_step": 16.0,
+   "median_us": 1.999999999998181
+  }
+ ],
+ "layer0_ptrs": {
+  "n1": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 0.00390625
+  },
+  "n2": {
+   "mod_4k": 0,
+   "mod_2m": 4096,
+   "mb": 0.00390625
+  },
+  "wo": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 8.0
+  },
+  "wd": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 32.0
+  },
+  "kc": {
+   "mod_4k": 0,
+   "mod_2m": 8192,
+   "mb": 1.0
+  },
+  "vc": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 1.0
+  },
+  "wq": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 8.0
+  },
+  "wk": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 2.0
+  },
+  "wv": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 2.0
+  },
+  "wg": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 32.0
+  },
+  "wu": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 32.0
+  }
+ },
+ "clocks_after": "1965 MHz, 3996 MHz, 1965 MHz, 1000.00 W",
+ "gpu": "NVIDIA B200",
+ "torch": "2.15.0+cu132",
+ "host": "<redacted>"
+}

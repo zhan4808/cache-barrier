@@ -26,6 +26,15 @@ And for E4 in graph mode, take one nsys trace to count kernels inside the graph:
     nsys profile --cuda-graph-trace=node -o runs/llama_graph python decode_floor_bench.py --only llama --nsys
 """
 import argparse, json, math, os, platform, statistics, subprocess, time
+# count_kernels() runs torch.profiler. By default Kineto leaves CUPTI attached afterwards, and every later
+# CUDA-graph replay in the process then costs about 0.6-1.3 us more per kernel (B200, torch 2.15 + CUDA 13.2:
+# fused b1 E4 step 1425 -> 1800-2470 us). Before 2026-12-14 this inflated every E4 config after the first
+# (b1 KV-1k unfused) and E5 when run after E4. TEARDOWN_CUPTI=1 makes Kineto detach; TEARDOWN_CUPTI=0 here
+# restores the old behaviour, to reproduce it.
+if os.environ.get("TEARDOWN_CUPTI") == "0":
+    del os.environ["TEARDOWN_CUPTI"]
+else:
+    os.environ.setdefault("TEARDOWN_CUPTI", "1")
 import torch
 import torch.nn.functional as F
 
@@ -70,7 +79,9 @@ def eager_time_us(fn, n_rep=200):
 
 
 def l2_bytes():
-    return torch.cuda.get_device_properties(0).L2_cache_size
+    """Cache to flush. ROCm: the 256 MiB Infinity Cache, not the 4 MiB per-XCD L2 torch reports (LLC_MB overrides)."""
+    l2 = torch.cuda.get_device_properties(0).L2_cache_size
+    return l2 + int(float(os.environ.get("LLC_MB", 256 if torch.version.hip else 0)) * 2**20)
 
 
 _flush = None
@@ -87,8 +98,22 @@ def clocks():
         out = subprocess.run(["nvidia-smi", "--query-gpu=clocks.sm,clocks.mem,clocks.max.sm,power.limit",
                               "--format=csv,noheader"], capture_output=True, text=True).stdout.strip()
         return out
+    except FileNotFoundError:   # ROCm
+        try:
+            return subprocess.run(["amd-smi", "metric", "-g", "0", "-c", "-p", "--csv"], capture_output=True,
+                                  text=True).stdout.strip().splitlines()[-1]
+        except Exception as ex:
+            return f"unavailable: {ex}"
     except Exception as ex:
         return f"unavailable: {ex}"
+
+
+def driver():
+    try:
+        return subprocess.run(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
+                              capture_output=True, text=True).stdout.strip()
+    except FileNotFoundError:   # ROCm
+        return f"hip {torch.version.hip}"
 
 
 # ---------- E1 ----------
@@ -295,8 +320,7 @@ def main():
     prop = torch.cuda.get_device_properties(0)
     res = {"gpu": prop.name, "sms": prop.multi_processor_count, "l2_mb": prop.L2_cache_size / 2**20,
            "torch": torch.__version__, "cuda": torch.version.cuda,
-           "driver": subprocess.run(["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
-                                    capture_output=True, text=True).stdout.strip(),
+           "driver": driver(),
            "host": platform.node(), "clocks_start": clocks(), "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
     todo = [a.only] if a.only else ["floor", "sweep", "chain", "llama"] + (["pdl"] if a.pdl else [])
     for name in todo:

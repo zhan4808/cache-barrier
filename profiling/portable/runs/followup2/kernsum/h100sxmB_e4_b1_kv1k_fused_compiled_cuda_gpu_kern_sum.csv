@@ -1,0 +1,22 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+16.9,4943850,208,23768.5,23552.0,23200,25696,487.5,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_8
+16.6,4875459,208,23439.7,23200.0,22816,26144,550.2,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_13
+9.4,2743694,182,15075.2,15040.0,14304,16096,407.1,triton_red_fused_add_mm_mul_silu_split_with_sizes_t_15
+9.3,2714507,208,13050.5,12960.0,12608,15008,343.6,triton_red_fused_mm_mul_silu_split_with_sizes_t_9
+8.9,2597520,99,26237.6,12800.0,1600,80544,26895.4,"void at::native::<unnamed>::distribution_elementwise_grid_stride_kernel<float, (int)4, void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 1)], void at::native::<unnamed>::distribution_nullary_kernel<c10::BFloat16, float, float4, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_and_transform<c10::BFloat16, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 1)], void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T4, const T5 &, T6)::[lambda(int, float) (instance 1)]>(long, at::PhiloxCudaState, T3, T4)"
+6.4,1864622,416,4482.3,4448.0,4320,5344,135.3,triton_red_fused_mm_t_view_6
+5.6,1641810,416,3946.7,3936.0,3744,4736,135.7,cudnn_generated_fort_native_sdpa_sm80_flash_fprop_wmma_f16_knob_2_16x128x64_1x4x1_cga1x1x1_kernel0_0
+4.6,1343059,208,6457.0,6399.5,6144,7872,264.7,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_11
+4.2,1219184,64,19049.8,13103.5,4352,46015,16490.4,"void at::native::vectorized_elementwise_kernel<(int)8, at::native::AUnaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>, (bool)0>(int, T2, T3)"
+4.0,1175960,208,5653.7,5600.0,5504,7488,207.6,triton_red_fused__to_copy_add_mean_mm_mul_pow_rsqrt_t_1
+3.3,967479,416,2325.7,2335.0,2239,2560,60.7,"void cudnn::fusion::lean_reduction_kernel<(bool)0, (bool)0, (bool)0>(void *, float *, float *, float *, float *, const float *, float *, float *, float *, float *, float *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, bool, const void *, bool, long, const void *, bool, bool)"
+1.6,457565,416,1099.9,1088.0,1024,1503,43.3,triton_poi_fused_copy_mm_slice_split_with_sizes_view_5
+1.5,445917,416,1071.9,1056.0,960,1376,49.8,triton_poi_fused_add_mm_mul_slice_split_with_sizes_sub_view_2
+1.5,438651,416,1054.4,1056.0,928,1440,52.8,triton_poi_fused_add_mm_mul_slice_split_with_sizes_sub_view_3
+1.4,400153,416,961.9,960.0,896,1056,37.4,triton_poi_fused_copy_slice_4
+1.2,347835,26,13378.3,13312.0,13151,14304,241.8,triton_red_fused_add_mm_mul_silu_split_with_sizes_t_14
+1.0,285405,208,1372.1,1376.0,1280,1760,43.4,triton_red_fused__to_copy_add_mean_mm_pow_12
+0.9,276060,208,1327.2,1312.0,1279,1600,37.5,triton_red_fused__to_copy_add_mean_mm_pow_10
+0.9,272543,208,1310.3,1312.0,1216,1632,46.2,triton_red_fused__to_copy_add_mean_mm_pow_7
+0.9,270046,208,1298.3,1280.0,1216,2176,78.7,triton_red_fused__to_copy_mean_pow_0
+0.1,31807,32,994.0,944.0,896,1760,154.4,"void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<c10::BFloat16>, std::array<char *, (unsigned long)1>, (bool)0>(int, T2, T3)"

@@ -1,0 +1,67 @@
+{
+ "mode": "alone",
+ "fused": true,
+ "pre": null,
+ "eager_us": {
+  "median": 9583.536148071289,
+  "p10": 9436.384201049805,
+  "p90": 9785.216331481934
+ },
+ "graph_us": {
+  "median": 2664.528012275696,
+  "p10": 2656.64005279541,
+  "p90": 2702.7840614318848
+ },
+ "graph_window_unix": [
+  1797231880.1731377,
+  1797231880.3676596
+ ],
+ "eager_kernel_us_per_step": null,
+ "kernels": [],
+ "layer0_ptrs": {
+  "n1": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 0.00390625
+  },
+  "n2": {
+   "mod_4k": 0,
+   "mod_2m": 4096,
+   "mb": 0.00390625
+  },
+  "wo": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 8.0
+  },
+  "wd": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 32.0
+  },
+  "kc": {
+   "mod_4k": 0,
+   "mod_2m": 8192,
+   "mb": 1.0
+  },
+  "vc": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 1.0
+  },
+  "wqkv": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 12.0
+  },
+  "wgu": {
+   "mod_4k": 0,
+   "mod_2m": 0,
+   "mb": 64.0
+  }
+ },
+ "clocks_after": "1980 MHz, 2619 MHz, 1980 MHz, 700.00 W",
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "torch": "2.15.0+cu132",
+ "host": "<redacted>"
+}
