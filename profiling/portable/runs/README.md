@@ -277,3 +277,99 @@ nodes and the first follow-up's `b200rp`.
    SUMMARY.md shows both side by side. The B200's sessions agree within about 2% and were not rerun.
 11. **Cost.** RunPod, this round: about $28.73 (B200, H100 SXM and MI350X pods). All three pods are
    terminated.
+
+## Third follow-up (round 3), 2026-12-14 (UTC)
+
+Results: [round3/SUMMARY.md](round3/SUMMARY.md) and `round3/summary.json` (rebuild with
+`python ../summarize_round3.py`). Logs are committed this round (`git add -f`, as round 2's server logs were).
+
+| what | script | node | files |
+|---|---|---|---|
+| 1. gpt-oss-20b through the chat endpoint: base, EAGLE-3, n-gram, temperature 0 and default | `../gptoss_vllm_bench_v2.sh <tag> chat` | B200, H100 | `round3/gptoss/<tag>_chat_<server>_<data>_<t0\|tdef>_c<C>_s<K>.json`, `<tag>_chat_*_server.log` |
+| 2. gpt-oss-20b random 3:1 at C=64/128/192, 3 sessions | `../gptoss_vllm_bench_v2.sh <tag> hic` | H100 | `round3/gptoss/h100r3_base_hic_*`, `h100r3b_base_hic_*`, `h100r3b_hic_driver.log`, `clocks_h100r3b_hic.csv` |
+| 3a. E4 Llama-1B step with torch SDPA vs FlashInfer decode; nsys of each fused b1 KV-1k step | `../decode_floor_bench.py --only llama --attn <a> --e4 ...`, `../nsys_e4.py --attn`, `../kernsum_replay.py` | B200, H100 | `round3/<tag>_E4_<attn>_<i>.json`, `round3/kernsum/`, `<tag>_kernsum.log` |
+| 3b. cold GEMV at the four Llama-1B shapes: cuBLAS vs a tuned Triton GEMV | `../gemv_splitk.py` | B200, H100 | `round3/<tag>_gemvsplitk_<i>.json` |
+| 4. MI350X: 30 s GEMM then 30 s attention with power, CK fmha vs aiter; E5 | `../round3_amd_node.sh` (`../sustain_clock.py`, `../amd_power_log.py`) | MI350X | `round3/mi350x3_*`, `clocks_mi350x3.csv` |
+| 5. Llama-3.2-1B in vLLM (and SGLang) at one user; nsys of vLLM's decode steps | `../llama1b_engine.sh`, `../vllm_decode_trace.py` | B200 (vLLM), H100 (vLLM, SGLang) | `round3/engine/` |
+
+Node drivers: `../round3_nvidia_node.sh <tag> <b200|h100>` and `../round3_amd_node.sh <tag>`; the steps run after them on each
+node are in `round3/scripts/`.
+
+### Nodes
+
+| tag | instance | driver | stack |
+|---|---|---|---|
+| `b200r3` | RunPod secure cloud, 1x B200, `vllm/vllm-openai:v0.35.0` container (cgroup: 20.4 CPUs) | 595.112.13 | bench venv: torch 2.15.0+cu132, Triton 3.9.0, flashinfer-python 0.7.7; image: vLLM 0.35.0, torch 2.14.0+cu132 |
+| `h100r3` | Lambda on-demand 1x H100 SXM (26 vCPU host, Xeon Platinum 8480+); the same image under Docker with `--cpus 6.8`, the CPU quota of round 2's RunPod H100 | 580.105.08 | same as `b200r3` |
+| `mi350x3` | RunPod secure cloud, 1x MI350X (`AMD Instinct MI350 OAM`, 1000 W), `rocm/vllm:latest` of 2026-12-14 | ROCm 10.2 | torch 2.14.0+rocm10.2.0 (HIP 7.17), flash_attn 2.8.3 (Composable Kernel), aiter |
+
+The H100 ran on Lambda to keep the RunPod balance for the B200 and MI350X. RunPod still lists no MI355X, and
+Lambda had no B200 capacity. `h100r3b` is a second pass on the
+`h100r3` node (item 2).
+
+### Things to know before using the numbers
+
+1. **Chat runs time reasoning tokens.** vLLM 0.35.0's `openai-chat` client starts TTFT at the first chunk with
+   content *or* reasoning (`delta.reasoning`), records inter-token gaps on both, and takes the token count from the
+   server's `usage.completion_tokens`, which includes reasoning. So TTFT and TPOT cover gpt-oss's whole output.
+   "Default sampling" means the client sends no temperature and the server applies the model's generation config.
+2. **Random-token prompts and the chat template do not mix with `--ignore-eos`.** gpt-oss ends its reply to a
+   random-token prompt after a few hundred tokens; `--ignore-eos` makes the server generate on to the requested
+   ~1,050 tokens, and those tokens, after the end of the reply, are never streamed. At temperature 0 the client's
+   last chunk arrives about 17% of the way through each request (B200; 1048 tokens per request, median 474 ms to
+   the last chunk, about 3 s of wall time per request), so TPOT comes out 6–8× too fast. SUMMARY.md therefore
+   gives random 3:1 chat points as output tok/s ÷ C, which uses the server's token count and the run's wall time,
+   and prints the stream coverage under each table (about 0.8 at default sampling, about 0.17 at temperature 0).
+   Speculative acceptance on those forced tokens says little about a draft model on text; use the ShareGPT tables
+   for EAGLE-3 and n-gram (ShareGPT requests end at EOS or 1024 tokens, with no `--ignore-eos`).
+3. **B200 order.** To stay within the RunPod balance, the B200 ran its n-gram server last: when the node script
+   started it, `round3/scripts/post_b200r3.sh` stopped it (`gptoss/b200r3_chat_ngram_server_stopped.log`), reran
+   item 3 (next item), then ran the n-gram points on a new server start (`CHAT_SERVERS=ngram`,
+   `gptoss/b200r3_chat_ngram_driver.log`).
+4. **B200 item 3 was run twice.** The B200 container had no `Python.h`, so Triton could not build its launcher:
+   in the first pass torch.compile (the compiled column) and every Triton GEMV failed, while the eager CUDA-graph
+   steps and cuBLAS timings ran normally. After installing `python3.12-dev` the E4 and GEMV processes were rerun
+   after the main queue (all fresh processes, as before). The first pass is kept as `*_nohdr.json`/`.log`; its
+   eager graph timings match the rerun within 3 µs (fused b1 SDPA, KV 1k: 1452.5–1454.3 vs 1453.1–1454.2 µs;
+   KV 4k: 1481.8–1484.0 vs 1483.3–1484.2) and its cuBLAS GEMVs within 0.1 µs. The H100 container got the package before its E4 started. `round3_nvidia_node.sh`
+   now installs it.
+5. **FlashInfer.** `--attn flashinfer` calls `flashinfer.single_decode_with_kv_cache` (one request, HND layout),
+   checked against SDPA before the runs (max error 0.002, `<tag>_flashinfer_test.txt`). Its kernel plus a
+   merge-states kernel take more time per step than cuDNN's attention on both chips (`kernsum/`), and the compiled
+   step is 140–250 µs slower with it than with SDPA. Why compile loses more than eager was not investigated.
+6. **GEMV tuning.** `gemv_splitk.py` sweeps up to 192 Triton configs per shape (split-K 1–8, 4–32 rows per
+   program, K tile 256/512, 4/8 warps, 2–4 stages; 168 for K = 2048, where split 8 leaves less than a 512 tile) and checks each one
+   against an fp32 reference before timing it. The best config per shape and chip is in `summary.json` and in the JSONs.
+7. **MI350X kernels.** A profile of each backend in its own process (`round3/scripts/post_mi350.sh`,
+   `mi350x3_kernel_names.txt`) shows `flash_attn` running CK's `ck_tile::FmhaFwdKernel`, `aiter_fa` running aiter's
+   assembly `aiter::fmha_fwd_hd128_bf16`, and torch SDPA (non-causal) dispatching to that same aiter kernel. So the
+   torch SDPA runs repeat aiter rather than adding a third kernel. In one process only the first
+   `torch.profiler` session recorded kernels on this stack, which is why `mi350x3_stack.txt` shows empty lists
+   for the second and third backend. Every GEMM and attention phase ran at the 1000 W cap.
+8. **vLLM at batch 1 (item 5).** For `unsloth/Llama-3.2-1B-Instruct` (the ungated copy of Llama-3.2-1B-Instruct)
+   vLLM 0.35.0 logs "Using Transformers modeling backend", which wraps the model with vLLM's own attention
+   (FlashInfer on the B200, FLASH_ATTN on the H100), merged QKV and gate-up linears, torch.compile and CUDA graphs.
+   The decode trace runs the engine in-process (`VLLM_ENABLE_V1_MULTIPROCESSING=0`) under nsys, so its
+   launch-to-launch time is not the served step time: use its in-graph kernel time and the served TPOT from the
+   benchmark. SGLang ran on the H100 only (it was dropped from the B200 for the RunPod balance).
+9. **Hosts.** `host` in each JSON is `<redacted>`, `<b200-host-r3>`, `<h100-host-r3>` or `<amd-host-r3>`.
+   The nsys reports and SQLite exports are kept outside the repo.
+10. **Item 2: the H100's first server compiled kernels while it served.** On `h100r3` per-user speed rose session
+   by session (C=64: 39.4, 57.9, 67.2 tok/s; C=128: 41.6, 42.5, 48.5). Polled during the run, the server's
+   torch.compile cache directory gained 84, 78, 50, 112, 52, 50, 24, 8, 32, 36 and 16 Triton cubins in the minutes
+   17:56 to 18:06 UTC (at least 540), almost all `_topk_forward` and `_sum_bitmatrix_rows`, vLLM's MoE routing
+   kernels, compiled in pairs for each new token count. vLLM's log warns about a JIT compile during inference only
+   once per kernel name, so the log shows five warnings in the first minute and nothing after. A new server with the
+   same settings (`h100r3b`), started at 19:50 after the node's other items, ran 73.0–74.5 / 46.5–48.3 / 36.2–36.9
+   tok/s at C = 64 / 128 / 192: sessions within 4% of each other and 2–8% above round 2's main sweep, still below
+   round 2's single rechecks (78.9 / 51.7 / 40.1). Round 2 (item 10 of the second follow-up) ruled lazy compilation
+   out because the server log's last warning came 9 s into the first slow session. Since the log stops after the
+   first compile of each kernel, that argument does not hold, and lazy compiles of these routing kernels are the
+   likely cause of round 2's slow main-sweep sessions too (round 2's cache was not inspected). The post-script's
+   own cubin counts (`round3/scripts/post_h100r3.sh`) were dropped: it took the first cache directory by name,
+   which need not be the base server's.
+11. **The H100 container.** Lambda's VM has 26 vCPUs; the vLLM container ran with `--cpus 6.8` to match round 2's
+   RunPod H100, whose cgroup allowed 6.8 CPUs. The B200 pod's cgroup allowed 20.4 CPUs. The host CPU models differ
+   (the B200's was not recorded), which matters for item 5, where much of each served step is host-side.
+12. **Cost.** RunPod: about $14.50 (B200 about 1.3 h, MI350X about 0.4 h). Lambda: H100 SXM about 2.5 h, about
+   $12.50. All three instances are terminated.

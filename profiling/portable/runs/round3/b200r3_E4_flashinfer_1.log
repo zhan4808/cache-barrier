@@ -1,0 +1,53 @@
+== llama
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/blockscaled_contiguous_gather_grouped_gemm_act_fusion.py:4156: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/blackwell/moe_w4a16_kernel.py:2893: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:29: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:31: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/utils.py:34: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:968: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  a_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/fused_moe/cute_dsl/hopper/contiguous_grouped_gemm_finalize_fusion.py:970: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  b_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:447: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  epi_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_blackwell.py:2690: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gemm/kernels/cute_dsl/low_latency_blockscaled_gemm.py:120: DSLDeprecationWarning: cutlass.utils.smem_allocator.get_smem_capacity_in_bytes is deprecated; use cutlass.memory.get_smem_capacity_in_bytes instead. It will be removed in a future release.
+  _SMEM_CAPACITY_BYTES = cutlass.utils.get_smem_capacity_in_bytes("sm_100")
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gemm/kernels/grouped_gemm_masked_rubin.py:218: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  c_layout: utils.LayoutEnum,
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_chunked.py:95: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/collective_store_tma.py:6: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm120.py:9: DSLDeprecationWarning: cutlass.utils.tensormap_manager.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils.tensormap_manager import TensorMapManager, TensorMapUpdateMode
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/gdn_kernels/blackwell/gated_delta_net_cp_prefill.py:55: DSLDeprecationWarning: cutlass.utils.TensorMapUpdateMode is deprecated; use cutlass.tensor_utils.TensorMapUpdateMode instead. It will be removed in a future release.
+  from cutlass.utils import TensorMapManager, TensorMapUpdateMode
+/root/pp/avenv/lib/python3.12/site-packages/flashinfer/cute_dsl/availability.py:136: DSLDeprecationWarning: Arch from arch.py is deprecated. Use Arch from enums.py instead.
+  from cutlass.base_dsl.arch import Arch
+USDT:2026-12-14 18:59:58 35339:35339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:59:58 35339:35339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/root/pp/avenv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:3115: UserWarning: Dynamo detected a call to a `functools.lru_cache`-wrapped function at 'decode.py:1292'. Dynamo ignores the cache wrapper and directly traces the wrapped function. Silent incorrectness is only a *potential* risk, not something we have observed. Enable TORCH_LOGS=+dynamo for a DEBUG stack trace.
+
+This call originates from:
+  File "/root/pp/avenv/lib/python3.12/site-packages/flashinfer/decode.py", line 1292, in single_decode_with_kv_cache
+    get_single_decode_module(
+
+  torch._dynamo.utils.warn_once(msg)
+/root/pp/avenv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-14 19:00:03 35339:35339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 19:00:03 35339:35339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": true, "kernels": 688, "graph_us": 1495.8, "eager_us": 5909.3, "tbs": 1.32}
+USDT:2026-12-14 19:00:07 35339:35339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 19:00:07 35339:35339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 19:00:07 35339:35339 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 19:00:07 35339:35339 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 1512.1, "eager_us": 5859.3, "tbs": 1.38}
+wrote runs/round3/b200r3_E4_flashinfer_1.json

@@ -1,0 +1,80 @@
+{
+ "graph_launches": 528,
+ "decode_graphs": 509,
+ "kernels_per_decode_graph": 195,
+ "graph_span_us": 1213.451,
+ "graph_kernel_us": 1127.976,
+ "graph_idle_us": 86.304,
+ "launch_to_launch_us": 2114.4669999999996,
+ "non_graph_kernels_per_step": 18.2,
+ "per_token_wall_us": 2127.44215234375,
+ "per_token_kernel_us": 1363.779212890625,
+ "top_kernels_us_per_step": [
+  [
+   "nvjet_sm90_tst_128x8_64x12_2x1_15...",
+   403.53
+  ],
+  [
+   "nvjet_sm90_tst_64x8_64x16_2x1__16...",
+   219.52
+  ],
+  [
+   "nvjet_sm90_tst_64x8_64x16_4x1__14...",
+   202.43
+  ],
+  [
+   "device_kernel",
+   141.63
+  ],
+  [
+   "reshape_and_cache_flash_kernel",
+   31.82
+  ],
+  [
+   "triton_red_fused_add_rms_norm__11...",
+   30.66
+  ],
+  [
+   "triton_red_fused_add_rms_norm__8...",
+   28.95
+  ],
+  [
+   "splitKreduce_kernel",
+   25.23
+  ],
+  [
+   "triton_poi_fused_3",
+   19.01
+  ],
+  [
+   "triton_poi_fused_mul_silu_slic_10...",
+   18.2
+  ],
+  [
+   "triton_red_fused__to_copy_embe_2...",
+   2.47
+  ],
+  [
+   "triton_poi_fused__to_copy_cat__4...",
+   2.26
+  ]
+ ],
+ "kernel_count_histogram": [
+  [
+   195,
+   511
+  ],
+  [
+   8,
+   15
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   6,
+   1
+  ]
+ ]
+}

@@ -1,0 +1,16 @@
+== llama
+USDT:2026-12-14 18:10:38 2332:2332 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:10:38 2332:2332 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/root/pp/avenv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:10: fatal error: Python.h: No such file or directory
+    9 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"batch": 1, "kv_len": 1024, "fused": true, "kernels": 672, "graph_us": 1453.5, "eager_us": 4763.0, "tbs": 1.36}
+USDT:2026-12-14 18:10:46 2332:2332 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:10:46 2332:2332 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/root/pp/avenv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c:9:10: fatal error: Python.h: No such file or directory
+    9 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+{"batch": 1, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 1482.6, "eager_us": 4984.1, "tbs": 1.4}
+wrote runs/round3/b200r3_E4_sdpa_2.json

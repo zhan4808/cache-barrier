@@ -1,0 +1,7 @@
+image: vllm/vllm-openai:v0.35.0
+NVIDIA H100 80GB HBM3, 580.105.08, 1980 MHz, 700.00 W
+avenv: torch 2.15.0+cu132 triton 3.9.0
+item-3 E4 python: ./avenv/bin/python (torch 2.15.0+cu132 flashinfer 0.7.7)
+image vllm: 0.35.0 torch 2.14.0+cu132
+nsys: NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0
+nproc: 26; cgroup cpu.max: 680000 100000

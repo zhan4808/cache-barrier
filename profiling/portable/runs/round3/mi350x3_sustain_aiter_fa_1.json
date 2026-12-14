@@ -1,0 +1,25 @@
+{
+ "gpu": "AMD Instinct MI350X",
+ "chip": "MI350X",
+ "spec_bf16_dense_tflops": 2306.9,
+ "torch": "2.14.0+rocm10.2.0",
+ "host": "<redacted>",
+ "gemm": {
+  "tflops": 1228.1163844357882,
+  "clk_median_mhz": 1357,
+  "clk_p10_mhz": 1353,
+  "samples": 87
+ },
+ "attn": {
+  "backend": "aiter_fa",
+  "B": 16,
+  "H": 16,
+  "S": 8192,
+  "D": 128,
+  "causal": false,
+  "tflops": 975.9165847770703,
+  "clk_median_mhz": 1221,
+  "clk_p10_mhz": 1216,
+  "samples": 87
+ }
+}

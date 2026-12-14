@@ -1,0 +1,4 @@
+== pdl
+W1214 18:29:00.208980    1195 queue_controller.cpp:221] [queue-intercept] replacing hsa_amd_queue_create queue with a system-memory InterceptQueue for agent 351020464; priority and CU mask from the descriptor are not preserved
+W1214 18:29:00.878193    1195 queue_controller.cpp:221] [queue-intercept] replacing hsa_amd_queue_create queue with a system-memory InterceptQueue for agent 351020464; priority and CU mask from the descriptor are not preserved
+wrote runs/round3/mi350x3_E5_1.json

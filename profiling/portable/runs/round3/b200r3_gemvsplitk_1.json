@@ -1,0 +1,6401 @@
+{
+ "meta": {
+  "gpu": "NVIDIA B200",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "triton": "3.9.0",
+  "l2_mb": 126.5,
+  "host": "<redacted>",
+  "time": 1797274875.9203067
+ },
+ "shapes": {
+  "o_proj": {
+   "n": 2048,
+   "k": 2048,
+   "MB": 8.0,
+   "copies": 48,
+   "gemvs_per_window": 96,
+   "cublas_mm_us": 4.10866675277551,
+   "cublas_linear_us": 4.280333407223225,
+   "best": {
+    "split_k": 4,
+    "block_n": 16,
+    "block_k": 256,
+    "num_warps": 8,
+    "num_stages": 3,
+    "us": 4.36533335596323,
+    "TBps": 1.9216420181383873
+   },
+   "best_split_k1": {
+    "split_k": 1,
+    "block_n": 4,
+    "block_k": 512,
+    "num_warps": 4,
+    "num_stages": 2,
+    "us": 4.511999897658825,
+    "TBps": 1.859177347134396
+   },
+   "sweep": [
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.968666488925616,
+     "TBps": 1.2037608649130949
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.969333315889041,
+     "TBps": 1.203645688874605
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.973666449387868,
+     "TBps": 1.2028977957120868
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.578666761517525,
+     "TBps": 1.8321071257039316
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.5649999131759005,
+     "TBps": 1.8375921488603033
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.586666511992614,
+     "TBps": 1.8289116895825257
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.511999897658825,
+     "TBps": 1.859177347134396
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.5169998581210775,
+     "TBps": 1.8571193853190386
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.518333201607068,
+     "TBps": 1.8565713562285235
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.692333439985911,
+     "TBps": 1.7877263215175916
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.71000000834465,
+     "TBps": 1.7810208036386423
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.695000126957893,
+     "TBps": 1.7867109208014795
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.136333112915357,
+     "TBps": 1.1754787602078542
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.137666766842206,
+     "TBps": 1.175259125148431
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.134333252906799,
+     "TBps": 1.1758082644348247
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.403333197037379,
+     "TBps": 1.3100377165881585
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.407999744017919,
+     "TBps": 1.3090836977375109
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.401666750510533,
+     "TBps": 1.3103787383701297
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.626666816572349,
+     "TBps": 1.8130996530704742
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.625999989608924,
+     "TBps": 1.813361007099605
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.626999919613202,
+     "TBps": 1.8129691259431129
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.893333340684573,
+     "TBps": 1.7142931854355217
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.900333471596241,
+     "TBps": 1.711844316029269
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.900999988118808,
+     "TBps": 1.711611512004894
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.20700000723203,
+     "TBps": 1.1639528224756845
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.20700000723203,
+     "TBps": 1.1639528224756845
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.207666834195455,
+     "TBps": 1.1638451378193269
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.821333120266597,
+     "TBps": 1.2297607889984048
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.8246666342020035,
+     "TBps": 1.2291601113467232
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.820666914184888,
+     "TBps": 1.2298809054220603
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.219999700784683,
+     "TBps": 1.6070131189354289
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.219999700784683,
+     "TBps": 1.6070131189354289
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.220333114266396,
+     "TBps": 1.6069104818378697
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.081000116964181,
+     "TBps": 1.6509757541615768
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.077333189547062,
+     "TBps": 1.6521681140150526
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.0759998460610705,
+     "TBps": 1.6526020989755317
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.970333099365234,
+     "TBps": 1.0524789736414
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.956000044941902,
+     "TBps": 1.0543750568896906
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.956666871905327,
+     "TBps": 1.0542866925370271
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.229999949534734,
+     "TBps": 1.1602500772548174
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.2280000895261765,
+     "TBps": 1.160571097966036
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.241666937867801,
+     "TBps": 1.158380808172034
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.138333429892858,
+     "TBps": 1.3665937335936507
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.144666423400243,
+     "TBps": 1.365185255306022
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.139666462937991,
+     "TBps": 1.3662970212857186
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.87099976837635,
+     "TBps": 1.428821040870166
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.85233358045419,
+     "TBps": 1.4333783070767772
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.860666433970134,
+     "TBps": 1.4313402911616295
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.3076669573783875,
+     "TBps": 1.580469925366866
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.305666476488113,
+     "TBps": 1.5810658353995375
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.3013333429892855,
+     "TBps": 1.5823581460112222
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.255000044902165,
+     "TBps": 1.5963097865503777
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.2459997435410815,
+     "TBps": 1.5990484960141533
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.26033341884613,
+     "TBps": 1.5946913117610073
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.490666712323825,
+     "TBps": 1.8680094821953674
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.495666672786077,
+     "TBps": 1.865931931915533
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.495666672786077,
+     "TBps": 1.865931931915533
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.532333463430405,
+     "TBps": 1.8508364549264391
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.531000119944413,
+     "TBps": 1.851381103053891
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.523666575551033,
+     "TBps": 1.8543824704804144
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.325000112255414,
+     "TBps": 1.575325412800224
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.328333626190822,
+     "TBps": 1.5743398571678668
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.327333385745685,
+     "TBps": 1.5746354494061419
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.0370000923673315,
+     "TBps": 1.6653976267960424
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.0493332867821055,
+     "TBps": 1.661329827832772
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.052333387235801,
+     "TBps": 1.6603433219971102
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.475000003973643,
+     "TBps": 1.8745492720784829
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.468333286543687,
+     "TBps": 1.8773460845595733
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.466999943057696,
+     "TBps": 1.87790644883195
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.582666791975498,
+     "TBps": 1.8305079511102391
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.5846666519840555,
+     "TBps": 1.8297094721967964
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.5846666519840555,
+     "TBps": 1.8297094721967964
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.402333413561185,
+     "TBps": 1.5527749507171351
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.410666887958844,
+     "TBps": 1.5503833767087765
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.40066696703434,
+     "TBps": 1.5532540797653414
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.143666639924049,
+     "TBps": 1.6308615210187623
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.1376667494575186,
+     "TBps": 1.6327660802222614
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.144999983410041,
+     "TBps": 1.6304388779492547
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.80266660451889,
+     "TBps": 1.746656324656609
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.803000018000603,
+     "TBps": 1.7465350756946318
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.805333291490872,
+     "TBps": 1.7456870296289906
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.710333421826363,
+     "TBps": 1.7808947369053636
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.710333421826363,
+     "TBps": 1.7808947369053636
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.701666533946991,
+     "TBps": 1.7841775760642615
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.713666478792827,
+     "TBps": 1.4681654995326805
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.709666758775711,
+     "TBps": 1.4691939747808886
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.714666719237964,
+     "TBps": 1.4679085259268805
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.377000197768211,
+     "TBps": 1.5600906995468948
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.377000197768211,
+     "TBps": 1.5600906995468948
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.377000197768211,
+     "TBps": 1.5600906995468948
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.519333605964978,
+     "TBps": 1.5198588450848622
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.516999711592992,
+     "TBps": 1.5205018014361746
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.522333085536957,
+     "TBps": 1.5190333270497292
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.1553333178162575,
+     "TBps": 1.6271708312263546
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.159666761755943,
+     "TBps": 1.6258042209580954
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.1533334578077,
+     "TBps": 1.6278022892717348
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.965333431959152,
+     "TBps": 1.4062261725485794
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.963999778032303,
+     "TBps": 1.40654062914262
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.9689997384945555,
+     "TBps": 1.4053624338264246
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.420000145832698,
+     "TBps": 1.3066367304438693
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.431000307202339,
+     "TBps": 1.3044017414530764
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.418333078424136,
+     "TBps": 1.3069761100743025
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.137333335975806,
+     "TBps": 1.6328720469151012
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.135000062485536,
+     "TBps": 1.6336140015428926
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.139000092943509,
+     "TBps": 1.6323424495591294
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.0403336236874265,
+     "TBps": 1.1915071711624947
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.042666897177696,
+     "TBps": 1.1911124184166202
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.042999689777692,
+     "TBps": 1.1910561365174193
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.448666547735532,
+     "TBps": 1.8856454872460569
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.449666788180669,
+     "TBps": 1.8852216130614676
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.435333423316479,
+     "TBps": 1.891313955316464
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.39733328918616,
+     "TBps": 1.9076579936820137
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.405666763583819,
+     "TBps": 1.9040495911625035
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.391999915242195,
+     "TBps": 1.9099745359483717
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.831999850769837,
+     "TBps": 1.736053033748236
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.821999929845333,
+     "TBps": 1.7396532812204057
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.825666546821594,
+     "TBps": 1.738331465427325
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.673333381613095,
+     "TBps": 1.4786030426463095
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.669666454195976,
+     "TBps": 1.4795593475859246
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.669000248114268,
+     "TBps": 1.4797332215306185
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.55900002270937,
+     "TBps": 1.8400105194592062
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.5526667187611265,
+     "TBps": 1.842570194174616
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.553333235283692,
+     "TBps": 1.8423004789100075
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.367000112930934,
+     "TBps": 1.92090858325395
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.36533335596323,
+     "TBps": 1.9216420181383873
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.3683334564169245,
+     "TBps": 1.9203222656176666
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.290333181619644,
+     "TBps": 1.585648334805222
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.284000188112259,
+     "TBps": 1.5875487701291853
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.286000048120816,
+     "TBps": 1.586948150517359
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.034666672348976,
+     "TBps": 1.3900698175156638
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.005999942620595,
+     "TBps": 1.3967046420482987
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.007000183065732,
+     "TBps": 1.3964720733067784
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.963999924560388,
+     "TBps": 1.6898888250371795
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.966333198050658,
+     "TBps": 1.6890948845906317
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.964666751523812,
+     "TBps": 1.6896618483859511
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.6086665242910385,
+     "TBps": 1.8201811642881751
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.60533332079649,
+     "TBps": 1.8214985573615756
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.603666563828786,
+     "TBps": 1.822158030711796
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.542333548267682,
+     "TBps": 1.513551634333151
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.545666441321373,
+     "TBps": 1.512642004123356
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.54899995525678,
+     "TBps": 1.511733297466177
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.588999966780345,
+     "TBps": 1.1053640844274364
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.57666677236557,
+     "TBps": 1.1071633809468604
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.582999765872955,
+     "TBps": 1.1062387259660298
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.773666789134343,
+     "TBps": 1.2384146225580788
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.774666408697764,
+     "TBps": 1.2382318912751409
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.7793335765600204,
+     "TBps": 1.2373794422808975
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 9.390333046515783,
+     "TBps": 0.8933237999596334
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 9.385000293453535,
+     "TBps": 0.8938314051893462
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 9.400666380921999,
+     "TBps": 0.8923418468529102
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.049999967217445,
+     "TBps": 1.386546784372652
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.051333621144295,
+     "TBps": 1.386241203209968
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.054999927679698,
+     "TBps": 1.3854018332275275
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.566000024477641,
+     "TBps": 1.1087242893022793
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.567999884486198,
+     "TBps": 1.1084313065590796
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.5706665714581804,
+     "TBps": 1.1080408733922456
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.9689997384945555,
+     "TBps": 1.4053624338264246
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.9710002193848295,
+     "TBps": 1.4048915913227429
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.9689997384945555,
+     "TBps": 1.4053624338264246
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.949666887521744,
+     "TBps": 1.207051810650364
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.946333373586337,
+     "TBps": 1.207631069349185
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.951333334048589,
+     "TBps": 1.206762443531724
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.608666852116585,
+     "TBps": 1.2693343737418608
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.588000183304151,
+     "TBps": 1.273316297297486
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.586666529377301,
+     "TBps": 1.2735741156146028
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.836666579047839,
+     "TBps": 1.0704306372339274
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.843666399518649,
+     "TBps": 1.0694753668405368
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.844666639963786,
+     "TBps": 1.0693390025351956
+    }
+   ],
+   "cublas_mm_TBps": 2.0416861490003493,
+   "cublas_linear_TBps": 1.9598024737614845
+  },
+  "qkv_fused": {
+   "n": 3072,
+   "k": 2048,
+   "MB": 12.0,
+   "copies": 32,
+   "gemvs_per_window": 64,
+   "cublas_mm_us": 4.340500105172396,
+   "cublas_linear_us": 4.468000028282404,
+   "best": {
+    "split_k": 1,
+    "block_n": 4,
+    "block_k": 256,
+    "num_warps": 8,
+    "num_stages": 4,
+    "us": 4.912000149488449,
+    "TBps": 2.5616676744829547
+   },
+   "best_split_k1": {
+    "split_k": 1,
+    "block_n": 4,
+    "block_k": 256,
+    "num_warps": 8,
+    "num_stages": 4,
+    "us": 4.912000149488449,
+    "TBps": 2.5616676744829547
+   },
+   "sweep": [
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.153499871492386,
+     "TBps": 1.7589868212823374
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.150500081479549,
+     "TBps": 1.7597247544393289
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.153499871492386,
+     "TBps": 1.7589868212823374
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 4.921500105410814,
+     "TBps": 2.5567228955590284
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 4.9195000901818275,
+     "TBps": 2.557762327337396
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 4.912000149488449,
+     "TBps": 2.5616676744829547
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 4.927999805659056,
+     "TBps": 2.553350750044764
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 4.922499880194664,
+     "TBps": 2.5562036173177924
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 4.929000046104193,
+     "TBps": 2.552832599371823
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.085499957203865,
+     "TBps": 2.4742723637576036
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.0940001383423805,
+     "TBps": 2.470143631384855
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.08200004696846,
+     "TBps": 2.4759763643658412
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.354499772191048,
+     "TBps": 1.710913371372817
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.354499772191048,
+     "TBps": 1.710913371372817
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.356000132858753,
+     "TBps": 1.7105644062991499
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.649000104516745,
+     "TBps": 1.8924517675149801
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.647500209510326,
+     "TBps": 1.8928787669683869
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.654500029981136,
+     "TBps": 1.8908876614785544
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.07699977606535,
+     "TBps": 2.478414921213902
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.071499850600958,
+     "TBps": 2.481102705446982
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.069499835371971,
+     "TBps": 2.482081548204003
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.370500031858683,
+     "TBps": 2.3429684247939884
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.373499821871519,
+     "TBps": 2.341660447960625
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.369000136852264,
+     "TBps": 2.343622961309348
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.4269999749958515,
+     "TBps": 1.6942119351504414
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.420499809086323,
+     "TBps": 1.695696020986667
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.439000066369772,
+     "TBps": 1.6914789471349547
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.040500175207853,
+     "TBps": 1.7872184769356279
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.042999844998121,
+     "TBps": 1.7865841654016617
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.040500175207853,
+     "TBps": 1.7872184769356279
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.687499884516001,
+     "TBps": 2.212380176790244
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.684500094503164,
+     "TBps": 2.2135476806777628
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.688500124961138,
+     "TBps": 2.211991161745112
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.566500127315521,
+     "TBps": 2.260470980365932
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.570000037550926,
+     "TBps": 2.2590506131365453
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.563000217080116,
+     "TBps": 2.2618931348171807
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 8.190499618649483,
+     "TBps": 1.5362813730372622
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 8.18950030952692,
+     "TBps": 1.5364688350230826
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 8.189000189304352,
+     "TBps": 1.5365626705485407
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.35899992287159,
+     "TBps": 1.7098671194291797
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.353499997407198,
+     "TBps": 1.7111459855084876
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.354999892413616,
+     "TBps": 1.71079703386247
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.5819998271763325,
+     "TBps": 1.911715638163128
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.5830000676214695,
+     "TBps": 1.9114251664509527
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.5819998271763325,
+     "TBps": 1.911715638163128
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.22900016605854,
+     "TBps": 2.0200532452324462
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.22300012037158,
+     "TBps": 2.0220009250536
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.22399989515543,
+     "TBps": 2.0216761266005405
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.673000123351812,
+     "TBps": 2.218034853939958
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.688500124961138,
+     "TBps": 2.211991161745112
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.685499869287014,
+     "TBps": 2.213158436248096
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 8.410999551415443,
+     "TBps": 1.4960067377345758
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 8.409500122070312,
+     "TBps": 1.496273478488546
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 8.409000001847744,
+     "TBps": 1.4963624684546446
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.322000175714493,
+     "TBps": 1.9903371797325076
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.322000175714493,
+     "TBps": 1.9903371797325076
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.3264998607337475,
+     "TBps": 1.98892156437045
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.634000223129988,
+     "TBps": 1.8967307170308259
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.616500206291676,
+     "TBps": 1.9017473902645425
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.6200001165270805,
+     "TBps": 1.9007419605003157
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.836999975144863,
+     "TBps": 2.155715616512011
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.834499839693308,
+     "TBps": 2.1566393599663596
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.836000200361013,
+     "TBps": 2.156084915696477
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.4294997826218605,
+     "TBps": 2.317508518975171
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.431000143289566,
+     "TBps": 2.3168682872430395
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.436500068753958,
+     "TBps": 2.314524389012653
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.03849983215332,
+     "TBps": 2.4973528667604223
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.045999772846699,
+     "TBps": 2.4936410159410998
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.051000043749809,
+     "TBps": 2.4911724195232003
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.455500144511461,
+     "TBps": 1.9491769372351626
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.465500220656395,
+     "TBps": 1.9461621793468211
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.444000173360109,
+     "TBps": 1.952655440950875
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.783500149846077,
+     "TBps": 2.175656898761364
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.793000105768442,
+     "TBps": 2.1720890333612166
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.780499894171953,
+     "TBps": 2.1767861310206773
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.402999930083752,
+     "TBps": 2.328875099542145
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.402000155299902,
+     "TBps": 2.329306115930949
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.400499794632196,
+     "TBps": 2.3299532410883033
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.342999938875437,
+     "TBps": 2.355027539575151
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.344499833881855,
+     "TBps": 2.3543666182249074
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.338499788194895,
+     "TBps": 2.357012737515656
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.169000010937452,
+     "TBps": 2.434302954802656
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.164999980479479,
+     "TBps": 2.4361881989459175
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.166999995708466,
+     "TBps": 2.4352452120090846
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.168500054627657,
+     "TBps": 2.039865751571195
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.173999980092049,
+     "TBps": 2.038048597436568
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.16749981418252,
+     "TBps": 2.040196575452645
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.751499906182289,
+     "TBps": 2.1877618369557177
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.749499890953302,
+     "TBps": 2.188522869580171
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.745499860495329,
+     "TBps": 2.1900465243271636
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.270499899983406,
+     "TBps": 2.006684028498796
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.277000065892935,
+     "TBps": 2.0046060009416324
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.264499854296446,
+     "TBps": 2.0086060009036686
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 8.349999785423279,
+     "TBps": 1.506935607587222
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 8.348999544978142,
+     "TBps": 1.5071161439418839
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 8.344500325620174,
+     "TBps": 1.5079287565447872
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.943500135093927,
+     "TBps": 1.8121857500085994
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.93550007417798,
+     "TBps": 1.8142760962325228
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.936999969184399,
+     "TBps": 1.8138838195035205
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 8.74049961566925,
+     "TBps": 1.4396101542573596
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 8.743500337004662,
+     "TBps": 1.439116087952327
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 8.73349979519844,
+     "TBps": 1.440763988672435
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.4210002310574055,
+     "TBps": 1.959649828252359
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.40550022944808,
+     "TBps": 1.964391780387804
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.41250004991889,
+     "TBps": 1.9622474701047616
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 9.35749989002943,
+     "TBps": 1.344687378880688
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 9.361499920487404,
+     "TBps": 1.3441128138518292
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 9.365499950945377,
+     "TBps": 1.3435387396195384
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.329500116407871,
+     "TBps": 1.9879787927298558
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.3275001011788845,
+     "TBps": 1.9886071590351555
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.326999980956316,
+     "TBps": 1.9887643492766558
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.48199999704957,
+     "TBps": 1.9412082699363467
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.471000146120787,
+     "TBps": 1.9445080692113972
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.476500071585178,
+     "TBps": 1.9428567684583111
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.105499807745218,
+     "TBps": 2.060914322532247
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.100500002503395,
+     "TBps": 2.062603392318087
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.101999897509813,
+     "TBps": 2.0620963964838817
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.151499856263399,
+     "TBps": 1.7594787461233998
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.158999796956778,
+     "TBps": 1.7576354737918665
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.160000037401915,
+     "TBps": 1.757389934953946
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 6.482500117272139,
+     "TBps": 1.9410585071142181
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 6.48199999704957,
+     "TBps": 1.9412082699363467
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 6.461999844759703,
+     "TBps": 1.947216388468965
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 6.296500097960234,
+     "TBps": 1.9983978089790335
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 6.288500037044287,
+     "TBps": 2.0009401170194163
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 6.293000187724829,
+     "TBps": 1.9995092363963882
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.027000188827515,
+     "TBps": 1.7906520082361794
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.03050009906292,
+     "TBps": 1.789760589247008
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.04250019043684,
+     "TBps": 1.7867109208014795
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 7.071500178426504,
+     "TBps": 1.7793836784997232
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 7.065500132739544,
+     "TBps": 1.7808947369053636
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 7.065000012516975,
+     "TBps": 1.7810208036386421
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 5.59299997985363,
+     "TBps": 2.2497607804978568
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 5.5959997698664665,
+     "TBps": 2.248554774386679
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 5.594999995082617,
+     "TBps": 2.2489565703411944
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 5.174499936401844,
+     "TBps": 2.4317155579577983
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 5.173500161617994,
+     "TBps": 2.4321854850517175
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 5.174499936401844,
+     "TBps": 2.4317155579577983
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 8.917000144720078,
+     "TBps": 1.4111149260719233
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 8.916500024497509,
+     "TBps": 1.4111940745168239
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 8.915499784052372,
+     "TBps": 1.411352398045898
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.512500070035458,
+     "TBps": 1.1969476257951226
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.517500340938568,
+     "TBps": 1.1963785683012507
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.514999739825726,
+     "TBps": 1.1966630823909608
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 8.756499737501144,
+     "TBps": 1.4369796582202383
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 8.760999888181686,
+     "TBps": 1.4362415432711002
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 8.75999964773655,
+     "TBps": 1.4364055372138325
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 12.911500409245491,
+     "TBps": 0.9745507184424361
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 12.917499989271164,
+     "TBps": 0.9740980848036338
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 12.915000319480896,
+     "TBps": 0.9742866193367432
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.844000123441219,
+     "TBps": 1.6041447988248865
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.855500094592571,
+     "TBps": 1.6017964290601434
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.855500094592571,
+     "TBps": 1.6017964290601434
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.034999810159206,
+     "TBps": 1.2539025648272903
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.030499659478664,
+     "TBps": 1.2544651240887434
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.03899984061718,
+     "TBps": 1.2534029484780254
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 7.829999551177025,
+     "TBps": 1.6070131189354293
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 7.835499942302704,
+     "TBps": 1.6058850223540584
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 7.834999822080135,
+     "TBps": 1.605987528492289
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 9.192000143229961,
+     "TBps": 1.3688981509935567
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 9.189000353217125,
+     "TBps": 1.3693450338800615
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 9.182499721646309,
+     "TBps": 1.3703144439348853
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 8.926000446081161,
+     "TBps": 1.4096920648849347
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 8.923999965190887,
+     "TBps": 1.4100080736307854
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 8.922499604523182,
+     "TBps": 1.4102451731823227
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.659500025212765,
+     "TBps": 1.1804411060779414
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.653000324964523,
+     "TBps": 1.181161326965594
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.646499693393707,
+     "TBps": 1.1818825306319094
+    }
+   ],
+   "cublas_mm_TBps": 2.89895442808663,
+   "cublas_linear_TBps": 2.8162291674911075
+  },
+  "down_proj": {
+   "n": 2048,
+   "k": 8192,
+   "MB": 32.0,
+   "copies": 12,
+   "gemvs_per_window": 72,
+   "cublas_mm_us": 9.264888862768808,
+   "cublas_linear_us": 9.269778099324968,
+   "best": {
+    "split_k": 4,
+    "block_n": 8,
+    "block_k": 512,
+    "num_warps": 4,
+    "num_stages": 4,
+    "us": 8.303999900817871,
+    "TBps": 4.040755346913622
+   },
+   "best_split_k1": {
+    "split_k": 1,
+    "block_n": 4,
+    "block_k": 256,
+    "num_warps": 8,
+    "num_stages": 3,
+    "us": 13.152889079517788,
+    "TBps": 2.5511073496584356
+   },
+   "sweep": [
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 23.46133357948727,
+     "TBps": 1.4302013944057015
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 23.45777716901567,
+     "TBps": 1.4304182258291955
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 23.46399923165639,
+     "TBps": 1.430038914880722
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.159111142158508,
+     "TBps": 2.5499011017925044
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.152889079517788,
+     "TBps": 2.5511073496584356
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.160000244776407,
+     "TBps": 2.549728827954904
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.221333424250284,
+     "TBps": 2.5379007489861185
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.231555620829264,
+     "TBps": 2.53594006340254
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.222667078177134,
+     "TBps": 2.537644773298322
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.729777601030138,
+     "TBps": 2.4439166441765545
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.728888498412239,
+     "TBps": 2.4440749157428594
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.728888498412239,
+     "TBps": 2.4440749157428594
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 24.16844500435723,
+     "TBps": 1.3883570909899505
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 24.17644527223375,
+     "TBps": 1.3878976674265973
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 24.173332585228813,
+     "TBps": 1.3880763805195622
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 20.31066682603624,
+     "TBps": 1.6520595944681924
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 20.30799951818254,
+     "TBps": 1.6522765804656148
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 20.30044462945726,
+     "TBps": 1.652891481564416
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.611999650796255,
+     "TBps": 2.465062655069726
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.609777722093794,
+     "TBps": 2.465465100545215
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.599555525514814,
+     "TBps": 2.4673182838252936
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 14.61911035908593,
+     "TBps": 2.295244455771248
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 14.615111880832249,
+     "TBps": 2.295872400676365
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 14.61688843038347,
+     "TBps": 2.2955933583136554
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 24.467556013001335,
+     "TBps": 1.3713847015276135
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 24.462221397293938,
+     "TBps": 1.3716837671868942
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 24.467556013001335,
+     "TBps": 1.3713847015276135
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 22.527999348110622,
+     "TBps": 1.4894545885546708
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 22.5253336959415,
+     "TBps": 1.4896308508870466
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 22.531110379430984,
+     "TBps": 1.4892489289224018
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.603999296824137,
+     "TBps": 2.1503738472244933
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.614666872554356,
+     "TBps": 2.1489047620335775
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.602222747272915,
+     "TBps": 2.1506186998813948
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 15.046666065851847,
+     "TBps": 2.2300243690628063
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 15.044444137149387,
+     "TBps": 2.2303537235479327
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 15.058222744199965,
+     "TBps": 2.228312900532986
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 27.75244414806366,
+     "TBps": 1.2090622296537856
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 27.7337779601415,
+     "TBps": 1.2098759876214429
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 27.73866719669766,
+     "TBps": 1.2096627340478248
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 24.07422165075938,
+     "TBps": 1.3937909389872873
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 24.07822178469764,
+     "TBps": 1.3935593874014711
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 24.095111423068577,
+     "TBps": 1.3925825621156955
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 18.83866720729404,
+     "TBps": 1.7811468099509844
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 18.827999631563824,
+     "TBps": 1.782155972838896
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 18.833332591586643,
+     "TBps": 1.7816513268071135
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 17.747556169827778,
+     "TBps": 1.8906508411025704
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 17.75422195593516,
+     "TBps": 1.889941000133937
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 17.7528891298506,
+     "TBps": 1.890082890428234
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.769778112570444,
+     "TBps": 2.4368171894773036
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.780000309149424,
+     "TBps": 2.4350095244715684
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.775111072593266,
+     "TBps": 2.4358737888334963
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 12.504444354110294,
+     "TBps": 2.6834004814432584
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 12.510666416751015,
+     "TBps": 2.6820659173737282
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 12.506222559346092,
+     "TBps": 2.6830189404333176
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 9.719555576642355,
+     "TBps": 3.4522599038001966
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 9.707111451360914,
+     "TBps": 3.456685561727608
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 9.718221922715506,
+     "TBps": 3.45273366536006
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 9.829333258999718,
+     "TBps": 3.413703769711708
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 9.8213329911232,
+     "TBps": 3.41648450676985
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 9.829777810308668,
+     "TBps": 3.4135493850950382
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 14.307555225160387,
+     "TBps": 2.345224706244239
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 14.308889706929525,
+     "TBps": 2.3450059848983407
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 14.320444729593065,
+     "TBps": 2.343113823180371
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 12.910222013791403,
+     "TBps": 2.5990592542990605
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 12.9120002190272,
+     "TBps": 2.59870131899115
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 12.918666832976871,
+     "TBps": 2.5973602720636144
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 10.115111039744484,
+     "TBps": 3.317257899409833
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.116444693671333,
+     "TBps": 3.3168205843097285
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 10.120888551076254,
+     "TBps": 3.315364242048869
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.402222474416098,
+     "TBps": 3.2256983622995907
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.409333639674717,
+     "TBps": 3.2234947174820836
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.403110749191708,
+     "TBps": 3.2254229344436314
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 14.459555347760519,
+     "TBps": 2.3205714970479283
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 14.471999473041958,
+     "TBps": 2.318576093269232
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 14.475999606980217,
+     "TBps": 2.3179354041858575
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.252000013987223,
+     "TBps": 2.532027766720794
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.253333667914072,
+     "TBps": 2.531772974314703
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.262222210566202,
+     "TBps": 2.5300761416338435
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 10.632444587018755,
+     "TBps": 3.1558529861483504
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.629333555698395,
+     "TBps": 3.15677665247521
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 10.632000035709805,
+     "TBps": 3.155984940491008
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.455999937322405,
+     "TBps": 3.2091078998794154
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.461333725187513,
+     "TBps": 3.207471712637535
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.465333031283485,
+     "TBps": 3.206245983734818
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.412888593143887,
+     "TBps": 2.1770372112418963
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.414221419228447,
+     "TBps": 2.176848968715512
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.423999892340767,
+     "TBps": 2.175468894852782
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 14.141778151194254,
+     "TBps": 2.3727166160619184
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 14.164000749588013,
+     "TBps": 2.3689939440998686
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 14.181777834892273,
+     "TBps": 2.366024372307119
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 12.428888844119179,
+     "TBps": 2.699712936597428
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 12.445333103338877,
+     "TBps": 2.6961457537040854
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 12.423111332787407,
+     "TBps": 2.7009684692627887
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 11.703111231327057,
+     "TBps": 2.867137749676429
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 11.675111121601528,
+     "TBps": 2.874013930190087
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 11.669778161578709,
+     "TBps": 2.875327322885519
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.85600037044949,
+     "TBps": 2.421653514932137
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.85244478782018,
+     "TBps": 2.4222750939605167
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.85200023651123,
+     "TBps": 2.4223528318716685
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 14.041332734955681,
+     "TBps": 2.389689969846435
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 14.03999990887112,
+     "TBps": 2.389916824628949
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 14.02933398882548,
+     "TBps": 2.3917337791463575
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 10.044444766309526,
+     "TBps": 3.3405959991483316
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.040000081062317,
+     "TBps": 3.342074873414708
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 10.047111246320936,
+     "TBps": 3.339709412721692
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.275555438465542,
+     "TBps": 2.527535074184316
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.274666335847643,
+     "TBps": 2.5277043619083486
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.271110753218332,
+     "TBps": 2.528381581915653
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 9.168888959619734,
+     "TBps": 3.6595962878136574
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 9.160444140434265,
+     "TBps": 3.6629699920215115
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 9.180000258816612,
+     "TBps": 3.655166781479533
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 8.923110862572988,
+     "TBps": 3.7603961798502796
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 8.928889201747047,
+     "TBps": 3.7579626358712863
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 8.925333619117737,
+     "TBps": 3.759459694383596
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 8.30533355474472,
+     "TBps": 4.0401064904648925
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 8.320444160037571,
+     "TBps": 4.032769327526919
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 8.303999900817871,
+     "TBps": 4.040755346913622
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 10.71999967098236,
+     "TBps": 3.1300777080084683
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 10.72622256146537,
+     "TBps": 3.1282617722800574
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 10.72177787621816,
+     "TBps": 3.1295585850949834
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 9.668000042438507,
+     "TBps": 3.4706694096721113
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 9.663999908500248,
+     "TBps": 3.47210599313916
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 9.674222105079227,
+     "TBps": 3.468437217539487
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 8.955555657545725,
+     "TBps": 3.7467727613001753
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 8.959555791483986,
+     "TBps": 3.745099955947964
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 8.963555925422245,
+     "TBps": 3.743428643629437
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 9.037777781486511,
+     "TBps": 3.7126861061725567
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 9.031111167536842,
+     "TBps": 3.715426748439825
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 9.036000404093,
+     "TBps": 3.713416389932983
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 11.571555501884884,
+     "TBps": 2.8997339203475576
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 11.578222115834555,
+     "TBps": 2.8980642851988856
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 11.572889155811733,
+     "TBps": 2.8993997564687173
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 11.003555523024666,
+     "TBps": 3.0494172478875745
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.999555389086405,
+     "TBps": 3.0505262088404237
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 11.002221869097816,
+     "TBps": 3.0497868884325157
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 9.724888536665174,
+     "TBps": 3.450366744409635
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 9.728444119294485,
+     "TBps": 3.4491056934223723
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 9.724888536665174,
+     "TBps": 3.450366744409635
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 10.208889014191097,
+     "TBps": 3.2867858543037256
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.207999911573198,
+     "TBps": 3.2870721287877425
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 10.214666525522867,
+     "TBps": 3.284926817352211
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.962666193644205,
+     "TBps": 2.403153633743243
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.970666461520725,
+     "TBps": 2.401777473710267
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.966222604115805,
+     "TBps": 2.4025416858321886
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 11.10977762275272,
+     "TBps": 3.0202613535018776
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 11.114666859308878,
+     "TBps": 3.018932769172215
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 11.118666993247139,
+     "TBps": 3.0178466555729297
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 16.83022247420417,
+     "TBps": 1.9937010370141675
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 16.82533323764801,
+     "TBps": 1.9942803822107555
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 16.80977808104621,
+     "TBps": 1.996125816665846
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.898667362001207,
+     "TBps": 2.414219372695934
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.897778259383308,
+     "TBps": 2.4143738210346815
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.904000322024027,
+     "TBps": 2.4132933848433216
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.956889510154724,
+     "TBps": 2.4041482864492503
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.960444264941746,
+     "TBps": 2.4035361169890406
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.957333233621386,
+     "TBps": 2.404071855157243
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 11.035555766688454,
+     "TBps": 3.0405747303897686
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 11.044444309340584,
+     "TBps": 3.03812768303989
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 11.038222246699863,
+     "TBps": 3.0398402251804533
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.732444081041548,
+     "TBps": 2.4434420997442023
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.743555380238426,
+     "TBps": 2.4414666417575783
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.736444214979807,
+     "TBps": 2.442730554928354
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 11.537777880827585,
+     "TBps": 2.9082230865059087
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 11.535555952125126,
+     "TBps": 2.908783255809918
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 11.540888912147945,
+     "TBps": 2.9074391284262853
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 12.434222631984287,
+     "TBps": 2.6985548669273984
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 12.426666915416718,
+     "TBps": 2.700195654103503
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 12.436444560686747,
+     "TBps": 2.6980727358420444
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 9.81555547979143,
+     "TBps": 3.4184954757866644
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 9.81155534585317,
+     "TBps": 3.419889183439372
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 9.81288899978002,
+     "TBps": 3.4194243918128704
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 11.761333379480574,
+     "TBps": 2.8529445529144497
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 11.765778064727783,
+     "TBps": 2.8518668136866925
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 11.763555308183035,
+     "TBps": 2.8524056818654704
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 12.313777373896706,
+     "TBps": 2.7249503528568075
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 12.318222059143913,
+     "TBps": 2.7239671308808955
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 12.320444815688663,
+     "TBps": 2.7234756944223566
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 12.674222389856974,
+     "TBps": 2.6474548866093124
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 12.678222523795235,
+     "TBps": 2.6466195822815908
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 12.673777838548025,
+     "TBps": 2.6475477499646765
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 10.620888736512926,
+     "TBps": 3.159286650338893
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 10.622666941748726,
+     "TBps": 3.158757794441045
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 10.628444453080496,
+     "TBps": 3.157040726714693
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 13.210666676362356,
+     "TBps": 2.539949937578732
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 13.212444053755867,
+     "TBps": 2.5396082559351743
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 13.202666408485836,
+     "TBps": 2.5414890418221385
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.959111438857185,
+     "TBps": 2.403765608360747
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.948000139660305,
+     "TBps": 2.4056805035863156
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.960444264941746,
+     "TBps": 2.4035361169890406
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 22.008443872133892,
+     "TBps": 1.5246162879550573
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 22.01022207736969,
+     "TBps": 1.5244931142471188
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 22.00800014866723,
+     "TBps": 1.524647027141719
+    }
+   ],
+   "cublas_mm_TBps": 3.621676686791068,
+   "cublas_linear_TBps": 3.6197664755797616
+  },
+  "gate_up_fused": {
+   "n": 16384,
+   "k": 2048,
+   "MB": 64.0,
+   "copies": 6,
+   "gemvs_per_window": 66,
+   "cublas_mm_us": 12.63272762298584,
+   "cublas_linear_us": 12.65406066721136,
+   "best": {
+    "split_k": 1,
+    "block_n": 16,
+    "block_k": 512,
+    "num_warps": 4,
+    "num_stages": 3,
+    "us": 13.152969605994947,
+    "TBps": 5.102183462007901
+   },
+   "best_split_k1": {
+    "split_k": 1,
+    "block_n": 16,
+    "block_k": 512,
+    "num_warps": 4,
+    "num_stages": 3,
+    "us": 13.152969605994947,
+    "TBps": 5.102183462007901
+   },
+   "sweep": [
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 14.940605922178788,
+     "TBps": 4.491709663553827
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 14.92412162549568,
+     "TBps": 4.496670938767633
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 14.925090652523618,
+     "TBps": 4.496378987731834
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 15.858424432349928,
+     "TBps": 4.231748512361874
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 15.85212078961459,
+     "TBps": 4.2334312796787374
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 15.85697044025768,
+     "TBps": 4.232136539122505
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.082181403131196,
+     "TBps": 4.44954626961771
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.088970010930842,
+     "TBps": 4.447544395103482
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.09042400302309,
+     "TBps": 4.447115865435986
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 16.5609699307066,
+     "TBps": 4.052230290906439
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 16.561453992670234,
+     "TBps": 4.052111851393063
+    },
+    {
+     "split_k": 1,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 16.560484062541615,
+     "TBps": 4.05234917932106
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.253818396366004,
+     "TBps": 4.399479674937502
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.264969883543072,
+     "TBps": 4.396265732063385
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.258182178844105,
+     "TBps": 4.398221440365833
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 18.061576467571836,
+     "TBps": 3.7155596091232006
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 18.08096965154012,
+     "TBps": 3.7115743952528417
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 18.06206052953547,
+     "TBps": 3.715460032384575
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.872485269199718,
+     "TBps": 4.837551649739211
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.870545408942483,
+     "TBps": 4.838228203826378
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.880242000926625,
+     "TBps": 4.8348482681728395
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 14.705454761331731,
+     "TBps": 4.563535442403592
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 14.709818543809833,
+     "TBps": 4.562181633997155
+    },
+    {
+     "split_k": 1,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 14.73309054519191,
+     "TBps": 4.554975332171615
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.722182664004238,
+     "TBps": 4.268419050596899
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.727514570409602,
+     "TBps": 4.26697198082788
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.721696795839252,
+     "TBps": 4.26855096313525
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 14.884363521229137,
+     "TBps": 4.508682141784872
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 14.884848486293446,
+     "TBps": 4.508535243862004
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 14.886303381486373,
+     "TBps": 4.508094607520977
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 13.15684842340874,
+     "TBps": 5.100679269102131
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 13.152969605994947,
+     "TBps": 5.102183462007901
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 13.153939536123564,
+     "TBps": 5.10180724304719
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 15.093332890308265,
+     "TBps": 4.446258787752039
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 15.082181403131196,
+     "TBps": 4.44954626961771
+    },
+    {
+     "split_k": 1,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 15.079757480910331,
+     "TBps": 4.450261490276221
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 17.2261812470176,
+     "TBps": 3.8957481659853475
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 17.2145456978769,
+     "TBps": 3.8983813559643727
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 17.219393542318635,
+     "TBps": 3.8972838291355774
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 15.909818085757168,
+     "TBps": 4.218078650445248
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 15.892362955844764,
+     "TBps": 4.222711511589235
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 15.890908963752516,
+     "TBps": 4.223097882762822
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.001212105606541,
+     "TBps": 4.473562771298913
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.009454705498435,
+     "TBps": 4.471106067258787
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.012848557847919,
+     "TBps": 4.470095314784152
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 20.431514942284785,
+     "TBps": 3.2845760184484614
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 20.414059812372383,
+     "TBps": 3.2873845093432723
+    },
+    {
+     "split_k": 1,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 20.43975844527736,
+     "TBps": 3.2832513250911544
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 18.54739405892112,
+     "TBps": 3.618236814660293
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 18.53818243200129,
+     "TBps": 3.6200347173277474
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 18.542546214479387,
+     "TBps": 3.6191827823298857
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 28.66036422324903,
+     "TBps": 2.341521673529951
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 28.644363085428875,
+     "TBps": 2.3428296799567403
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 28.639999302950773,
+     "TBps": 2.3431866492079765
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 20.118303371198248,
+     "TBps": 3.3357119018333496
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 20.121697223547734,
+     "TBps": 3.335149279627605
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 20.123151215639982,
+     "TBps": 3.3349082994437818
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 22.681212786472205,
+     "TBps": 2.95878640316914
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 22.694302327705152,
+     "TBps": 2.9570798445772732
+    },
+    {
+     "split_k": 2,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 22.68509070078532,
+     "TBps": 2.9582806119297027
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.97672700881958,
+     "TBps": 4.2004137620273605
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.980120861169064,
+     "TBps": 4.199521679655838
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.980120861169064,
+     "TBps": 4.199521679655838
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 18.389333378184926,
+     "TBps": 3.6493364180134202
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 18.400484865361992,
+     "TBps": 3.647124762800633
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 18.386423587799072,
+     "TBps": 3.6499139530611235
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 17.4938187454686,
+     "TBps": 3.8361472115619755
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 17.496726729653098,
+     "TBps": 3.835509637712136
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 17.497696659781717,
+     "TBps": 3.835297028222524
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 19.97430216182362,
+     "TBps": 3.3597601286048175
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 19.970908309474137,
+     "TBps": 3.360331085600336
+    },
+    {
+     "split_k": 2,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 19.96800032528964,
+     "TBps": 3.3608204580709096
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 15.818666328083385,
+     "TBps": 4.242384446839206
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 15.823030110561486,
+     "TBps": 4.241214453305405
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 15.81624240586252,
+     "TBps": 4.243034614538098
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 18.277332638249252,
+     "TBps": 3.671699001612536
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 18.274424654064756,
+     "TBps": 3.67228327404951
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 18.27200073184389,
+     "TBps": 3.672770430828886
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 18.709332653970428,
+     "TBps": 3.5869191724354956
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 18.710788452264033,
+     "TBps": 3.5866400911544556
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 18.70739459991455,
+     "TBps": 3.5872907711214115
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 18.63612189437404,
+     "TBps": 3.6010101447264704
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 18.624484539031982,
+     "TBps": 3.603260206174169
+    },
+    {
+     "split_k": 2,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 18.630302313602332,
+     "TBps": 3.6021349986898805
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 16.876121362050373,
+     "TBps": 3.9765573238237586
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 16.87854528427124,
+     "TBps": 3.975986251761716
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 16.869333657351408,
+     "TBps": 3.978157369052627
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 16.160970384424385,
+     "TBps": 4.15252688444242
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 16.160970384424385,
+     "TBps": 4.15252688444242
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 16.155150803652678,
+     "TBps": 4.1540227519774495
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 18.881454612269547,
+     "TBps": 3.554221079788594
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 18.88339447252678,
+     "TBps": 3.5538559604649405
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 18.867393334706623,
+     "TBps": 3.5568699294858637
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 27.287271889773283,
+     "TBps": 2.459346770578082
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 27.297455253023088,
+     "TBps": 2.4584293069797396
+    },
+    {
+     "split_k": 2,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 27.28872768806689,
+     "TBps": 2.4592155694142566
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 27.244605801322244,
+     "TBps": 2.4631982011185145
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 27.237818096623275,
+     "TBps": 2.4638120337663763
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 27.243635871193625,
+     "TBps": 2.4632858961001727
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 37.64654650832667,
+     "TBps": 1.7826034583320107
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 37.643150849775836,
+     "TBps": 1.7827642608296599
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 37.64751463225394,
+     "TBps": 1.7825576178275924
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 23.179151795127176,
+     "TBps": 2.8952251830935385
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 23.174302144484088,
+     "TBps": 2.895831062424167
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 23.168000307950106,
+     "TBps": 2.8966187460283987
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 39.976726878773086,
+     "TBps": 1.6786983137339737
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 39.98109066125119,
+     "TBps": 1.6785150902609185
+    },
+    {
+     "split_k": 4,
+     "block_n": 4,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 39.97381889458859,
+     "TBps": 1.6788204343689763
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 20.312726497650146,
+     "TBps": 3.303784157570546
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 20.311758373722885,
+     "TBps": 3.303941626581087
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 20.31951600855047,
+     "TBps": 3.3026802396159702
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 22.242909128015693,
+     "TBps": 3.017090238231209
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 22.24436312010794,
+     "TBps": 3.0168930275794903
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 22.23806128357396,
+     "TBps": 3.017747956723622
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 20.31951600855047,
+     "TBps": 3.3026802396159702
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 20.30884858333703,
+     "TBps": 3.304415005342123
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 20.313212365815133,
+     "TBps": 3.3037051349365463
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 27.390545064752754,
+     "TBps": 2.4500740617373973
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 27.385211352146033,
+     "TBps": 2.4505512532676157
+    },
+    {
+     "split_k": 4,
+     "block_n": 8,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 27.39490884723085,
+     "TBps": 2.4496837851965894
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 20.167757164348256,
+     "TBps": 3.3275323305970947
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 20.162909319906525,
+     "TBps": 3.3283323817632047
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 20.162909319906525,
+     "TBps": 3.3283323817632047
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 19.664970311251555,
+     "TBps": 3.4126094745031392
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 19.66690836530743,
+     "TBps": 3.4122731826208397
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 19.6620605208657,
+     "TBps": 3.413114506934966
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 22.862060503526166,
+     "TBps": 2.935381261441827
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 22.86012064326893,
+     "TBps": 2.9356303515292224
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 22.887273268266156,
+     "TBps": 2.932147626910555
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 26.462060032468855,
+     "TBps": 2.536040803990984
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 26.470303535461426,
+     "TBps": 2.5352510185648756
+    },
+    {
+     "split_k": 4,
+     "block_n": 16,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 26.469333605332807,
+     "TBps": 2.535343919141187
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 20.306424661116168,
+     "TBps": 3.304809444298861
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 20.312726497650146,
+     "TBps": 3.303784157570546
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 20.306908723079797,
+     "TBps": 3.3047306665503204
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 19.37648563674002,
+     "TBps": 3.4634177351931124
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 19.384243271567605,
+     "TBps": 3.462031664575416
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 19.385697263659853,
+     "TBps": 3.461772000628592
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 29.09624215328332,
+     "TBps": 2.3064443733476145
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 29.08703052636349,
+     "TBps": 2.3071748055950514
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 29.09575809131969,
+     "TBps": 2.306482745332591
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 44.338909062472254,
+     "TBps": 1.5135434186133343
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 44.338909062472254,
+     "TBps": 1.5135434186133343
+    },
+    {
+     "split_k": 4,
+     "block_n": 32,
+     "block_k": 512,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 44.34860475135572,
+     "TBps": 1.5132125210308562
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 35.33381765538996,
+     "TBps": 1.8992814378143752
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 35.33236185709635,
+     "TBps": 1.8993596938530584
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 35.33624157761083,
+     "TBps": 1.8991511548449573
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 59.585455692175664,
+     "TBps": 1.1262624951077156
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 59.59563544302276,
+     "TBps": 1.126070114046529
+    },
+    {
+     "split_k": 8,
+     "block_n": 4,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 59.59418325713187,
+     "TBps": 1.1260975540254397
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 29.240241556456596,
+     "TBps": 2.2950858278796114
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 29.23636364214348,
+     "TBps": 2.295390248302435
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 29.228606007315896,
+     "TBps": 2.2959994733653297
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 42.769453742287375,
+     "TBps": 1.5690839636244305
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 42.768001556396484,
+     "TBps": 1.569137241811642
+    },
+    {
+     "split_k": 8,
+     "block_n": 8,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 42.76751388203014,
+     "TBps": 1.5691551345517305
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 27.69600080721306,
+     "TBps": 2.4230525001473278
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 27.705212434132893,
+     "TBps": 2.4222468663449663
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 27.700362783489805,
+     "TBps": 2.4226709420570756
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 37.095272179805875,
+     "TBps": 1.8090947998632854
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 37.099151900320344,
+     "TBps": 1.8089056100341887
+    },
+    {
+     "split_k": 8,
+     "block_n": 16,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 37.09478811784224,
+     "TBps": 1.8091184073301465
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 2,
+     "us": 29.87490820162224,
+     "TBps": 2.2463287099357823
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 3,
+     "us": 29.861818660389293,
+     "TBps": 2.247313359015795
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 4,
+     "num_stages": 4,
+     "us": 29.866666504831024,
+     "TBps": 2.2469485836038965
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 2,
+     "us": 43.73284903439608,
+     "TBps": 1.534518456531807
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 3,
+     "us": 43.76048391515558,
+     "TBps": 1.5335494033866972
+    },
+    {
+     "split_k": 8,
+     "block_n": 32,
+     "block_k": 256,
+     "num_warps": 8,
+     "num_stages": 4,
+     "us": 43.75030416430849,
+     "TBps": 1.5339062272108142
+    }
+   ],
+   "cublas_mm_TBps": 5.312301982818998,
+   "cublas_linear_TBps": 5.303346156217625
+  }
+ }
+}

@@ -17,13 +17,21 @@
 # - prefix caching off on both servers and a distinct --seed per point and session: with vLLM's default
 #   automatic prefix caching and the default seed 0, every session sent the same prompts, so sessions 2-3
 #   skipped prefill (per-user speed 183 vs 104 tok/s at C=8 on H100). The round-1 sweep had the same issue.
+# Round 3 (OUTD=runs/round3/gptoss):
+# - `<tag> chat`: every request through /v1/chat/completions (--backend openai-chat), so gpt-oss sees its chat
+#   template; the earlier spec runs used /v1/completions with raw prompts. Base, EAGLE-3 (SPEC_MODEL, k=3) and
+#   n-gram servers; ShareGPT at C = 1 8 32 64 and random 3:1 at C = 8 32 64 on base and EAGLE-3, n-gram on ShareGPT
+#   at C = 8 32; every point at --temperature 0 and at the server's default sampling, 3 sessions each.
+#   Files: <tag>_chat_<server>_<data>_<t0|tdef>_c<C>_s<K>.json
+# - `<tag> hic`: the v2 3:1 random points at C = 64 128 192 again, 3 sessions each, on a fresh server
 set -u
 TAG=${1:?tag}
-cd "$(dirname "$0")"; mkdir -p runs/gptoss_v2; OUTD=runs/gptoss_v2
+OUTD=${OUTD:-runs/gptoss_v2}
+cd "$(dirname "$0")"; mkdir -p $OUTD
 MODEL=openai/gpt-oss-20b
 if python3 -c "import vllm" 2>/dev/null; then VLLM=vllm; PY=python3; else VLLM=./vvenv/bin/vllm; PY=./vvenv/bin/python; fi
 [ -f ShareGPT_V3.json ] || curl -sL -o ShareGPT_V3.json https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered/resolve/main/ShareGPT_V3_unfiltered_cleaned_split.json
-X=$([ "${2:-}" = lowc ] && echo _lowc)   # lowc pass keeps its own stack and clock files
+X=$([ -n "${2:-}" ] && echo _$2)   # lowc / chat / hic passes keep their own stack and clock files
 $PY -c "import vllm,torch;print('vllm',vllm.__version__,'torch',torch.__version__)" > $OUTD/${TAG}${X}_stack.txt
 nvidia-smi --query-gpu=name,driver_version,clocks.max.sm,power.limit --format=csv >> $OUTD/${TAG}${X}_stack.txt
 nvidia-smi --query-gpu=timestamp,clocks.sm,power.draw --format=csv -lms 1000 > $OUTD/clocks_${TAG}${X}.csv &
@@ -64,6 +72,42 @@ sweep() {  # $1 mode, $2 concurrency list for 3:1, $3 = full|short
     for C in 8 32; do bench $M sharegpt $C 1 $SG; done
   fi
 }
+if [ "${2:-}" = hic ]; then   # round 3: 3 sessions per point at high concurrency on a fresh server
+  start_server base_hic && for C in 64 128 192; do
+    $VLLM bench serve --model $MODEL --port 8000 $DS3_ --num-prompts $C --max-concurrency $C --seed 99999 > /dev/null 2>&1
+    for K in 1 2 3; do bench base_hic in3072_out1024 $C $K $DS3_; done
+  done
+  stop_server; kill $LOG; echo GPTOSS_HIC_DONE; exit 0
+fi
+if [ "${2:-}" = chat ]; then   # round 3: chat endpoint, temperature 0 and default, base / EAGLE-3 / n-gram
+  CH="--backend openai-chat --endpoint /v1/chat/completions"
+  cbench() {  # $1 server, $2 data label, $3 C, $4 session, $5 t0|tdef, rest = dataset args
+    local M=$1 LBL=$2 C=$3 K=$4 T=$5; shift 5
+    local N=$(( C*4 > 32 ? C*4 : 32 )); [ $C = 1 ] && N=12
+    local TA=""; [ $T = t0 ] && TA="--temperature 0"
+    $VLLM bench serve --model $MODEL --port 8000 $CH "$@" $TA --num-prompts $N --max-concurrency $C --seed $(( C * 10 + K )) \
+      --percentile-metrics ttft,tpot,itl,e2el --save-result --result-dir $OUTD \
+      --result-filename ${TAG}_chat_${M}_${LBL}_${T}_c${C}_s${K}.json > $OUTD/${TAG}_chat_${M}_${LBL}_${T}_c${C}_s${K}.log 2>&1
+  }
+  csweep() {  # $1 server, $2 = full|ngram
+    $VLLM bench serve --model $MODEL --port 8000 $CH $DS3_ --num-prompts 64 --max-concurrency 32 --seed 99999 > /dev/null 2>&1
+    for T in t0 tdef; do
+      if [ $2 = full ]; then
+        for C in 1 8 32 64; do for K in 1 2 3; do cbench $1 sharegpt $C $K $T $SG; done; done
+        for C in 8 32 64; do for K in 1 2 3; do cbench $1 in3072_out1024 $C $K $T $DS3_; done; done
+      else
+        for C in 8 32; do for K in 1 2 3; do cbench $1 sharegpt $C $K $T $SG; done; done
+      fi
+    done
+  }
+  SPEC="{\"method\":\"eagle3\",\"model\":\"${SPEC_MODEL:?SPEC_MODEL}\",\"num_speculative_tokens\":3}"
+  CS=" ${CHAT_SERVERS:-eagle3 base ngram} "   # CHAT_SERVERS=ngram runs one server only (B200 round 3 ran n-gram last, apart)
+  case "$CS" in *" eagle3 "*) start_server chat_eagle3 --speculative-config "$SPEC" && csweep eagle3 full; stop_server;; esac
+  case "$CS" in *" base "*) start_server chat_base && csweep base full; stop_server;; esac
+  case "$CS" in *" ngram "*) start_server chat_ngram --speculative-config '{"method":"ngram","num_speculative_tokens":3,"prompt_lookup_max":4}' \
+    && csweep ngram ngram; stop_server;; esac
+  kill $LOG; echo GPTOSS_CHAT_DONE; exit 0
+fi
 if [ "${2:-}" = lowc ]; then   # single-user end of the curve, added after the main sweep (own server start)
   start_server base_lowc && for C in 1 4; do
     $VLLM bench serve --model $MODEL --port 8000 $DS3_ --num-prompts $C --max-concurrency $C --seed 99999 > /dev/null 2>&1

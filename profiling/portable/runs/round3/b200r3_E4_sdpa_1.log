@@ -1,0 +1,14 @@
+== llama
+USDT:2026-12-14 18:58:51 34300:34300 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:58:51 34300:34300 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/root/pp/avenv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-14 18:59:14 34300:34300 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:59:14 34300:34300 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": true, "kernels": 672, "graph_us": 1453.1, "eager_us": 5130.8, "tbs": 1.36}
+USDT:2026-12-14 18:59:14 34300:34300 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:59:14 34300:34300 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 18:59:27 34300:34300 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:59:27 34300:34300 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 1483.6, "eager_us": 5301.3, "tbs": 1.4}
+wrote runs/round3/b200r3_E4_sdpa_1.json

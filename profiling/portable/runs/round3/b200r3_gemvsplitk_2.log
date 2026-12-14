@@ -1,0 +1,6 @@
+/root/pp/avenv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+o_proj           8.0 MB  cuBLAS mm   4.12 us  linear   4.28 us  triton best   4.37 us 1.92 TB/s  {'split_k': 4, 'block_n': 16, 'block_k': 256, 'num_warps': 8, 'num_stages': 2}
+qkv_fused       12.0 MB  cuBLAS mm   4.35 us  linear   4.48 us  triton best   4.93 us 2.55 TB/s  {'split_k': 1, 'block_n': 4, 'block_k': 256, 'num_warps': 8, 'num_stages': 2}
+down_proj       32.0 MB  cuBLAS mm   9.28 us  linear   9.32 us  triton best   8.31 us 4.04 TB/s  {'split_k': 4, 'block_n': 8, 'block_k': 512, 'num_warps': 4, 'num_stages': 2}
+gate_up_fused   64.0 MB  cuBLAS mm  12.67 us  linear  12.66 us  triton best  13.17 us 5.10 TB/s  {'split_k': 1, 'block_n': 16, 'block_k': 512, 'num_warps': 4, 'num_stages': 2}

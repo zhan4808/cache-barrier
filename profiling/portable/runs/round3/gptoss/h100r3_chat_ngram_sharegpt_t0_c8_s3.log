@@ -1,0 +1,50 @@
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x7986d028f1c0>, trust_remote_code=False, seed=83, num_prompts=32, dataset_name='sharegpt', no_stream=False, dataset_path='ShareGPT_V3.json', no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=1024, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, random_mm_video_encode_fps=30.0, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='openai-chat', base_url=None, host='127.0.0.1', port=8000, endpoint='/v1/chat/completions', header=None, max_concurrency=8, model='openai/gpt-oss-20b', input_len=None, output_len=None, tokenizer=None, tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=False, append_result=False, metadata=None, result_dir='runs/round3/gptoss', result_filename='h100r3_chat_ngram_sharegpt_t0_c8_s3.json', ignore_eos=False, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='99', goodput=None, request_id_prefix='bench-93f6128b-', top_p=None, top_k=None, min_p=None, temperature=0.0, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 2347.22it/s]
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 8
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:00<00:06,  4.67it/s]  6%|▋         | 2/32 [00:00<00:15,  1.92it/s]  9%|▉         | 3/32 [00:02<00:27,  1.06it/s] 12%|█▎        | 4/32 [00:03<00:24,  1.16it/s] 16%|█▌        | 5/32 [00:03<00:20,  1.32it/s] 19%|█▉        | 6/32 [00:04<00:17,  1.48it/s] 22%|██▏       | 7/32 [00:04<00:14,  1.77it/s] 25%|██▌       | 8/32 [00:05<00:14,  1.70it/s] 28%|██▊       | 9/32 [00:06<00:17,  1.33it/s] 34%|███▍      | 11/32 [00:06<00:10,  2.03it/s] 38%|███▊      | 12/32 [00:06<00:08,  2.32it/s] 41%|████      | 13/32 [00:07<00:07,  2.66it/s] 47%|████▋     | 15/32 [00:08<00:07,  2.16it/s] 50%|█████     | 16/32 [00:08<00:07,  2.04it/s] 53%|█████▎    | 17/32 [00:09<00:06,  2.21it/s] 56%|█████▋    | 18/32 [00:10<00:08,  1.63it/s] 59%|█████▉    | 19/32 [00:10<00:06,  1.92it/s] 62%|██████▎   | 20/32 [00:11<00:07,  1.54it/s] 66%|██████▌   | 21/32 [00:11<00:05,  1.99it/s] 69%|██████▉   | 22/32 [00:11<00:04,  2.44it/s] 72%|███████▏  | 23/32 [00:13<00:06,  1.33it/s] 75%|███████▌  | 24/32 [00:13<00:04,  1.77it/s] 78%|███████▊  | 25/32 [00:14<00:03,  1.88it/s] 81%|████████▏ | 26/32 [00:14<00:02,  2.25it/s] 84%|████████▍ | 27/32 [00:14<00:01,  2.52it/s] 88%|████████▊ | 28/32 [00:14<00:01,  2.95it/s] 91%|█████████ | 29/32 [00:16<00:02,  1.15it/s] 94%|█████████▍| 30/32 [00:17<00:01,  1.39it/s] 97%|█████████▋| 31/32 [00:18<00:00,  1.09it/s]100%|██████████| 32/32 [00:18<00:00,  1.71it/s]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     32        
+Failed requests:                         0         
+Maximum request concurrency:             8         
+Benchmark duration (s):                  18.72     
+Total input tokens:                      9824      
+Total generated tokens:                  27739     
+Request throughput (req/s):              1.71      
+Output token throughput (tok/s):         1481.54   
+Peak output token throughput (tok/s):    1294.00   
+Peak concurrent requests:                12.00     
+Total token throughput (tok/s):          2006.24   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          59.31     
+Median TTFT (ms):                        49.30     
+P99 TTFT (ms):                           99.31     
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          4.72      
+Median TPOT (ms):                        5.01      
+P99 TPOT (ms):                           6.19      
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           6.26      
+Median ITL (ms):                         6.31      
+P99 ITL (ms):                            8.14      
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          4034.43   
+Median E2EL (ms):                        4091.18   
+P99 E2EL (ms):                           6376.35   
+---------------Speculative Decoding---------------
+Acceptance rate (%):                     11.71     
+Acceptance length:                       1.35      
+Drafts:                                  20517     
+Draft tokens:                            61551     
+Accepted tokens:                         7208      
+Verified tokens:                         61551     
+Per-position acceptance (%):
+  Position 0:                            13.45     
+  Position 1:                            11.52     
+  Position 2:                            10.16     
+==================================================

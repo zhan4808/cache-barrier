@@ -1,0 +1,8 @@
+flash_attn non-causal ['void ck_tile::kentry<256, 2, ck_tile::FmhaFwdKernel<ck_tile::BlockFmhaPipelineQRKSVSAsync<ck_tile::BlockFmhaPi']
+flash_attn causal []
+[aiter] LoadKernel: _ZN5aiter19fmha_fwd_hd128_bf16E hsaco: /usr/local/lib/python3.14/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16.co
+[aiter] LoadKernel: _ZN5aiter26fmha_fwd_hd128_bf16_causalE hsaco: /usr/local/lib/python3.14/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16_causal.co
+aiter_fa non-causal ['_ZN5aiter19fmha_fwd_hd128_bf16E.kd']
+aiter_fa causal []
+torch_sdpa non-causal ['_ZN5aiter19fmha_fwd_hd128_bf16E.kd']
+torch_sdpa causal ['void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >(int, ']

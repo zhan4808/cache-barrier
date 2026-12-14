@@ -1,0 +1,27 @@
+2.14.0+rocm10.2.0 7.17.26434 AMD Instinct MI350X gfx950:sramecc+:xnack-
+flash_attn 2.8.3 triton backend env: None
+aiter ?
+        MARKET_NAME: AMD Instinct MI350X
+            MAX_POWER_LIMIT: 1000 W
+            MIN_POWER_LIMIT: 0 W
+            SOCKET_POWER_LIMIT: 1000 W
+            MAX_POWER_LIMIT: N/A
+            MIN_POWER_LIMIT: N/A
+            SOCKET_POWER_LIMIT: N/A
+        PRODUCT_NAME: AMD Instinct MI350 OAM
+[aiter] WARNING: NUMA balancing is enabled, which may cause errors. It is recommended to disable NUMA balancing by running "sudo sh -c 'echo 0 > /proc/sys/kernel/numa_balancing'" for more details: https://rocm.docs.amd.com/en/latest/how-to/system-optimization/mi300x.html#disable-numa-auto-balancing
+[aiter] import [module_aiter_core] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_aiter_core.so
+W1214 18:28:57.448646    1029 queue_controller.cpp:221] [queue-intercept] replacing hsa_amd_queue_create queue with a system-memory InterceptQueue for agent 1038160016; priority and CU mask from the descriptor are not preserved
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[aiter] import [module_fmha_v3_fwd] under /usr/local/lib/python3.14/dist-packages/aiter/jit/module_fmha_v3_fwd.so
+[aiter] type hints mismatch, override to --> fmha_v3_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, dropout_p: float, softmax_scale: float, is_causal: bool, window_size_left: int, window_size_right: int, return_softmax_lse: bool, return_dropout_randval: bool, how_v3_bf16_cvt: int, out: Optional[torch.Tensor] = None, bias: Optional[torch.Tensor] = None, alibi_slopes: Optional[torch.Tensor] = None, q_descale: Optional[torch.Tensor] = None, k_descale: Optional[torch.Tensor] = None, v_descale: Optional[torch.Tensor] = None, gen: Optional[torch.Generator] = None) -> List[torch.Tensor]
+[aiter] LoadKernel: _ZN5aiter19fmha_fwd_hd128_bf16E hsaco: /usr/local/lib/python3.14/dist-packages/aiter_meta/hsa//gfx950/fmha_v3_fwd/fwd_hd128_bf16.co
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 18:28:57 1029:1029 SyncActivityProfilerHandler.cpp:46] profiler_stop
+flash_attn kernels: ['void ck_tile::kentry<256, 2, ck_tile::FmhaFwdKernel<ck_tile::BlockFmhaPipelineQRKSVSAsync<']
+aiter_fa kernels: []
+torch_sdpa kernels: []
+ROUND3_AMD_DONE

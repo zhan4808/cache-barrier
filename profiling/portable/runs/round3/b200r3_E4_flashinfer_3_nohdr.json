@@ -1,0 +1,69 @@
+{
+ "gpu": "NVIDIA B200",
+ "sms": 148,
+ "l2_mb": 126.5,
+ "torch": "2.15.0+cu132",
+ "cuda": "13.2",
+ "attn": "flashinfer",
+ "driver": "595.112.13",
+ "host": "<b200-host-r3>",
+ "clocks_start": "1965 MHz, 3996 MHz, 1965 MHz, 1000.00 W",
+ "time": "2026-12-14T18:11:40",
+ "llama": [
+  {
+   "batch": 1,
+   "kv_len": 1024,
+   "fused": true,
+   "attn": "flashinfer",
+   "weight_mb": 1856.0,
+   "kv_mb": 32.0,
+   "eager_us": {
+    "median": 5761.408090591431,
+    "p10": 5741.695880889893,
+    "p90": 6171.7119216918945
+   },
+   "graph_us": {
+    "median": 1496.351957321167,
+    "p10": 1493.664026260376,
+    "p90": 1498.91197681427
+   },
+   "graph_cold_us": {
+    "median": 1509.3600153923035,
+    "p10": 1507.3280334472656,
+    "p90": 1511.423945426941
+   },
+   "kernels": 688,
+   "busy_us": 1772.6319999999857,
+   "achieved_tbs": 1.3230252938246987,
+   "compiled_error": "InductorError('CalledProcessError: Command \\'[\\'/usr/bin/gcc\\', \\'/root/pp/avenv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c\\', \\'-O3\\', \\'-shared\\', \\'-fPIC\\', \\'-Wno-psabi\\', \\'-o\\', \\'/tmp/tmp9q8uxk7a/cuda_utils.cpython-312-x86_64-linux-gnu.so\\', \\'-l:libcuda.so.1\\', \\'-L/root/pp"
+  },
+  {
+   "batch": 1,
+   "kv_len": 4096,
+   "fused": true,
+   "attn": "flashinfer",
+   "weight_mb": 1856.0,
+   "kv_mb": 128.0,
+   "eager_us": {
+    "median": 4734.607934951782,
+    "p10": 4712.959766387939,
+    "p90": 5717.408180236816
+   },
+   "graph_us": {
+    "median": 1509.1840028762817,
+    "p10": 1506.9119930267334,
+    "p90": 1511.8399858474731
+   },
+   "graph_cold_us": {
+    "median": 1523.7280130386353,
+    "p10": 1521.6319561004639,
+    "p90": 1527.519941329956
+   },
+   "kernels": 688,
+   "busy_us": 1787.474999999997,
+   "achieved_tbs": 1.3784765674928394,
+   "compiled_error": "InductorError('CalledProcessError: Command \\'[\\'/usr/bin/gcc\\', \\'/root/pp/avenv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c\\', \\'-O3\\', \\'-shared\\', \\'-fPIC\\', \\'-Wno-psabi\\', \\'-o\\', \\'/tmp/tmpw_lbj5mo/cuda_utils.cpython-312-x86_64-linux-gnu.so\\', \\'-l:libcuda.so.1\\', \\'-L/root/pp"
+  }
+ ],
+ "clocks_end": "1965 MHz, 3996 MHz, 1965 MHz, 1000.00 W"
+}

@@ -39,6 +39,12 @@ import torch
 import torch.nn.functional as F
 
 DEV = "cuda"
+ATTN = "sdpa"   # --attn: "sdpa" (F.scaled_dot_product_attention) or "flashinfer" (decode kernel, batch 1 only)
+
+
+def _fi_decode(q, k, v):
+    import flashinfer
+    return flashinfer.single_decode_with_kv_cache(q, k, v, kv_layout="HND")
 
 
 # ---------- timing helpers ----------
@@ -220,7 +226,10 @@ class Llama1BDecode:
             # attention over the static cache (the new k/v would be written in place in a real engine)
             p["kc"][:, :, -1:, :].copy_(k)
             p["vc"][:, :, -1:, :].copy_(v.view(B, NKV, 1, D))
-            a = F.scaled_dot_product_attention(q, p["kc"], p["vc"], enable_gqa=True)
+            if ATTN == "flashinfer":   # FlashInfer's decode kernel (batch 1, HND cache [NKV, T, D])
+                a = _fi_decode(q[0, :, 0, :], p["kc"][0], p["vc"][0])
+            else:                      # torch SDPA: cuDNN or flash, which pick prefill-style kernels for q_len 1
+                a = F.scaled_dot_product_attention(q, p["kc"], p["vc"], enable_gqa=True)
             x = x + F.linear(a.reshape(B, NQ * D), p["wo"])
             h = self.rms(x, p["n2"])
             if self.fused:
@@ -241,13 +250,16 @@ def count_kernels(fn):
     return {"kernels": len(evs), "busy_us": sum(e.device_time for e in evs)}
 
 
+E4_BATCHES, E4_KVS, E4_FUSED = [1, 8, 32], [1024, 4096], [False, True]
+
+
 def e4_llama(compile_too=True):
     out = []
-    for batch in [1, 8, 32]:
-        for kv in [1024, 4096]:
-            for fused in [False, True]:
+    for batch in E4_BATCHES:
+        for kv in E4_KVS:
+            for fused in E4_FUSED:
                 m = Llama1BDecode(batch, kv, fused)
-                rec = {"batch": batch, "kv_len": kv, "fused": fused,
+                rec = {"batch": batch, "kv_len": kv, "fused": fused, "attn": ATTN,
                        "weight_mb": m.weight_bytes() / 2**20, "kv_mb": m.kv_bytes() / 2**20}
                 rec["eager_us"] = eager_time_us(m.step, n_rep=50)
                 rec["graph_us"] = graph_time_us(m.step, n_inner=1, n_rep=50)
@@ -278,6 +290,21 @@ def e5_pdl():
     Assumes triton.language.extra.cuda exposes gdc_wait / gdc_launch_dependents and that
     kernels accept launch_pdl=True. If your Triton differs, adapt or skip with no --pdl."""
     import triton, triton.language as tl
+    if torch.version.hip:   # no PDL on ROCm: time the same minimal kernel chain without it
+        @triton.jit
+        def axpy0(x_ptr, y_ptr, n, BLOCK: tl.constexpr):
+            offs = tl.program_id(0) * BLOCK + tl.arange(0, BLOCK)
+            v = tl.load(x_ptr + offs, mask=offs < n)
+            tl.store(y_ptr + offs, v * 1.0001 + 1.0, mask=offs < n)
+        n = 1024
+        a = torch.randn(n, device=DEV); b = torch.empty_like(a)
+        def chain0(k=200):
+            x, y = a, b
+            for _ in range(k):
+                axpy0[(1,)](x, y, n, BLOCK=1024)
+                x, y = y, x
+        return {"no_pdl": {"per_kernel_us": graph_time_us(chain0, n_inner=1, n_rep=20)["median"] / 200},
+                "note": "ROCm: no PDL; minimal Triton kernel chain in a HIP graph"}
     from triton.language.extra.cuda import gdc_wait, gdc_launch_dependents
 
     @triton.jit
@@ -311,15 +338,28 @@ def main():
     ap.add_argument("--only", choices=["floor", "sweep", "chain", "llama", "pdl"])
     ap.add_argument("--pdl", action="store_true")
     ap.add_argument("--nsys", action="store_true", help="one short graph-mode llama run for nsys")
+    ap.add_argument("--nsys-fused", action="store_true", help="with --nsys: the fused-projection model")
+    ap.add_argument("--attn", choices=["sdpa", "flashinfer"], default="sdpa",
+                    help="attention in the E4 Llama step; flashinfer = single_decode_with_kv_cache (batch 1)")
+    ap.add_argument("--e4", default=None, help="E4 subset, e.g. 'b=1;kv=1024,4096;fused=1'")
     a = ap.parse_args()
+    global ATTN, E4_BATCHES, E4_KVS, E4_FUSED
+    ATTN = a.attn
+    if a.e4:
+        kv = dict(t.split("=") for t in a.e4.split(";"))
+        E4_BATCHES = [int(x) for x in kv.get("b", "1,8,32").split(",")]
+        E4_KVS = [int(x) for x in kv.get("kv", "1024,4096").split(",")]
+        E4_FUSED = [bool(int(x)) for x in kv.get("fused", "0,1").split(",")]
+    if ATTN == "flashinfer" and E4_BATCHES != [1]:
+        ap.error("--attn flashinfer supports batch 1 only (--e4 'b=1;...')")
     torch.backends.cuda.matmul.allow_tf32 = False
     if a.nsys:
-        m = Llama1BDecode(1, 1024, False)
+        m = Llama1BDecode(1, 1024, a.nsys_fused)
         graph_time_us(m.step, n_inner=1, n_rep=5)
         return
     prop = torch.cuda.get_device_properties(0)
     res = {"gpu": prop.name, "sms": prop.multi_processor_count, "l2_mb": prop.L2_cache_size / 2**20,
-           "torch": torch.__version__, "cuda": torch.version.cuda,
+           "torch": torch.__version__, "cuda": torch.version.cuda, "attn": ATTN,
            "driver": driver(),
            "host": platform.node(), "clocks_start": clocks(), "time": time.strftime("%Y-%m-%dT%H:%M:%S")}
     todo = [a.only] if a.only else ["floor", "sweep", "chain", "llama"] + (["pdl"] if a.pdl else [])

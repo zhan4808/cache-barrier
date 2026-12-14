@@ -1,0 +1,2 @@
+h100r3_e4_b1_kv1k_fused_flashinfer: 20 timed replays, 1847 us of kernel time per replay -> runs/round3/kernsum/h100r3_e4_b1_kv1k_fused_flashinfer_replay_kern_sum.csv
+h100r3_e4_b1_kv1k_fused_sdpa: 20 timed replays, 1805 us of kernel time per replay -> runs/round3/kernsum/h100r3_e4_b1_kv1k_fused_sdpa_replay_kern_sum.csv
