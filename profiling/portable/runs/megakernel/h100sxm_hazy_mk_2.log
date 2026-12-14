@@ -1,0 +1,37 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 3682.44it/s]
+Loading safetensors files:   0%|          | 0/1 [00:00<?, ?it/s]Loading safetensors files: 100%|██████████| 1/1 [00:00<00:00,  1.54it/s]Loading safetensors files: 100%|██████████| 1/1 [00:00<00:00,  1.54it/s]
+Input ids shape: torch.Size([1, 8])
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:00<00:03,  3.86it/s] 13%|█▎        | 2/15 [00:00<00:03,  3.88it/s] 20%|██        | 3/15 [00:00<00:03,  3.89it/s] 27%|██▋       | 4/15 [00:01<00:02,  3.89it/s] 33%|███▎      | 5/15 [00:01<00:02,  3.89it/s] 40%|████      | 6/15 [00:01<00:02,  3.89it/s] 47%|████▋     | 7/15 [00:01<00:02,  3.89it/s] 53%|█████▎    | 8/15 [00:02<00:01,  3.89it/s] 60%|██████    | 9/15 [00:02<00:01,  3.89it/s] 67%|██████▋   | 10/15 [00:02<00:01,  3.89it/s] 73%|███████▎  | 11/15 [00:02<00:01,  3.89it/s] 80%|████████  | 12/15 [00:03<00:00,  3.89it/s] 87%|████████▋ | 13/15 [00:03<00:00,  3.89it/s] 93%|█████████▎| 14/15 [00:03<00:00,  3.89it/s]100%|██████████| 15/15 [00:03<00:00,  3.89it/s]100%|██████████| 15/15 [00:03<00:00,  3.89it/s]
+Average time: 256.64ms (CPU: 82.49ms)
+Output ids:  tensor([[   198,  10445,   1550,    279,  12829,    733,    311,    279,  10896,
+           1980,  18433,    433,   6612,   1589,    372,   1729,      0,    320,
+            456,    433,  10380, 128009, 128006,  78191,   1602,     40,   2846,
+          16089,    499,  15262,    279,  12829,  22380,      0,   5810,    596,
+           2500,    832,   1473,  10445,   1550,    279,  12829,    733,    311,
+          15419,   1980,  18433,    433,    574,   8430,    264,   2697,   1589,
+            372,   1729,    922,   1202,   6211,      0, 128009, 128006,  78191,
+           1602,     40,   1440,     11,    358,   1440,     11,    433,    596,
+            264,   2766,    315,    264,   1589,    372,   1729,   8474,     11,
+            719,    358,   3987,    433,   1903,    499,  23401,   3491,      0,
+         128009, 128006,  78191,   1602,  33413,     11,   1618,    596,   2500,
+            832,   1473,  10445,   1550,    279,  12829,    733,    311,    279,
+           4717,   1980,  18433,    433,    574,    264,  12829,   1824,   6339,
+          64682,      0, 128009, 128006,  78191,   1602,     40,   1781,    358,
+           1205,    311,  15998,    709,    389,    856,  12829,   8474,     82,
+              0, 128009, 128006,  78191,   1602,   8586,    596,   2500,    832,
+           1473,  10445,   1550,    279,  12829,    733,    311,    279,  19343,
+           1980,   1271,    636,   1063,  31452,      0, 128009, 128006,  78191,
+           1602,     40,   1781,    358,   1205,    311,    990,    389,    856,
+          12829,   8474,     82,    264,   2766,    810,      0, 128009, 128006,
+          78191,   1602,   8586,    596,   2500,    832,   1473,  10445,   1550,
+            279,  12829,    733,    311,    279,  13444,   1370,   9761,   1980,
+          18433,    433,   4934,    264,   1589,   3635,    398,    502,   1427,
+              0, 128009, 128006,  78191,   1602,     40,   1781,    358,   1205,
+            311,  15998,    709,    389,    856,  12829,   8474,     82,   1578,
+              0, 128009, 128006,  78191,   1602,   8586,    596,   2500,    832,
+           1473,  10445,   1550,    279,  12829,    733,    311,    279,  10896,
+           1980,  18433,    433,   6612,   1589,    372,   1729,      0, 128009,
+         128006,  78191,   1602,     40]])
+Output text:  ["\nWhy did the cookie go to the doctor?\n\nBecause it felt crumby! (get it?)<|eot_id|><|start_header_id|>assistant\t\nI'm glad you liked the cookie joke! Here's another one:\n\nWhy did the cookie go to therapy?\n\nBecause it was feeling a little crumby about its shape!<|eot_id|><|start_header_id|>assistant\t\nI know, I know, it's a bit of a crumby pun, but I hope it made you giggle!<|eot_id|><|start_header_id|>assistant\t\nOkay, here's another one:\n\nWhy did the cookie go to the party?\n\nBecause it was a cookie-cutter dancer!<|eot_id|><|start_header_id|>assistant\t\nI think I need to brush up on my cookie puns!<|eot_id|><|start_header_id|>assistant\t\nHere's another one:\n\nWhy did the cookie go to the gym?\n\nTo get some dough!<|eot_id|><|start_header_id|>assistant\t\nI think I need to work on my cookie puns a bit more!<|eot_id|><|start_header_id|>assistant\t\nHere's another one:\n\nWhy did the cookie go to the beauty parlor?\n\nBecause it wanted a crumbly new look!<|eot_id|><|start_header_id|>assistant\t\nI think I need to brush up on my cookie puns again!<|eot_id|><|start_header_id|>assistant\t\nHere's another one:\n\nWhy did the cookie go to the doctor?\n\nBecause it felt crumby!<|eot_id|><|start_header_id|>assistant\t\nI"]
+Fwd per second: 993.62
+Tokens per second: 993.62

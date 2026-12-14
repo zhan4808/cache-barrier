@@ -1,0 +1,117 @@
+{
+ "b200": {
+  "hazy_mk_us": [
+   674.6274509803922,
+   674.5098039215686,
+   674.5098039215686
+  ],
+  "hazy_torch_us": [
+   5916.431372549019,
+   6099.921568627451,
+   5643.725490196079
+  ],
+  "e4": {
+   "_src": "first-round node",
+   "graph_unfused": [
+    1659.6959829330444,
+    1659.3759655952454,
+    1640.2239799499512,
+    1658.7679982185364,
+    1623.5039830207825
+   ],
+   "graph_fused": [
+    1600.9759902954102,
+    1597.5680351257324,
+    1581.551969051361,
+    1600.271999835968,
+    1575.7920145988464
+   ],
+   "compiled_fused": [
+    775.0400006771088,
+    790.9600138664246,
+    774.4480073451996,
+    780.7520031929016,
+    777.8399884700775
+   ]
+  },
+  "e5_no_pdl_us": [
+   1.226000003516674,
+   1.19159996509552,
+   1.1548800021409988,
+   1.1960799992084503,
+   1.1106399819254875
+  ],
+  "e5_pdl_us": [
+   1.0121600329875946,
+   0.9703199937939644,
+   0.9402399882674217,
+   0.9759199991822243,
+   0.8873600140213966
+  ],
+  "mpk": {},
+  "versions": "hazy 7309cec mpk 12b0502c Build cuda_12.8.r12.8/compiler.35583870_0 torch-cu128 2.11.0+cu128"
+ },
+ "h100sxm": {
+  "hazy_mk_us": [
+   1005.3725490196078,
+   1006.4313725490196,
+   1006.3529411764706
+  ],
+  "hazy_torch_us": [
+   6297.019607843137,
+   6270.588235294118,
+   6467.64705882353
+  ],
+  "e4": {
+   "_src": "same node",
+   "graph_unfused": [
+    1922.5599765777588,
+    1921.4400053024292,
+    1921.887993812561
+   ],
+   "graph_fused": [
+    1868.992030620575,
+    1852.3679971694946,
+    1858.560025691986
+   ],
+   "compiled_fused": [
+    1057.695984840393,
+    999.0719854831696,
+    998.2559978961945
+   ]
+  },
+  "e5_no_pdl_us": [
+   0.9967200085520744,
+   0.9967200085520744,
+   0.9964000061154366
+  ],
+  "e5_pdl_us": [
+   0.6319199874997139,
+   0.6328000128269196,
+   0.6323999911546707
+  ],
+  "mpk": {
+   "demo_mk": {
+    "per_token_ms": [],
+    "error": "Error encountered during transpiling. The number of arguments does not match the number of markers in the template string.fmt_str: kernel::multitoken_paged_atte"
+   },
+   "hopper_mk": {
+    "per_token_ms": [],
+    "error": "AttributeError: module 'mirage' has no attribute 'speculative'"
+   },
+   "demo_torch": {
+    "per_token_ms": [
+     13.876,
+     13.005,
+     12.455
+    ],
+    "error": null
+   },
+   "batchperf": {
+    "per_token_ms": [],
+    "error": "Error encountered during transpiling. The number of arguments does not match the number of markers in the template string.fmt_str: kernel::multitoken_paged_atte"
+   }
+  },
+  "versions": "hazy 7309cec mpk 12b0502c Build cuda_12.8.r12.8/compiler.35583870_0 torch-cu128 2.11.0+cu128"
+ }
+}

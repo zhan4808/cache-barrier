@@ -3,6 +3,7 @@
 # usage: bash run_floor_node.sh <tag> [gpu_ids...]
 #   one GPU  (bash run_floor_node.sh h100sxmB 0):         5 full sessions one after another
 #   5 GPUs   (bash run_floor_node.sh b200 0 1 2 3 4):     5 full sessions in parallel, one per GPU
+#   traces only (ONLY_NSYS=1 bash run_floor_node.sh b200 0): setup + nsys E4 traces
 # Steps: pinned venv -> clock logger -> E1 at two locked SM clocks (5 processes each, first GPU)
 #        -> 5 full sessions (E1-E5) at default clocks -> nsys traces of E4 in graph mode.
 set -u
@@ -41,6 +42,8 @@ LOG=$!
 MAXSM=$(nvidia-smi -i $G0 --query-gpu=clocks.max.sm --format=csv,noheader,nounits)
 LOW=$((MAXSM*45/100/15*15)); HIGH=$MAXSM
 
+# ONLY_NSYS=1 skips E1 and the 5 sessions and only takes the nsys traces (B200 trace, 2026-12)
+if [ -z "${ONLY_NSYS:-}" ]; then
 # E1 at two locked SM clocks, same probe, 5 processes each
 for F in $LOW $HIGH; do
   sudo nvidia-smi -i $G0 -lgc $F,$F
@@ -65,6 +68,7 @@ else
   for i in 1 2 3 4 5; do
     CUDA_VISIBLE_DEVICES=$G0 $PY decode_floor_bench.py --pdl --out runs/${TAG}_full_gpu${G0}_$i.json > runs/${TAG}_full_gpu${G0}_$i.log 2>&1
   done
+fi
 fi
 kill $LOG
 

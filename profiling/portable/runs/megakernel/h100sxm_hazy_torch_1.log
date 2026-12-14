@@ -1,0 +1,37 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 3562.55it/s]
+Loading safetensors files:   0%|          | 0/1 [00:00<?, ?it/s]Loading safetensors files: 100%|██████████| 1/1 [00:00<00:00,  1.55it/s]Loading safetensors files: 100%|██████████| 1/1 [00:00<00:00,  1.55it/s]
+Input ids shape: torch.Size([1, 8])
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:55<13:03, 56.00s/it] 13%|█▎        | 2/15 [00:57<05:12, 24.01s/it] 20%|██        | 3/15 [00:59<02:45, 13.78s/it] 27%|██▋       | 4/15 [01:00<01:38,  8.98s/it] 33%|███▎      | 5/15 [01:02<01:03,  6.33s/it] 40%|████      | 6/15 [01:04<00:42,  4.72s/it] 47%|████▋     | 7/15 [01:05<00:29,  3.71s/it] 53%|█████▎    | 8/15 [01:07<00:21,  3.04s/it] 60%|██████    | 9/15 [01:08<00:15,  2.59s/it] 67%|██████▋   | 10/15 [01:10<00:11,  2.29s/it] 73%|███████▎  | 11/15 [01:12<00:08,  2.08s/it] 80%|████████  | 12/15 [01:13<00:05,  1.93s/it] 87%|████████▋ | 13/15 [01:15<00:03,  1.83s/it] 93%|█████████▎| 14/15 [01:16<00:01,  1.76s/it]100%|██████████| 15/15 [01:18<00:00,  1.71s/it]100%|██████████| 15/15 [01:18<00:00,  5.24s/it]
+Average time: 1605.74ms (CPU: 1605.56ms)
+Output ids:  tensor([[   198,  10445,   1550,    279,  12829,    733,    311,    279,  10896,
+           5380,  18433,    433,   6612,   1589,    372,   1729,      0,    320,
+            456,    433,  10380, 128009, 128006,  78191,    271,     40,   3077,
+           2751,    832,    430,    596,    264,   1972,   4322,   2268,  10445,
+           1550,    279,  12829,    733,    311,  15419,   5380,  18433,    433,
+            574,   8430,    264,   2697,   1589,    372,   1729,    922,   1202,
+           6211,   2268,   3844,   8635,     11,    358,   7846,    956,  22884,
+            279,  12829,   8474,     82,  16715, 128009, 128006,  78191,    271,
+             40,   3077,   2751,   2500,    832,   2268,  10445,   1550,    279,
+          12829,    733,    311,    279,   4717,   5380,  18433,    433,    574,
+            264,   1972,   4322,   2268,   9149,   3987,    430,    832,    574,
+            264,   4295,    449,    499,  16715, 128009, 128006,  78191,    271,
+             40,   3077,   2751,    832,    430,    596,    264,   1972,  37433,
+           2268,  10445,   1550,    279,  12829,    733,    311,    279,  19343,
+           5380,   1271,    636,   1063,  31452,   2268,   9149,   3987,    430,
+            832,    574,    264,   1972,   4322,    369,    499,  16715, 128009,
+         128006,  78191,    271,     40,   3077,   2751,    832,    430,    596,
+            264,   1972,   1589,   3635,   2268,  10445,   1550,    279,  12829,
+            733,    311,    279,  10896,   5380,  18433,    433,   6612,   1093,
+            433,   1047,    264,  12829,     12,    561,  48983,   2268,   9149,
+           3987,    430,    832,    574,    264,   1972,   4322,    369,    499,
+          16715, 128009, 128006,  78191,    271,     40,   3077,   2751,    832,
+            430,    596,    264,   1972,  10437,    832,   2268,  10445,   1550,
+            279,  12829,    733,    311,    279,  13444,   1370,   9761,   5380,
+          18433,    433,   4934,    264,   1589,   3635,    398,    502,    364,
+           3055,   2268,   9149,   3987,    430,    832,    574,    264,   1972,
+           4322,    369,    499,  16715, 128009, 128006,  78191,    271,     40,
+           3077,   2751,    832,    430,    596,    264,   1972,  12829,   1824,
+           6339,  22380,   2268,  10445]])
+Output text:  ["\nWhy did the cookie go to the doctor?\nBecause it felt crumby! (get it?)<|eot_id|><|start_header_id|>assistant\n\nI've got one that's a real treat!\n\nWhy did the cookie go to therapy?\nBecause it was feeling a little crumby about its shape!\n\n(Sorry, I couldn't resist the cookie puns!)<|eot_id|><|start_header_id|>assistant\n\nI've got another one!\n\nWhy did the cookie go to the party?\nBecause it was a real treat!\n\n(I hope that one was a hit with you!)<|eot_id|><|start_header_id|>assistant\n\nI've got one that's a real chew!\n\nWhy did the cookie go to the gym?\nTo get some dough!\n\n(I hope that one was a real treat for you!)<|eot_id|><|start_header_id|>assistant\n\nI've got one that's a real crumb!\n\nWhy did the cookie go to the doctor?\nBecause it felt like it had a cookie-astrophe!\n\n(I hope that one was a real treat for you!)<|eot_id|><|start_header_id|>assistant\n\nI've got one that's a real sweet one!\n\nWhy did the cookie go to the beauty parlor?\nBecause it wanted a crumbly new 'do!\n\n(I hope that one was a real treat for you!)<|eot_id|><|start_header_id|>assistant\n\nI've got one that's a real cookie-cutter joke!\n\nWhy"]
+Fwd per second: 158.81
+Tokens per second: 158.81

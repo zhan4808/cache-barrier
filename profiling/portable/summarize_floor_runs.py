@@ -26,7 +26,10 @@ def read_bw_tbs(gpu_name):
 
 # node tag -> label. h100sxm and h100sxmB are two separate 1x H100 SXM5 instances in different
 # Lambda regions; h100sxmB and b200 share one software stack (same image, driver, torch).
-NODES = {"h100sxm": "H100 SXM node A", "h100sxmB": "H100 SXM node B", "b200": "B200"}
+NODES = {"h100sxm": "H100 SXM node A", "h100sxmB": "H100 SXM node B", "b200": "B200",
+         "b200rp": "B200 (RunPod node, trace only)"}
+# trace-only nodes (no full sessions): first-round node whose E4 gives the untraced step (same SKU and stack)
+UNTRACED_FROM = {"b200rp": "b200"}
 
 
 def ms(xs):
@@ -314,7 +317,8 @@ def main():
                f"idle = sum of positive gaps between consecutive kernels. tiny = kernels under {TINY_US:.0f} µs. "
                "Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step "
                "(which also includes the graph launch), so treat idle as approximate. "
-               "Untraced step = this node's E4 mean (compiled column for the compiled trace).", "",
+               "Untraced step = this node's E4 mean (compiled column for the compiled trace); for the trace-only "
+               "B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132).", "",
                "| node | batch | KV | proj | compiled | kernels | untraced step µs | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |",
                "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for name, r in sorted(ns.items(), key=lambda kv: (kv[1]["tag"], kv[1]["batch"], kv[1]["kv"], kv[1]["proj"], kv[1]["compiled"])):
@@ -322,6 +326,10 @@ def main():
             for e in js.get(r["tag"], {}).get("E4", []):
                 if e["batch"] == r["batch"] and e["kv"] == r["kv"] and e["fused"] == (r["proj"] == "fused"):
                     unt = (e["compiled_us"] or (None,))[0] if r["compiled"] else e["graph_us"][0]
+            if unt is None and r["tag"] in UNTRACED_FROM:
+                for e in js.get(UNTRACED_FROM[r["tag"]], {}).get("E4", []):
+                    if e["batch"] == r["batch"] and e["kv"] == r["kv"] and e["fused"] == (r["proj"] == "fused"):
+                        unt = (e["compiled_us"] or (None,))[0] if r["compiled"] else e["graph_us"][0]
             md.append(f"| {NODES.get(r['tag'], r['tag'])} | {r['batch']} | {r['kv'] // 1024}k | {r['proj']} | {'yes' if r['compiled'] else 'no'} | "
                       f"{r['kernels']:.0f} | {f(unt, 0)} | {r['span_us']:.0f} | {r['sum_kernel_us']:.0f} | "
                       f"{r['idle_us']:.0f} ({100 * r['idle_us'] / r['span_us']:.1f}%) | {r['tiny_kernels']:.0f} | "

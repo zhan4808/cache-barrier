@@ -1,0 +1,13 @@
+torch 2.14.0+rocm10.2.0 hip 7.17.26434 rocm 7.17.26434-0000000 image rocm/vllm:latest (pushed 2026-11-20; ROCm 10.2, torch 2.14, vLLM 0.32, amd-aiter 0.1.24.post1) aiter preinstalled
+AMD Instinct MI350X | gfx950:sramecc+:xnack-
+        MARKET_NAME: AMD Instinct MI350X
+            MAX_POWER_LIMIT: 1000 W
+            MIN_POWER_LIMIT: 0 W
+            SOCKET_POWER_LIMIT: 1000 W
+            MAX_POWER_LIMIT: N/A
+            MIN_POWER_LIMIT: N/A
+            SOCKET_POWER_LIMIT: N/A
+        PRODUCT_SERIAL: <redacted>
+        PRODUCT_NAME: AMD Instinct MI350 OAM
+    MEM_CARVEOUT: N/A (UMA carveout is not supported on this ASIC/VBIOS)
+    AMPP: N/A (AMPP is not supported on this ASIC/VBIOS)

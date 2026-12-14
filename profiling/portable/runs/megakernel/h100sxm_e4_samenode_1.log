@@ -1,0 +1,116 @@
+== llama
+USDT:2026-12-14 02:46:50 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:46:50 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": false, "kernels": 736, "graph_us": 1922.6, "eager_us": 5867.6, "tbs": 1.03}
+USDT:2026-12-14 02:46:51 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:46:51 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/home/ubuntu/pp/avenv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-14 02:47:12 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:12 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": true, "kernels": 688, "graph_us": 1869.0, "eager_us": 7396.6, "tbs": 1.06}
+USDT:2026-12-14 02:47:13 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:13 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": false, "kernels": 736, "graph_us": 2109.0, "eager_us": 7819.0, "tbs": 0.99}
+USDT:2026-12-14 02:47:13 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:13 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:47:29 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:29 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 1917.3, "eager_us": 7413.9, "tbs": 1.09}
+USDT:2026-12-14 02:47:31 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:31 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 1024, "fused": false, "kernels": 736, "graph_us": 2321.9, "eager_us": 7922.6, "tbs": 0.95}
+USDT:2026-12-14 02:47:31 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:31 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "mm", "best_time": 0.010751999914646149, "best_triton_pos": 1, "best_triton_time": 0.011231999844312668, "best_triton_kernel": "triton_mm_4", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2"}
+AUTOTUNE mm(8x2048, 2048x3072)
+strides: [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0108 ms 100.0% 
+  triton_mm_4 0.0112 ms 95.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_8 0.0114 ms 94.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_17 0.0137 ms 78.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_16 0.0147 ms 73.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_12 0.0164 ms 65.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_3 0.0179 ms 60.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_7 0.0183 ms 58.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1 0.0185 ms 58.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
+  triton_mm_2 0.0191 ms 56.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.2056 seconds and 0.0002 seconds precompiling for 20 choices
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "addmm", "best_time": 0.009664000011980534, "best_triton_pos": 1, "best_triton_time": 0.010239999741315842, "best_triton_kernel": "triton_mm_23", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2"}
+AUTOTUNE addmm(8x2048, 8x2048, 2048x2048)
+strides: [2048, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  addmm 0.0097 ms 100.0% 
+  triton_mm_23 0.0102 ms 94.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_27 0.0103 ms 94.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_31 0.0121 ms 79.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_36 0.0131 ms 74.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_35 0.0138 ms 69.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_22 0.0163 ms 59.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_26 0.0175 ms 55.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_21 0.0177 ms 54.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_20 0.0177 ms 54.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
+SingleProcess AUTOTUNE benchmarking takes 0.2067 seconds and 0.0002 seconds precompiling for 20 choices
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "triton_mm_46", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4", "best_time": 0.033440001308918, "best_triton_pos": 0}
+AUTOTUNE mm(8x2048, 2048x16384)
+strides: [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_46 0.0334 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_50 0.0334 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_54 0.0338 ms 99.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_55 0.0338 ms 99.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  mm 0.0338 ms 98.9% 
+  triton_mm_42 0.0338 ms 98.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_39 0.0352 ms 95.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=2
+  triton_mm_56 0.0353 ms 94.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_45 0.0357 ms 93.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_40 0.0367 ms 91.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.2385 seconds and 0.0001 seconds precompiling for 20 choices
+Autotune Choices Stats:
+{"num_choices": 20, "num_triton_choices": 19, "best_kernel": "addmm", "best_time": 0.021888000890612602, "best_triton_pos": 1, "best_triton_time": 0.027488000690937042, "best_triton_kernel": "triton_mm_61", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2"}
+AUTOTUNE addmm(8x2048, 8x8192, 8192x2048)
+strides: [2048, 1], [8192, 1], [1, 8192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  addmm 0.0219 ms 100.0% 
+  triton_mm_61 0.0275 ms 79.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_65 0.0290 ms 75.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_69 0.0353 ms 62.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_74 0.0363 ms 60.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_73 0.0418 ms 52.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_60 0.0583 ms 37.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=2
+  triton_mm_75 0.0601 ms 36.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_64 0.0608 ms 36.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_59 0.0614 ms 35.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=16, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.3380 seconds and 0.0002 seconds precompiling for 20 choices
+USDT:2026-12-14 02:47:52 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:52 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 1024, "fused": true, "kernels": 688, "graph_us": 2162.0, "eager_us": 7461.0, "tbs": 1.02}
+USDT:2026-12-14 02:47:53 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:53 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 4096, "fused": false, "kernels": 736, "graph_us": 2562.4, "eager_us": 7938.6, "tbs": 1.18}
+USDT:2026-12-14 02:47:54 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:54 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:47:54 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:54 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 2409.1, "eager_us": 7571.6, "tbs": 1.25}
+USDT:2026-12-14 02:47:55 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:55 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 1024, "fused": false, "kernels": 720, "graph_us": 2682.1, "eager_us": 7784.0, "tbs": 1.13}
+USDT:2026-12-14 02:47:56 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:56 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:47:56 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:56 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 1024, "fused": true, "kernels": 672, "graph_us": 2511.3, "eager_us": 7403.4, "tbs": 1.2}
+USDT:2026-12-14 02:47:57 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:57 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 4096, "fused": false, "kernels": 720, "graph_us": 3704.7, "eager_us": 7691.2, "tbs": 1.68}
+USDT:2026-12-14 02:47:58 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:58 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:47:58 16952:16952 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:47:58 16952:16952 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 4096, "fused": true, "kernels": 672, "graph_us": 3534.2, "eager_us": 7390.8, "tbs": 1.77}
+wrote /home/ubuntu/pp/runs/megakernel/h100sxm_e4_samenode_1.json

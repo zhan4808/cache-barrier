@@ -135,10 +135,14 @@ Step µs, graph-timed ("graph") and per call without a graph ("eager"). kernels 
 
 ## E4 in-graph kernel timing (nsys, --cuda-graph-trace=node)
 
-Medians over the timed graph replays of each trace. span = first kernel start to last kernel end. idle = sum of positive gaps between consecutive kernels. tiny = kernels under 3 µs. Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step (which also includes the graph launch), so treat idle as approximate. Untraced step = this node's E4 mean (compiled column for the compiled trace).
+Medians over the timed graph replays of each trace. span = first kernel start to last kernel end. idle = sum of positive gaps between consecutive kernels. tiny = kernels under 3 µs. Per-node tracing perturbs timing: the span lands between 2% below and 6% above the untraced step (which also includes the graph launch), so treat idle as approximate. Untraced step = this node's E4 mean (compiled column for the compiled trace); for the trace-only B200 RunPod node it is the first-round B200 node's E4 mean (same SKU, same torch 2.15.0+cu132).
 
 | node | batch | KV | proj | compiled | kernels | untraced step µs | traced span µs | Σ kernel µs | idle µs (% span) | tiny kernels | tiny µs (% span) | median kernel µs |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B200 (RunPod node, trace only) | 1 | 1k | fused | no | 672 | 1591 | 1541 | 1448 | 109 (7.1%) | 592 | 860 (56%) | 1.34 |
+| B200 (RunPod node, trace only) | 1 | 1k | fused | yes | 176 | 780 | 821 | 793 | 28 (3.4%) | 96 | 113 (14%) | 1.50 |
+| B200 (RunPod node, trace only) | 1 | 1k | unfused | no | 752 | 1648 | 1705 | 1703 | 99 (5.8%) | 624 | 928 (54%) | 1.41 |
+| B200 (RunPod node, trace only) | 32 | 4k | fused | no | 688 | 2639 | 2594 | 2499 | 112 (4.3%) | 539 | 955 (37%) | 2.08 |
 | H100 SXM node A | 1 | 1k | unfused | no | 736 | 1965 | 2075 | 2012 | 64 (3.1%) | 607 | 935 (45%) | 1.60 |
 | H100 SXM node B | 1 | 1k | fused | no | 688 | 1858 | 1839 | 1781 | 61 (3.3%) | 608 | 902 (49%) | 1.41 |
 | H100 SXM node B | 1 | 1k | fused | yes | 192 | 1007 | 992 | 975 | 17 (1.7%) | 112 | 146 (15%) | 1.82 |

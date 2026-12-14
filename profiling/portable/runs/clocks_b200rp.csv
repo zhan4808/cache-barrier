@@ -1,0 +1,2 @@
+timestamp, index, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu
+2026/12/14 02:44:46.702, 0, 142 MHz, 3996 MHz, 201.01 W, 39

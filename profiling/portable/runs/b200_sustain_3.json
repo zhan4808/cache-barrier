@@ -1,0 +1,25 @@
+{
+ "gpu": "NVIDIA B200",
+ "chip": "B200",
+ "spec_bf16_dense_tflops": 2250.0,
+ "torch": "2.15.0+cu132",
+ "host": "<redacted>",
+ "gemm": {
+  "tflops": 1325.5894641556656,
+  "clk_median_mhz": 1230.0,
+  "clk_p10_mhz": 1170,
+  "samples": 112
+ },
+ "attn": {
+  "backend": "fa4_cute",
+  "B": 16,
+  "H": 16,
+  "S": 8192,
+  "D": 128,
+  "causal": false,
+  "tflops": 1286.1092092081144,
+  "clk_median_mhz": 1432.0,
+  "clk_p10_mhz": 1425,
+  "samples": 114
+ }
+}

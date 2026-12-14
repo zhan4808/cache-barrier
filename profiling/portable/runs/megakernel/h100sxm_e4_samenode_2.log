@@ -1,0 +1,52 @@
+== llama
+USDT:2026-12-14 02:48:05 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:05 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": false, "kernels": 736, "graph_us": 1921.4, "eager_us": 5717.4, "tbs": 1.03}
+USDT:2026-12-14 02:48:06 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:06 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+/home/ubuntu/pp/avenv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-14 02:48:09 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:09 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 1024, "fused": true, "kernels": 688, "graph_us": 1852.4, "eager_us": 7059.7, "tbs": 1.07}
+USDT:2026-12-14 02:48:10 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:10 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": false, "kernels": 736, "graph_us": 2136.8, "eager_us": 9219.0, "tbs": 0.97}
+USDT:2026-12-14 02:48:10 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:10 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:48:19 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:19 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 1, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 1918.9, "eager_us": 7286.3, "tbs": 1.08}
+USDT:2026-12-14 02:48:19 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:19 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 1024, "fused": false, "kernels": 736, "graph_us": 2325.9, "eager_us": 7822.6, "tbs": 0.95}
+USDT:2026-12-14 02:48:20 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:20 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:48:23 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:23 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 1024, "fused": true, "kernels": 688, "graph_us": 2170.3, "eager_us": 7374.4, "tbs": 1.02}
+USDT:2026-12-14 02:48:24 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:24 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 4096, "fused": false, "kernels": 736, "graph_us": 2560.4, "eager_us": 7787.9, "tbs": 1.18}
+USDT:2026-12-14 02:48:25 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:25 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:48:25 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:25 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 8, "kv_len": 4096, "fused": true, "kernels": 688, "graph_us": 2405.5, "eager_us": 7474.8, "tbs": 1.26}
+USDT:2026-12-14 02:48:26 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:26 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 1024, "fused": false, "kernels": 720, "graph_us": 2676.7, "eager_us": 7580.6, "tbs": 1.13}
+USDT:2026-12-14 02:48:27 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:27 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:48:27 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:27 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 1024, "fused": true, "kernels": 672, "graph_us": 2508.4, "eager_us": 7178.7, "tbs": 1.2}
+USDT:2026-12-14 02:48:28 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:28 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 4096, "fused": false, "kernels": 720, "graph_us": 3706.2, "eager_us": 7619.0, "tbs": 1.68}
+USDT:2026-12-14 02:48:29 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:29 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-14 02:48:29 17535:17535 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-14 02:48:29 17535:17535 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{"batch": 32, "kv_len": 4096, "fused": true, "kernels": 672, "graph_us": 3542.5, "eager_us": 7295.6, "tbs": 1.76}
+wrote /home/ubuntu/pp/runs/megakernel/h100sxm_e4_samenode_2.json

@@ -1,0 +1,7 @@
+Input arguments: Namespace(use_mirage=True, max_num_batched_tokens=8, max_num_batched_requests=1, page_size=4096, max_num_pages=16, output_dir=None, trace_name='', profiling=False, spec_decode=None, ngram_size=3, max_seq_length=512, spec_length=3, model_path=None, model='Qwen/Qwen3-0.6B', use_cutlass_kernel=True, ignore_eos=True, split_kv_cache=False)
+world_size(1) rank(0)
+Traceback (most recent call last):
+  File "/home/ubuntu/mirage/demo/qwen3/demo_hopper.py", line 228, in <module>
+    spec_decode_config = mi.speculative.spec_decode_class(
+                         ^^^^^^^^^^^^^^
+AttributeError: module 'mirage' has no attribute 'speculative'

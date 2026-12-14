@@ -43,9 +43,9 @@ unlike the earlier B200 node (power-limited to 1237–1320 MHz), nothing was clo
    (20 timed replays each). Per-node tracing moves the kernel span between 2% below and 6% above the
    untraced step. The reports and their SQLite exports are not in the repo, because nsys writes the
    host name and IP addresses into them. `nsys_e4_summary.json` holds every number SUMMARY.md takes
-   from them; the reports themselves are kept outside the repo. There is no B200 trace: nsys was not
+   from them; the reports themselves are kept outside the repo. This round has no B200 trace: nsys was not
    installed on the 24.04 image (it has no NVIDIA apt repo), and the node was terminated before that was noticed.
-   `../run_floor_node.sh` now installs it from NVIDIA's apt repo.
+   `../run_floor_node.sh` now installs it, and the follow-up below adds a B200 trace (`b200rp_*` rows).
 6. **Node A's first clock file holds overlapping writes.** Early on node A, three copies of the run
    script were started by mistake. The two extra copies crashed at torch CUDA init (no compat library
    path) before running any benchmark. But their clock loggers kept appending to the same file,
@@ -58,3 +58,85 @@ unlike the earlier B200 node (power-limited to 1237–1320 MHz), nothing was clo
 
 Cost: about $16 of Lambda time across the three nodes plus a terminated H100 PCIe start. This is
 estimated from launch and terminate times; Lambda's billing page has the exact figure.
+
+## Follow-up runs, 2026-12-14 (UTC)
+
+Results: [EXTRA_SUMMARY.md](EXTRA_SUMMARY.md) and `extra_summary.json` (rebuild with
+`python ../summarize_megakernel.py && python ../summarize_extra_runs.py`), plus the B200 rows added to the
+nsys table in [SUMMARY.md](SUMMARY.md) (`python ../summarize_floor_runs.py`).
+
+| what | script | node | files |
+|---|---|---|---|
+| attention vs spec peak and own GEMM, sustained clocks | `../attn_peak_bench.py`, `../sustain_clock.py` via `../attn_node.sh` / `../amd_attn_node.sh` | H100 SXM (Lambda), B200 (RunPod), MI350X (RunPod) | `attn_<tag>_<i>.json` (+ `_clocks.jsonl`), `attn_<tag>_fa3_<i>.json`, `<tag>_sustain_<i>.json`, `attn_<tag>_stack.txt` |
+| long-window E2 and pure-read bandwidth | `../e2_long.py` | H100 SXM (Lambda), B200 (RunPod) | `<tag>_e2long_<i>.json` |
+| B200 nsys trace of E4 | `../nsys_e4.py` via `ONLY_NSYS=1 ../run_floor_node.sh` | B200 (RunPod) | `nsys_e4_summary.json` (rows `b200rp_*`), `b200rp_stack.txt`, `clocks_b200rp.csv` |
+| open megakernels next to E4/E5 | `../mk_node.sh` | H100 SXM (Lambda), B200 (RunPod) | `megakernel/` |
+| gpt-oss-20b throughput vs per-user speed | `../gptoss_vllm_bench.sh` | H100 SXM (RunPod) | `gptoss/` |
+
+### Nodes
+
+| tag | instance | driver | stack |
+|---|---|---|---|
+| `h100sxm` (attention, E2, megakernels) | Lambda `gpu_1x_h100_sxm5`, `lambda-stack-24-04`, us-south-2 | 580.105.08 | torch 2.15.0+cu132, flash-attn-4 4.0.0b43, FA3 3.0.1 built from flash-attention/hopper (forward, hdim 128, BF16 only) |
+| `b200` / `b200rp` (attention, E2, trace, megakernels) | RunPod secure cloud, 1x B200, `runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404` container | 595.112.13 | own venv: torch 2.15.0+cu132 (same as the first round's `h100sxmB`/`b200`), flash-attn-4 4.0.0b43 |
+| `mi350x` (attention) | RunPod secure cloud, 1x MI350X (`AMD Instinct MI350 OAM`, 1000 W) | ROCm 10.2 | `rocm/vllm:latest` pushed 2026-11-20: torch 2.14.0+rocm10.2.0, amd-aiter 0.1.24.post1 |
+| `h100sxm_runpod` (gpt-oss-20b) | RunPod secure cloud, 1x H100 SXM, `vllm/vllm-openai:latest` | 595.112.07 | vLLM 0.35.0, torch 2.14.0+cu132 |
+
+No MI300X and no MI355X: RunPod had no MI300X capacity for the whole session (a poller retried every
+30 s), and it lists MI350X but not MI355X. The MI350X is the air-cooled CDNA4 part, same gfx950 die as
+the MI355X at lower clocks and power; its spec in `attn_peak_bench.py` is 2306.9 dense BF16 TFLOPS.
+
+### Things to know before using the numbers
+
+1. **Clocks were not locked for the attention runs, on purpose:** the point is the clock each chip
+   sustains under each kernel. The per-row clock in `attn_*.json` comes from windows under a second
+   (amd-smi samples about 3 times a second), so many rows have no or idle samples. Use
+   `<tag>_sustain_<i>.json`: 30 s of back-to-back BF16 GEMM (8192³) then 30 s of attention
+   (B16 H16 S8192 D128, non-causal), median clock over each window.
+2. **Every chip runs well under its maximum clock under sustained GEMM.** The B200 holds about
+   1230 MHz at about 990 W of its 1000 W limit (max 1965 MHz), the MI350X about 1360 MHz (max 2200 MHz)
+   and the H100 about 1380 MHz (max 1980 MHz). The sustained attention pass uses the first backend
+   found in the order aiter, FA3, FA4, so on the B200 it is FA4, which is slower there than torch SDPA
+   (cuDNN) in the sweep. Decode (E4) is memory-bound and ran at full clock in the first round.
+3. **FA3 vs FA4 on H100:** FA3 sessions are separate processes restricted to the `fa3` backend;
+   they share the tag `h100sxm` with the FA4/SDPA sessions, so its GEMM median is over all 10.
+4. **AMD backends.** `aiter_fa` is AMD's aiter `flash_attn_func` (the asm v3 forward for hdim 128 on
+   gfx950). `flash_attn` on that image is the ROCm flash-attention build that ships in it. PyPI's
+   `aiter` is an unrelated package (async iterators); aiter comes as `amd-aiter` in AMD's images. It
+   would not build from source on the `rocm/pytorch:latest` image (ROCm 10.2 from pip wheels, no ROCm
+   version file), so the AMD runs use the `rocm/vllm` image, which ships it prebuilt. HipKittens and
+   MoonMath were not built.
+5. **E2 long window.** Each point is one CUDA graph of at least 64 GEMVs rotating through copies of the
+   weight whose total is at least 3x L2, and the window is far above the B200's 2.048 µs event-timer
+   step. Above L2 the fit is clean (B200 6.55 TB/s, H100 2.94 TB/s). Below L2 the rotation does not
+   fully defeat the cache (the B200 below-L2 fit gives 7.96 TB/s, above its pure-read bandwidth), so
+   treat the below-L2 fit as an upper bound. Pure read is a Triton streaming-read kernel at 0.5–4 GiB,
+   with a differential slope between the smallest and largest size.
+6. **Megakernels.** Hazy's numbers average 255 decode steps of a 256-token generation with a ~40-token
+   prompt, so the context grows from ~40 to ~300 tokens; E4 uses a fixed 1k KV cache. Hazy also runs the
+   LM head (128256 x 2048, +501 MiB per step), which E4's `Llama1BDecode` leaves out, so compare
+   effective TB/s, not step time. On the B200 container the Megakernels Makefile could not find
+   `python3-config`, so the extension came out as `mk_llama` without its `.cpython-312-...so` suffix; it
+   was copied to the suffixed name and imported fine. **MPK was not measured.** Mirage's `mpk` branch
+   (12b0502c) has no working Llama-1B path, so the attempt used Qwen3-0.6B: on H100 its Hopper
+   paged-attention task fails to transpile (`megakernel/h100sxm_mpk_*.log`), and on the B200 container
+   the build failed in the Rust `pyo3-build-config` step (it ran a Python that could not find its
+   standard library). The PyTorch baseline of that demo ran on H100 only.
+   **No same-node E4/E5 on the B200.** Those reruns overlapped on the GPU with a second copy of the run
+   script (a restart that did not kill the first copy), and the fused-QKV step spread from 2043 to
+   2574 µs against 1541 µs in the clean trace on the same node, so they were discarded. The B200
+   megakernel table and the B200 trace rows' "untraced step" use the first-round B200 node's E4/E5
+   (Lambda, same torch 2.15.0+cu132). Hazy's B200 numbers are clean: three separate sets of three
+   runs, including one with nothing else on the GPU, all give 172.0–172.1 ms per 256-token generation.
+   Hazy's own `mode=torch` path is eager and CPU-bound and varies by about ±6% between runs.
+7. **gpt-oss-20b.** `vllm bench serve`, random data with `--ignore-eos`, input:output 3072:1024 and
+   8192:1024, 3x concurrency prompts per point. Per-user speed is 1000 / median TPOT, which leaves out
+   time to first token. The GPU throughput at 50 and 100 tok/s per user is linearly interpolated
+   between the two concurrency points that bracket it.
+8. **Hosts.** Same redaction as above: `host` is `<redacted>`, `<h100-host-c>` or `<b200-host-rp>`; the
+   AMD board serial is removed from `attn_mi350x_stack.txt`; the B200 nsys reports are kept outside the repo.
+
+Cost: about $10 on RunPod at list price (B200 43 min at $8.99/h, H100 27 min at $4.39/h, MI350X 16 min
+at $5.49/h) and about one H100-hour on Lambda (the attention H100 for 43 min, plus 16 min for an H100 that
+never left "booting" and was terminated). Durations are from launch and terminate times; the providers'
+billing pages have the exact figures.

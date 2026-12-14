@@ -1,0 +1,6 @@
+Error encountered during transpiling. The number of arguments does not match the number of markers in the template string.fmt_str: kernel::multitoken_paged_attention_hopper_impl<bfloat16, $, $, $, $, $, $, $, $, $, $, $, $, $, $>(
+args: 2 1 8 1024 4096 2048 128 -1 512 4096 8 false 1 128 8192 
+num_args: 15
+num_markers: 14
+terminate called after throwing an instance of 'std::out_of_range'
+  what():  basic_string::replace: __pos (which is 18446744073709551615) > this->size() (which is 122)
