@@ -1,0 +1,3 @@
+*.sqlite
+# nsys reports embed the host name and IPs; kept out of the repo (numbers: nsys_e4_summary.json)
+*.nsys-rep

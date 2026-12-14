@@ -1,0 +1,504 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Mon Dec 14 00:59:44 2026
+Driver Version                            : 580.105.08
+CUDA Version                              : 13.0
+
+Attached GPUs                             : 8
+GPU 00000000:63:00.0
+    GPU Power Readings
+        Average Power Draw                : 142.99 W
+        Instantaneous Power Draw          : 143.79 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 143.94 W
+        Min                               : 141.83 W
+        Avg                               : 143.02 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 18.95 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:68:00.0
+    GPU Power Readings
+        Average Power Draw                : 142.11 W
+        Instantaneous Power Draw          : 141.47 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 142.93 W
+        Min                               : 141.47 W
+        Avg                               : 142.13 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 23.80 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:6D:00.0
+    GPU Power Readings
+        Average Power Draw                : 141.93 W
+        Instantaneous Power Draw          : 141.98 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.37 sec
+        Number of Samples                 : 119
+        Max                               : 142.78 W
+        Min                               : 141.32 W
+        Avg                               : 141.94 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 20.52 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:72:00.0
+    GPU Power Readings
+        Average Power Draw                : 141.60 W
+        Instantaneous Power Draw          : 141.18 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 143.14 W
+        Min                               : 140.52 W
+        Avg                               : 141.66 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 19.58 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:77:00.0
+    GPU Power Readings
+        Average Power Draw                : 141.87 W
+        Instantaneous Power Draw          : 142.12 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 142.78 W
+        Min                               : 141.47 W
+        Avg                               : 141.94 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 18.06 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:7C:00.0
+    GPU Power Readings
+        Average Power Draw                : 144.55 W
+        Instantaneous Power Draw          : 144.02 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 145.35 W
+        Min                               : 144.02 W
+        Avg                               : 144.57 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 18.86 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:81:00.0
+    GPU Power Readings
+        Average Power Draw                : 142.74 W
+        Instantaneous Power Draw          : 142.27 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 143.58 W
+        Min                               : 142.27 W
+        Avg                               : 142.74 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 18.96 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
+GPU 00000000:86:00.0
+    GPU Power Readings
+        Average Power Draw                : 141.09 W
+        Instantaneous Power Draw          : 141.24 W
+        Current Power Limit               : 1000.00 W
+        Requested Power Limit             : 1000.00 W
+        Default Power Limit               : 1000.00 W
+        Min Power Limit                   : 200.00 W
+        Max Power Limit                   : 1000.00 W
+    Power Samples
+        Duration                          : 2.36 sec
+        Number of Samples                 : 119
+        Max                               : 142.05 W
+        Min                               : 139.87 W
+        Avg                               : 141.03 W
+    GPU Memory Power Readings 
+        Average Power Draw                : 18.07 W
+        Instantaneous Power Draw          : N/A
+    Module Power Readings
+        Average Power Draw                : N/A
+        Instantaneous Power Draw          : N/A
+        Current Power Limit               : N/A
+        Requested Power Limit             : N/A
+        Default Power Limit               : N/A
+        Min Power Limit                   : N/A
+        Max Power Limit                   : N/A
+    Clocks
+        Graphics                          : 120 MHz
+        SM                                : 120 MHz
+        Memory                            : 3996 MHz
+        Video                             : 600 MHz
+    Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Default Applications Clocks
+        Graphics                          : 1965 MHz
+        Memory                            : 3996 MHz
+    Deferred Clocks
+        Memory                            : N/A
+    Max Clocks
+        Graphics                          : 1965 MHz
+        SM                                : 1965 MHz
+        Memory                            : 3996 MHz
+        Video                             : 1965 MHz
+    Max Customer Boost Clocks
+        Graphics                          : 1965 MHz
+    SM Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Memory Clock Samples
+        Duration                          : N/A
+        Number of Samples                 : N/A
+        Max                               : N/A
+        Min                               : N/A
+        Avg                               : N/A
+    Clock Policy
+        Auto Boost                        : N/A
+        Auto Boost Default                : N/A
+
