@@ -373,3 +373,61 @@ Lambda had no B200 capacity. `h100r3b` is a second pass on the
    (the B200's was not recorded), which matters for item 5, where much of each served step is host-side.
 12. **Cost.** RunPod: about $14.50 (B200 about 1.3 h, MI350X about 0.4 h). Lambda: H100 SXM about 2.5 h, about
    $12.50. All three instances are terminated.
+
+## Fourth follow-up (round 4), 2026-12-14 (UTC)
+
+Results: [round4/SUMMARY.md](round4/SUMMARY.md) and `round4/summary.json` (rebuild with
+`python ../summarize_round4.py`). Logs are committed (`git add -f`).
+
+| what | script | node | files |
+|---|---|---|---|
+| gpt-oss-20b through the chat endpoint at high load, base vs EAGLE-3, default sampling | `../round4_b200.sh <tag>` (runs `../gptoss_vllm_bench_v2.sh <tag> chat` with its lists set from the environment) | B200 | `round4/gptoss/b200r4_chat_<base\|eagle3>_<in3072_out1024\|sharegpt>_tdef_c<C>_s<K>.json`, `b200r4_chat_*_server.log`, `clocks_b200r4_chat.csv`, `b200r4_cubins_poll.txt`, `round4/b200r4_node.txt`, `round4/b200r4_driver.log` |
+
+### Nodes
+
+| tag | instance | driver | stack |
+|---|---|---|---|
+| `b200r4` | RunPod secure cloud, 1x B200 (1000 W limit), `vllm/vllm-openai:v0.35.0`; host 2x Xeon 6960P, container cgroup 34.85 CPUs | 595.112.07 | vLLM 0.35.0, torch 2.14.0+cu132 |
+
+### Things to know before using the numbers
+
+1. **Scope.** Of the round-4 brief, only item 1 (B200 EAGLE-3 at high load) ran; the other items were dropped. One
+   B200 pod, the same image, servers and client as round 3 item 1, default sampling only: random 3:1 at C = 128,
+   192, 256 and then C = 64, ShareGPT at C = 128 and 192, 3 sessions per point, the EAGLE-3 server first. C = 64 ties
+   this pod to round 3's: output tok/s 9,277 vs 9,513 (base) and 11,002 vs 10,963 (EAGLE-3). The job started from the
+   pod's entrypoint (the two scripts passed in as an environment variable) and results came back through RunPod's
+   exec API.
+2. **The 100 tok/s point.** Base reaches 100 tok/s per user (output tok/s ÷ C) at C = 128 (99.7); EAGLE-3 crosses it
+   between C = 128 (108.2) and C = 192 (77.6), at about 145 users by linear interpolation. Output tok/s there:
+   12,743 vs 14,134, **1.11×**. The points that set it (base at C = 128, EAGLE-3 at C = 128 and 192) ran with the GPU
+   at its 1000 W limit (985–986 W, SM clock 1.65–1.81 GHz). With each request's mean TTFT taken out of its time the
+   crossing points move to about 160 and 163 users and the gain is 1.10×, but that interpolation uses base at C = 192,
+   one of the points in the next item, so it is a cross-check only.
+3. **Base above 128 users.** On the chat endpoint the base server's output stops growing past C = 128 (12,765, 13,360,
+   13,064 tok/s at C = 128, 192, 256) and its median TTFT goes to 3.5 s and 6.5 s. Round 2's base on the same image
+   through `/v1/completions` reached 15,195 tok/s at C = 192 with a 173 ms median TTFT, at a slightly lower clock
+   (1,705 vs 1,730 MHz); at C = 64 and 128 the two agree within 2% (table in SUMMARY.md). On ShareGPT, base fell from
+   21,515 tok/s at C = 128 to 16,130 at C = 192, with the GPU below its power limit at full clock (916 W, 1,965 MHz),
+   and the engine's 10 s stats lines show 154–187 requests running, never 192, at 11–18k generated tok/s (18–24k at
+   C = 128). So base's ShareGPT C = 192 point was not GPU-bound, and its random 3:1 point at C = 192 delivers 12% less
+   than round 2's (13,360 vs 15,195 tok/s) at the same power and a similar clock (round 2 did not run C = 256).
+   The cause was not found: the comparison was made after the pod was gone, and the RunPod balance did not cover
+   another run. One possibility, untested, is host-side
+   work per streamed chunk, which EAGLE-3 roughly halves by returning about 1.9 tokens per request per step. The
+   EAGLE-3 server shows no such limit at those points (at its power limit, median TTFT 0.3–1.0 s). So the speed-ups
+   at C ≥ 192 (1.11× and 1.19× on random 3:1, 1.64× on ShareGPT) are not EAGLE-3's gain alone. The 1.11× of item 2
+   does not use them.
+4. **Power limit.** Under load the GPU sat at its 1000 W limit at every point except base random C = 64 (963 W,
+   1,957 MHz) and base ShareGPT C = 192. The EAGLE-3 server clocked lower than base at the same C (1,632–1,747 vs
+   1,721–1,957 MHz on random 3:1): each of its steps runs the target model on 4 tokens per request to keep about 1.9,
+   plus the draft model. Round 2's pod clocked within 25 MHz of this one at C = 128 and 192, so this GPU is not a slow one.
+5. **Acceptance did not fall with load.** Mean acceptance length 1.88–1.90 on random 3:1 and 1.95 on ShareGPT at every C
+   (round 3, default sampling, C ≤ 64: 1.89–1.96). The random 3:1 figure is mostly over tokens generated past the end
+   of gpt-oss's reply (round 3's note 2); stream coverage was 0.82–0.90.
+6. **No lazy compiles.** Triton cubins under `~/.triton` and `~/.cache` (vLLM's compile cache) stayed at 121 through the
+   EAGLE-3 server's sessions and 167 through the base server's (`b200r4_cubins_poll.txt`, a once-a-minute loop started
+   during the first server's start). The per-session counts in `b200r4_chat_cubins.txt` cover `~/.triton/cache` only,
+   which vLLM does not use here, so they read 0.
+7. **Scheduler.** Both servers ran up to 256 requests at once, peak KV cache use 15–18% of 2.8–3.1M tokens, no
+   preemption, `max_num_batched_tokens` 16384 (vLLM's default).
+8. **Cost.** RunPod: $6.57 (B200, 44 min at $8.99/h). The pod is terminated.

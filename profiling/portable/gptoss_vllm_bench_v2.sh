@@ -24,6 +24,10 @@
 #   at C = 8 32; every point at --temperature 0 and at the server's default sampling, 3 sessions each.
 #   Files: <tag>_chat_<server>_<data>_<t0|tdef>_c<C>_s<K>.json
 # - `<tag> hic`: the v2 3:1 random points at C = 64 128 192 again, 3 sessions each, on a fresh server
+# Round 4 (round4_b200.sh): `chat` with its lists set from the environment, defaults = round 3's:
+#   CHAT_T (t0 tdef), CHAT_DATA order (sharegpt random), CHAT_SG_C (1 8 32 64), CHAT_R3_C (8 32 64),
+#   warmup CHAT_WARM_N prompts at CHAT_WARM_C (64 at 32). Each session appends the Triton cache's cubin count to
+#   <tag>_chat_cubins.txt.
 set -u
 TAG=${1:?tag}
 OUTD=${OUTD:-runs/gptoss_v2}
@@ -88,13 +92,18 @@ if [ "${2:-}" = chat ]; then   # round 3: chat endpoint, temperature 0 and defau
     $VLLM bench serve --model $MODEL --port 8000 $CH "$@" $TA --num-prompts $N --max-concurrency $C --seed $(( C * 10 + K )) \
       --percentile-metrics ttft,tpot,itl,e2el --save-result --result-dir $OUTD \
       --result-filename ${TAG}_chat_${M}_${LBL}_${T}_c${C}_s${K}.json > $OUTD/${TAG}_chat_${M}_${LBL}_${T}_c${C}_s${K}.log 2>&1
+    # lazy Triton compiles during serving (round 3 item 2): the cache's cubin count after every session
+    echo "$(date -u +%T) $M $LBL $T c$C s$K $(find ~/.triton/cache -name '*.cubin' 2>/dev/null | wc -l)" >> $OUTD/${TAG}_chat_cubins.txt
   }
   csweep() {  # $1 server, $2 = full|ngram
-    $VLLM bench serve --model $MODEL --port 8000 $CH $DS3_ --num-prompts 64 --max-concurrency 32 --seed 99999 > /dev/null 2>&1
-    for T in t0 tdef; do
+    $VLLM bench serve --model $MODEL --port 8000 $CH $DS3_ --num-prompts ${CHAT_WARM_N:-64} --max-concurrency ${CHAT_WARM_C:-32} \
+      --seed 99999 > /dev/null 2>&1
+    for T in ${CHAT_T:-t0 tdef}; do
       if [ $2 = full ]; then
-        for C in 1 8 32 64; do for K in 1 2 3; do cbench $1 sharegpt $C $K $T $SG; done; done
-        for C in 8 32 64; do for K in 1 2 3; do cbench $1 in3072_out1024 $C $K $T $DS3_; done; done
+        for D in ${CHAT_DATA:-sharegpt random}; do
+          if [ $D = sharegpt ]; then for C in ${CHAT_SG_C:-1 8 32 64}; do for K in 1 2 3; do cbench $1 sharegpt $C $K $T $SG; done; done
+          else for C in ${CHAT_R3_C:-8 32 64}; do for K in 1 2 3; do cbench $1 in3072_out1024 $C $K $T $DS3_; done; done; fi
+        done
       else
         for C in 8 32; do for K in 1 2 3; do cbench $1 sharegpt $C $K $T $SG; done; done
       fi

@@ -1,0 +1,8 @@
+image: vllm/vllm-openai:v0.35.0
+NVIDIA B200, 595.112.07, 1965 MHz, 1000.00 W
+Model name:                              Intel(R) Xeon(R) 6960P
+Thread(s) per core:                      2
+Core(s) per socket:                      72
+Socket(s):                               2
+NUMA node(s):                            6
+nproc 288  cgroup cpu.max 3485000 100000
