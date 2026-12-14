@@ -47,7 +47,7 @@ positioning vs tritonBLAS/QServe/MARLIN/APEX4 added; README rewritten; paper
 compiles with 0 errors. Body still needs the same surgery.
 
 Also: RESULTS_2026-07.md written; WeChat draft at
-`docs/wechat_update_2026-08-01.md`; clocks reset after measurement.
+a WeChat update (not in the repo); clocks reset after measurement.
 
 ---
 

@@ -112,6 +112,6 @@ Full story + next-steps: `docs/WEEK1_REPORT_2026-07-02.md`. Figures in
   its accuracy cost (0.037 vs 0.0025; real-model accuracy = open gap).
 - Item 12 ✅: `docs/update_2026-07-02_overnight.html` (6 slides, EN/ZH, figures
   embedded, ends with the B300 native-FP4 ask). WeChat draft (ZH+EN):
-  `docs/wechat_draft_2026-07-02.md`.
+  a WeChat draft (not in the repo).
 - Item 13 SKIPPED by decision (housekeeping; carm.py port deferred).
 - No third overnight wave. **Loop stopped.** GPU clocks default; repos clean.
